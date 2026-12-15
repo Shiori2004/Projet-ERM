@@ -104,7 +104,7 @@ export default function App() {
             <img src={logoSanlamAllianz} alt="" className="brand-logo" />
             <span className="brand-text">
               <span className="brand-title">Tableau de bord ERM</span>
-              <span className="brand-sub">SanlamAllianz Cameroun Assurances Vie · 2025</span>
+              <span className="brand-sub">SanlamAllianz Vie Cameroun · 2025</span>
             </span>
           </Link>
 
