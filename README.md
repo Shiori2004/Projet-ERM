@@ -6,6 +6,8 @@ Tableau de bord de gestion des risques de l'entreprise (ERM) réalisé dans le c
 - **API** : Flask (`backend/`) – contient le registre des risques, les échelles, les calculs de criticité,
   les stratégies, les KPI/KRI (calculés à partir des états CIMA) et la gouvernance.
 - **Interface** : React + Vite + Recharts (`frontend/`) – une page par étape de la démarche.
+  Design repris de l'Observatoire de la mobilité de Yaoundé (Inter + Source Serif 4, icônes lucide-react),
+  aux couleurs de SanlamAllianz et de l'ENSPY. Logos : `frontend/src/assets/` (voir `frontend/src/marque.js`).
 
 ## Démarche (une page par étape)
 

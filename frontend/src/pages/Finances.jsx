@@ -2,8 +2,8 @@ import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ReferenceL
 import { millions, pct, useApi } from '../api.js'
 import { Carte, Chargement, EnTete } from '../components/ui.jsx'
 
-const SERIES = { 'Allianz Vie': '#257de0', 'Saham Life': '#f47230', 'SanlamAllianz Vie': '#00b894' }
-const axe = { tick: { fill: '#666', fontSize: 12 }, tickLine: false }
+const SERIES = { 'Allianz Vie': '#0075c9', 'Saham Life': '#c8901a', 'SanlamAllianz Vie': '#003781' }
+const axe = { tick: { fill: '#5b6b80', fontSize: 12 }, tickLine: false }
 const mdsTick = (v) => `${Math.round(v / 1000)}`
 
 function serie(primes, cle) {
@@ -32,18 +32,18 @@ export default function Finances() {
               <div style={{ width: '100%', height: 300 }}>
                 <ResponsiveContainer>
                   <BarChart data={marge} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="#e7e7e7" />
-                    <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c2c2c2' }} />
+                    <CartesianGrid vertical={false} stroke="rgba(6,36,79,0.08)" />
+                    <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c3ccd8' }} />
                     <YAxis {...axe} axisLine={false} unit=" %" ticks={[0, 50, 100, 150, 200]} domain={[0, 200]} />
                     <Tooltip formatter={(v, n, p) => [`${String(v).replace('.', ',')} %`, p.payload.entite]} />
-                    <ReferenceLine y={100} stroke="#dc3c3d" strokeDasharray="4 4" />
+                    <ReferenceLine y={100} stroke="#c0392b" strokeDasharray="4 4" />
                     <Bar isAnimationActive={false} dataKey="taux_pct" name="Taux de couverture" radius={[4, 4, 0, 0]} maxBarSize={32}>
                       {marge.map((m) => <Cell key={m.annee} fill={SERIES[m.entite]} />)}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="legende-simple"><span className="carre" style={{ background: SERIES['Allianz Vie'] }} /> Allianz Vie <span className="carre" style={{ background: SERIES['SanlamAllianz Vie'] }} /> SanlamAllianz Vie <span style={{ color: '#dc3c3d' }}>- - -</span> Minimum CIMA (100 %)</p>
+              <p className="legende-simple"><span className="carre" style={{ background: SERIES['Allianz Vie'] }} /> Allianz Vie <span className="carre" style={{ background: SERIES['SanlamAllianz Vie'] }} /> SanlamAllianz Vie <span style={{ color: '#c0392b' }}>- - -</span> Minimum CIMA (100 %)</p>
               <p className="muted petit">En 2018 et 2019, Allianz Vie était en déficit de marge (40 % et 98 %) : le risque FI01 s'est déjà matérialisé dans l'histoire de la société.</p>
             </Carte>
             <div className="grille-2">
@@ -52,11 +52,11 @@ export default function Finances() {
                   <div style={{ width: '100%', height: 260 }}>
                     <ResponsiveContainer>
                       <LineChart data={serie(f.primes_pm, cle)} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                        <CartesianGrid vertical={false} stroke="#e7e7e7" />
-                        <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c2c2c2' }} />
+                        <CartesianGrid vertical={false} stroke="rgba(6,36,79,0.08)" />
+                        <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c3ccd8' }} />
                         <YAxis {...axe} axisLine={false} tickFormatter={mdsTick} domain={[0, (m) => Math.ceil(m / 10000) * 10000]} tickCount={5} />
                         <Tooltip formatter={(v) => millions(v)} />
-                        <Legend formatter={(v) => <span style={{ color: '#191919' }}>{v}</span>} />
+                        <Legend formatter={(v) => <span style={{ color: '#1b2533' }}>{v}</span>} />
                         {Object.entries(SERIES).map(([n, c]) => <Line key={n} dataKey={n} stroke={c} strokeWidth={2} dot={{ r: 4 }} connectNulls={false} />)}
                       </LineChart>
                     </ResponsiveContainer>
