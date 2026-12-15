@@ -5,8 +5,8 @@ import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import CarteRisques from '../components/CarteRisques.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
 
-const BLEU = '#257de0'
-const ORANGE = '#f47230'
+const BLEU = '#c8901a'
+const ORANGE = '#003781'
 
 export default function RisquesNets() {
   const brute = useApi('cartes/brute')
@@ -44,11 +44,11 @@ export default function RisquesNets() {
               <div style={{ width: '100%', height: 300 }}>
                 <ResponsiveContainer>
                   <BarChart data={c.par_famille} barGap={2} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="#e7e7e7" />
-                    <XAxis dataKey="libelle" tick={{ fill: '#666', fontSize: 12 }} axisLine={{ stroke: '#c2c2c2' }} tickLine={false} />
-                    <YAxis domain={[0, 25]} ticks={[0, 5, 10, 15, 20, 25]} tick={{ fill: '#666', fontSize: 12 }} axisLine={false} tickLine={false} />
+                    <CartesianGrid vertical={false} stroke="rgba(6,36,79,0.08)" />
+                    <XAxis dataKey="libelle" tick={{ fill: '#5b6b80', fontSize: 12 }} axisLine={{ stroke: '#c3ccd8' }} tickLine={false} />
+                    <YAxis domain={[0, 25]} ticks={[0, 5, 10, 15, 20, 25]} tick={{ fill: '#5b6b80', fontSize: 12 }} axisLine={false} tickLine={false} />
                     <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} formatter={(v) => String(v).replace('.', ',')} />
-                    <Legend formatter={(v) => <span style={{ color: '#191919' }}>{v}</span>} />
+                    <Legend formatter={(v) => <span style={{ color: '#1b2533' }}>{v}</span>} />
                     <Bar isAnimationActive={false} dataKey="brute_moyenne" name="Brute" fill={BLEU} radius={[4, 4, 0, 0]} maxBarSize={28} />
                     <Bar isAnimationActive={false} dataKey="nette_moyenne" name="Nette" fill={ORANGE} radius={[4, 4, 0, 0]} maxBarSize={28} />
                   </BarChart>

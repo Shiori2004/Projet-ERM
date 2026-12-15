@@ -1,25 +1,41 @@
 import { ZONES } from '../api.js'
 
 export function Chargement({ etat, children }) {
-  if (etat.chargement) return <p className="muted">Chargement…</p>
-  if (etat.erreur) return <p className="erreur">Impossible de joindre l'API Flask ({etat.erreur}). Lancez <code>python backend/app.py</code>.</p>
+  if (etat.chargement) {
+    return (
+      <div className="chargement" aria-busy="true" aria-label="Chargement">
+        <div className="skeleton" style={{ height: 22, width: '40%' }} />
+        <div className="skeleton" style={{ height: 120 }} />
+      </div>
+    )
+  }
+  if (etat.erreur) {
+    return (
+      <p className="notice notice--error">
+        <strong>Impossible de joindre l'API Flask</strong> ({etat.erreur}). Lancez <code>python backend/app.py</code>.
+      </p>
+    )
+  }
   return children(etat.donnees)
 }
 
-export function EnTete({ etape, titre, children }) {
+export function EnTete({ etape, titre, surtitre, children }) {
   return (
-    <header className="entete">
-      {etape && <span className="etape">Étape {etape}</span>}
+    <header className="page-head">
+      <span className="kicker">{etape ? `Étape ${etape} sur 7` : surtitre || 'SanlamAllianz Vie · ERM'}</span>
       <h1>{titre}</h1>
-      {children && <p className="intro">{children}</p>}
+      {children && <p className="lead">{children}</p>}
     </header>
   )
 }
 
-export function Tuile({ libelle, valeur, note }) {
+export function Tuile({ libelle, valeur, note, icone: Icone, ton }) {
   return (
-    <div className="tuile">
-      <div className="tuile-libelle">{libelle}</div>
+    <div className={`tuile reveal${ton ? ` tuile--${ton}` : ''}`}>
+      <div className="tuile-tete">
+        <div className="tuile-libelle">{libelle}</div>
+        {Icone && <Icone size={18} aria-hidden="true" className="tuile-icone" />}
+      </div>
       <div className="tuile-valeur">{valeur}</div>
       {note && <div className="tuile-note">{note}</div>}
     </div>
@@ -43,8 +59,8 @@ export function Statut({ statut }) {
 
 export function Carte({ titre, children, className = '' }) {
   return (
-    <section className={`carte ${className}`}>
-      {titre && <h2>{titre}</h2>}
+    <section className={`carte reveal ${className}`}>
+      {titre && <h2 className="carte-titre">{titre}</h2>}
       {children}
     </section>
   )
