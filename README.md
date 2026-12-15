@@ -27,6 +27,9 @@ Dossier « États financiers » fourni par l'équipe :
 états CIMA 2025 de SanlamAllianz Cameroun Vie (bilan, CEG, CGPP, C1, C4, C11, C20, C25, C26, RA1),
 rapports du dossier annuel 2025 (activité, contrôle interne, placements, LBC/FT, réassurance) et
 états CIMA historiques d'Allianz Cameroun Assurances Vie (2012-2019) et de Saham Life (2015-2019).
+Recherches web (site du Groupe SanlamAllianz, communiqués d'Allianz, EcoMatin, Atlas Magazine, Financial Afrik) :
+vision officielle du Groupe, actionnariat, fusion au Cameroun, marché 2025, actualités. Liste complète dans la page
+« Sources et actualités » et dans `backend/erm/contexte.py` (`SOURCES`).
 Les chiffres sont regroupés dans `backend/erm/donnees_financieres.py` ; chaque risque cite sa donnée factuelle.
 
 ## Lancer le projet
@@ -56,10 +59,11 @@ Tests de l'API : `cd backend && python -m pytest`.
 
 `/api/synthese`, `/api/contexte`, `/api/referentiel`, `/api/risques` (`?famille=FI`, `?prioritaires=1`),
 `/api/risques/<code>`, `/api/cartes/brute`, `/api/cartes/nette`, `/api/strategies`,
-`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`.
+`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`.
 
 ## Modifier l'analyse
 
 Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/risques.py`, les seuils des
 indicateurs dans `backend/erm/indicateurs.py` : l'interface se met à jour automatiquement.
-La vision et la mission sont des formulations proposées par l'équipe, pas des citations officielles.
+La vision et la raison d'être du Groupe sont officielles ; la vision et la mission de la filiale vie sont des
+déclinaisons proposées par l'équipe.

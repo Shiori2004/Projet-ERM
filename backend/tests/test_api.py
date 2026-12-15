@@ -69,3 +69,9 @@ def test_comparaison(client):
     c = client.get("/api/comparaison").get_json()
     assert c["criticite_moyenne_nette"] < c["criticite_moyenne_brute"]
     assert sum(c["zones_brutes"].values()) == sum(c["zones_nettes"].values()) == len(REGISTRE)
+
+
+def test_sources(client):
+    d = client.get("/api/sources").get_json()
+    assert all(a["source"]["titre"] for a in d["actualites"])
+    assert any(s["url"] for s in d["sources"])

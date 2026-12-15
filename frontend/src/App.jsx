@@ -8,6 +8,7 @@ import Indicateurs from './pages/Indicateurs.jsx'
 import RisquesNets from './pages/RisquesNets.jsx'
 import Gouvernance from './pages/Gouvernance.jsx'
 import Finances from './pages/Finances.jsx'
+import Sources from './pages/Sources.jsx'
 
 const MENU = [
   ['/', 'Synthèse', ''],
@@ -19,6 +20,7 @@ const MENU = [
   ['/risques-nets', 'Risques nets', '6'],
   ['/gouvernance', 'Limites et gouvernance', '7'],
   ['/finances', 'Données financières', ''],
+  ['/sources', 'Sources et actualités', ''],
 ]
 
 export default function App() {
@@ -47,6 +49,7 @@ export default function App() {
           <Route path="/risques-nets" element={<RisquesNets />} />
           <Route path="/gouvernance" element={<Gouvernance />} />
           <Route path="/finances" element={<Finances />} />
+          <Route path="/sources" element={<Sources />} />
         </Routes>
       </main>
     </div>

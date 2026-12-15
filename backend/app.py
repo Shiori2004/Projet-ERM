@@ -58,6 +58,14 @@ def create_app():
             "objectifs": contexte.OBJECTIFS_STRATEGIQUES, "ecosysteme": contexte.ECOSYSTEME_INTERNE,
             "swot": contexte.SWOT, "parties_prenantes": contexte.PARTIES_PRENANTES,
             "segments": df.SEGMENTS_2025, "marche": df.MARCHE_VIE_2025,
+            "groupe": contexte.GROUPE, "marche_cameroun": contexte.MARCHE_CAMEROUN_2025,
+        })
+
+    @app.get("/api/sources")
+    def sources():
+        return jsonify({
+            "sources": [{"cle": k, **v} for k, v in contexte.SOURCES.items()],
+            "actualites": [{**a, "source": contexte.SOURCES[a["source"]]} for a in contexte.ACTUALITES],
         })
 
     @app.get("/api/referentiel")

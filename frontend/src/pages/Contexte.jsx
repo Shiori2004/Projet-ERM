@@ -11,7 +11,8 @@ export default function Contexte() {
         <>
           <EnTete etape="1" titre="Poser le contexte">
             Identité, vision, mission, objectifs stratégiques, écosystème interne et parties prenantes de
-            SanlamAllianz Vie. La vision et la mission sont des formulations proposées par l'équipe.
+            SanlamAllianz Vie. La vision et la raison d'être du Groupe sont officielles ; celles de la filiale sont
+            des déclinaisons proposées par l'équipe (sources : page « Sources et actualités »).
           </EnTete>
           <Carte titre="Identité">
             <dl className="defs">
@@ -22,9 +23,27 @@ export default function Contexte() {
               ))}
             </dl>
           </Carte>
+          <Carte titre="Groupe SanlamAllianz (actionnaire)">
+            <div className="grille-2">
+              <div><h3>Vision officielle du Groupe</h3><p className="citation">{c.groupe.vision_officielle}</p></div>
+              <div><h3>Raison d'être officielle</h3><p className="citation">{c.groupe.raison_etre_officielle}</p></div>
+            </div>
+            <dl className="defs">
+              {Object.entries({ 'Lancement': c.groupe.lancement, 'Présence': c.groupe.presence, 'Actionnariat': c.groupe.actionnariat,
+                'Gouvernance': c.groupe.gouvernance, 'Ambition': c.groupe.ambition, 'Piliers stratégiques': c.groupe.piliers.join(' · ') }).map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
+          </Carte>
           <div className="grille-2">
-            <Carte titre="Vision"><p className="citation">{c.vision}</p></Carte>
-            <Carte titre="Mission"><p className="citation">{c.mission}</p></Carte>
+            <Carte titre="Vision de SanlamAllianz Vie (proposée)"><p className="citation">{c.vision}</p></Carte>
+            <Carte titre="Mission de SanlamAllianz Vie (proposée)"><p className="citation">{c.mission}</p></Carte>
+          </div>
+          <div className="tuiles">
+            <div className="tuile"><div className="tuile-libelle">Marché camerounais 2025</div><div className="tuile-valeur">{String(c.marche_cameroun.primes_totales_mds).replace('.', ',')} Mds</div><div className="tuile-note">{c.marche_cameroun.rang_cima}</div></div>
+            <div className="tuile"><div className="tuile-libelle">Dont assurance vie</div><div className="tuile-valeur">{String(c.marche_cameroun.vie_mds).replace('.', ',')} Mds</div><div className="tuile-note">+5,5 % · 35 % du marché · {c.marche_cameroun.compagnies_vie} compagnies</div></div>
+            <div className="tuile"><div className="tuile-libelle">Vie individuelle / collective</div><div className="tuile-valeur">{String(c.marche_cameroun.vie_individuelle_mds).replace('.', ',')} / {String(c.marche_cameroun.vie_collective_mds).replace('.', ',')}</div><div className="tuile-note">Mds FCFA</div></div>
+            <div className="tuile"><div className="tuile-libelle">Pénétration de l'assurance</div><div className="tuile-valeur">≈ 1 %</div><div className="tuile-note">du PIB</div></div>
           </div>
           <Carte titre="Objectifs stratégiques">
             <div className="grille-3">

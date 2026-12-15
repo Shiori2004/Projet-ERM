@@ -1,7 +1,9 @@
 """Étape 1 : contexte de SanlamAllianz Cameroun Assurances Vie.
 
-La vision et la mission ci-dessous sont des formulations proposées par l'équipe projet,
-déduites du rapport d'activité 2025 ; elles ne sont pas des citations officielles.
+La vision et la raison d'être du Groupe SanlamAllianz sont officielles (site du Groupe).
+La vision et la mission de la filiale vie camerounaise sont des déclinaisons proposées par
+l'équipe projet à partir du rapport d'activité 2025 ; elles ne sont pas des citations officielles.
+Les sources web sont listées dans ``SOURCES`` (consultées en décembre 2026).
 """
 
 IDENTITE = {
@@ -9,13 +11,72 @@ IDENTITE = {
     "forme": "Société anonyme avec conseil d'administration, régie par le Code CIMA et l'Acte uniforme OHADA",
     "capital": "3 337 875 000 FCFA entièrement libéré",
     "siege": "Rue Dinde, Bonanjo, B.P. 267 Douala",
-    "origine": "Joint-venture issue de la fusion d'Allianz Cameroun Assurances Vie et de Sanlam Assurance "
-               "Cameroun Vie (ex-Saham Life), effective en juillet 2024",
-    "actionnariat": "Groupe SanlamAllianz (Sanlam et Allianz), BICEC administrateur",
+    "origine": "Fusion-absorption de Sanlam Life Insurance Cameroon (ex-Saham Life) par Allianz Cameroun "
+               "Assurances Vie, effective en juillet 2024. L'entité absorbée apportait un actif net négatif "
+               "d'environ −3,2 Mds FCFA, d'où un besoin de recapitalisation estimé à 3,35 Mds FCFA",
+    "actionnariat": "Groupe SanlamAllianz (Sanlam Emerging Markets 51 %, Allianz Europe 49 % au niveau de la "
+                    "holding africaine) ; BICEC représentée au conseil d'administration",
     "effectif": 64,
     "rang": "N°1 du marché vie camerounais en 2025 (31 % de part de marché)",
 }
 
+GROUPE = {
+    "nom": "SanlamAllianz (Sanlam Allianz Africa Proprietary Limited)",
+    "lancement": "Septembre 2023, après les autorisations réglementaires (accord signé en mai 2022)",
+    "presence": "27 pays d'Afrique (hors Afrique du Sud)",
+    "actionnariat": "Sanlam Emerging Markets 51 %, Allianz Europe 49 % (annonce du 20/12/2024 ; environ 60/40 auparavant)",
+    "gouvernance": "Présidence du conseil tournant tous les deux ans entre Sanlam et Allianz",
+    "vision_officielle": "To be the most admired financial services group in Africa "
+                         "(« Être le groupe de services financiers le plus admiré d'Afrique »)",
+    "raison_etre_officielle": "To empower generations to be financially confident, secure and prosperous "
+                              "(« Permettre aux générations d'être financièrement confiantes, en sécurité et prospères »)",
+    "ambition": "Figurer parmi les trois premiers acteurs, en part de marché et en rentabilité, sur ses marchés",
+    "piliers": [
+        "Leadership de marché et expansion",
+        "Innovation produits et distribution",
+        "Collaborateurs et culture",
+        "Croissance durable et inclusive",
+    ],
+}
+
+MARCHE_CAMEROUN_2025 = {
+    "primes_totales_mds": 296.88, "croissance_totale": 0.0323,
+    "non_vie_mds": 194.0, "compagnies_non_vie": 17,
+    "vie_mds": 102.67, "croissance_vie": 0.055, "part_vie": 0.35, "compagnies_vie": 10,
+    "vie_individuelle_mds": 52.19, "vie_collective_mds": 50.47,
+    "top3_vie": 0.69,
+    "rang_cima": "2e marché de la zone CIMA après la Côte d'Ivoire",
+    "penetration": "≈ 1 % du PIB (rapport d'activité SAZ Vie 2025)",
+}
+
+ACTUALITES = [
+    {"date": "2022-05-04", "titre": "Accord Sanlam–Allianz pour créer une coentreprise panafricaine", "source": "allianz_2022"},
+    {"date": "2023-09-05", "titre": "Lancement de SanlamAllianz dans 27 pays africains", "source": "allianz_2023"},
+    {"date": "2024-03-20", "titre": "Détails de la fusion-absorption Sanlam / Allianz au Cameroun (vie et non-vie)", "source": "ecomatin_fusion"},
+    {"date": "2024-10-30", "titre": "Lancement d'« Access SecureFuture » (rente, prévoyance, épargne) avec Access Bank Cameroun", "source": "atlas_access"},
+    {"date": "2024-12-20", "titre": "Allianz porte sa participation dans la holding africaine à 49 %", "source": "allianz_2024"},
+    {"date": "2025-10-25", "titre": "Agrément CIMA de la Directrice générale de SanlamAllianz Cameroun Assurances Vie", "source": "ecomatin_dg"},
+    {"date": "2026-01-07", "titre": "Lancement de l'application mobile MySAllia", "source": "financialafrik_app"},
+    {"date": "2026-03-25", "titre": "Marché camerounais 2025 : ≈ 297 Mds FCFA de primes ; vie 102,7 Mds (+5,5 %), SAZ Vie > 31 %", "source": "ecomatin_marche"},
+    {"date": "2026-07-23", "titre": "CIMA : distribution de dividendes conditionnée à la marge de solvabilité, aux fonds propres et à la couverture des engagements", "source": "atlas_dividendes"},
+]
+
+SOURCES = {
+    "etats_cima_2025": {"titre": "États CIMA 2025 et rapports du dossier annuel 2025 – SanlamAllianz Cameroun Assurances Vie", "url": None, "type": "Document interne"},
+    "groupe_site": {"titre": "SanlamAllianz – Our story (vision, raison d'être, piliers)", "url": "https://www.sanlamallianz.com/en/about-us/our-story", "type": "Site officiel"},
+    "allianz_2022": {"titre": "Allianz – Sanlam and Allianz join forces to create African insurance giant (04/05/2022)", "url": "https://www.allianz.com/en/press/news/financials/stakes_investments/220504_Allianz-Sanlam-join-forces-to-create-African-insurance-giant.html", "type": "Communiqué"},
+    "allianz_2023": {"titre": "Allianz – Newly launched SanlamAllianz to provide insurance and financial services in 27 African markets (05/09/2023)", "url": "https://www.allianz.com/en/mediacenter/news/financials/stakes_investments/230905_Allianz-SanlamAllianz-to-provide-insurance-and-financial-services.html", "type": "Communiqué"},
+    "allianz_2024": {"titre": "Allianz – Allianz Europe BV increases its shareholding to 49% in Sanlam Allianz Africa (20/12/2024)", "url": "https://www.allianz.com/en/mediacenter/news/articles/241220-voluntary-announcement.html", "type": "Communiqué"},
+    "ecomatin_fusion": {"titre": "EcoMatin – Assurances : détails sur la fusion-absorption de Sanlam et Allianz au Cameroun (20/03/2024)", "url": "https://ecomatin.net/assurances-details-sur-la-fusion-absorption-de-sanlam-et-allianz-au-cameroun", "type": "Presse"},
+    "ecomatin_marche": {"titre": "EcoMatin – Assurances : le marché camerounais frôle 300 milliards FCFA en 2025 (25/03/2026)", "url": "https://ecomatin.net/assurances-le-marche-camerounais-frole-300-milliards-fcfa-en-2025-porte-par-lauto-et-la-sante", "type": "Presse"},
+    "ecomatin_vie": {"titre": "EcoMatin – SanlamAllianz, Prudential et Wafa contrôlent 69 % du marché de l'assurance vie à fin 2025 (25/03/2026)", "url": "https://ecomatin.net/cameroun-sanlamallianz-prudential-et-wafa-controlent-69-du-marche-de-lassurance-vie-a-fin-2025", "type": "Presse"},
+    "ecomatin_dg": {"titre": "EcoMatin – CIMA : Laya Sidibé obtient son agrément de DG de SanlamAllianz Cameroun Assurances Vie", "url": "https://ecomatin.net/cima-laya-sidibe-obtient-son-agrement-de-dg-de-sanlamallianz-cameroun-assurances-vie", "type": "Presse"},
+    "atlas_access": {"titre": "Atlas Magazine – SanlamAllianz Assurances Vie and Access Bank introduce new bancassurance product (30/10/2024)", "url": "https://atlas-mag.net/en/articles/sanlamallianz-assurances-vie-and-access-bank-introduce-new-bancassurance-product-0", "type": "Presse"},
+    "financialafrik_app": {"titre": "Financial Afrik – Cameroun : SanlamAllianz digitalise son offre avec une application mobile (07/01/2026)", "url": "https://www.financialafrik.com/2026/01/07/cameroun-sanlamallianz-digitalise-son-offre-avec-une-application-mobile/", "type": "Presse"},
+    "atlas_dividendes": {"titre": "Atlas Magazine – CIMA : réformes réglementaires pour les dividendes et la micro-assurance (23/07/2026)", "url": "https://atlas-mag.net/fr/articles/cima-reformes-reglementaires-pour-les-dividendes-et-la-micro-assurance", "type": "Presse"},
+}
+
+# Déclinaison locale (proposition de l'équipe), alignée sur la vision officielle du Groupe.
 VISION = (
     "Être l'assureur vie de référence au Cameroun, reconnu pour la solidité de ses engagements "
     "envers les assurés et pour une croissance rentable portée par l'innovation et le digital."

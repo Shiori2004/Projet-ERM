@@ -116,7 +116,8 @@ R = [
         "processus": ("management", "Gestion du capital"),
         "objectifs": ["OS2"], "approche": "descendante",
         "donnee": "Marge 2025 : 8 272 M disponibles pour 7 585 M exigés (109 %, surplus 688 M) ; 112 % en 2024. "
-                  "Précédent : Allianz Vie à 40 % en 2018 et 98 % en 2019.",
+                  "Précédent : Allianz Vie à 40 % en 2018 et 98 % en 2019. Depuis 2026, la CIMA conditionne les dividendes à la marge "
+                  "de solvabilité et à la couverture des engagements.",
         "proba_brute": 3, "impact_brut": 5,
         "controles": ["Outils de gestion du capital", "Suivi trimestriel Groupe", "Budget 2026 à 129 %"],
         "efficacite": 3, "proba_nette": 2, "impact_net": 5,
@@ -373,7 +374,8 @@ R = [
         "consequences": ["Perte de part de marché", "Baisse des marges"],
         "processus": ("management", "Pilotage stratégique"),
         "objectifs": ["OS1"], "approche": "descendante",
-        "donnee": "Part de marché 31 % (+2 pts) ; 10 compagnies vie, les 3 premières font ≈70 % du marché.",
+        "donnee": "Part de marché 31 % (+2 pts) ; marché vie de 102,7 Mds FCFA (+5,5 %), 10 compagnies, les 3 premières font 69 % "
+                  "du marché (EcoMatin, mars 2026). Le marché croît moins vite que SAZ Vie (+13 %).",
         "proba_brute": 4, "impact_brut": 3,
         "controles": ["Veille concurrentielle", "Innovation produits (UC, maladies redoutées)"],
         "efficacite": 3, "proba_nette": 3, "impact_net": 3,
@@ -387,7 +389,8 @@ R = [
         "consequences": ["Doublons, erreurs, perte de compétences"],
         "processus": ("management", "Pilotage stratégique"),
         "objectifs": ["OS3"], "approche": "descendante",
-        "donnee": "Cartographie 2025 : 29 risques dont plusieurs liés à l'intégration ; 88 % de satisfaction interne.",
+        "donnee": "Cartographie 2025 : 29 risques dont plusieurs liés à l'intégration ; 88 % de satisfaction interne. "
+                  "La société absorbée (Sanlam Life Cameroon) apportait un actif net de −3,2 Mds FCFA (EcoMatin, 2024).",
         "proba_brute": 3, "impact_brut": 3,
         "controles": ["Retraite stratégique et communication interne", "Politiques Groupe déployées"],
         "efficacite": 3, "proba_nette": 2, "impact_net": 3,
