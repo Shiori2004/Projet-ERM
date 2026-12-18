@@ -1,5 +1,7 @@
 import { pct, useApi } from '../api.js'
 import { Carte, Chargement, Statut, Zone } from './ui.jsx'
+import { useT } from '../preferences.jsx'
+import { nombre } from '../api.js'
 
 const fmt = (v, u) => (u === '%' ? pct(v, 0) : `${v}`)
 
@@ -9,8 +11,9 @@ const fmt = (v, u) => (u === '%' ? pct(v, 0) : `${v}`)
  */
 export default function ComparaisonVie() {
   const etat = useApi('comparaison-vie', { global: true })
+  const t = useT()
   return (
-    <Carte titre="Comparaison des deux assureurs vie" className="comparatif">
+    <Carte titre={t('Comparaison des deux assureurs vie')} className="comparatif">
       <Chargement etat={etat}>
         {(c) => {
           const [a, b] = c.perimetres
@@ -18,13 +21,13 @@ export default function ComparaisonVie() {
           return (
             <>
               <p className="muted">
-                {c.nombre_risques_communs} risques vie communs, mêmes échelles et mêmes zones. Criticité nette moyenne :{' '}
-                <strong>{c.moyennes[a.id].nette.toFixed(1).replace('.', ',')}</strong> pour {a.nom} ({a.exercice}),{' '}
-                <strong>{c.moyennes[b.id].nette.toFixed(1).replace('.', ',')}</strong> pour {b.nom} ({b.exercice}).
+                {t('{n} risques vie communs, mêmes échelles et mêmes zones. Criticité nette moyenne :', { n: c.nombre_risques_communs })}{' '}
+                <strong>{nombre(c.moyennes[a.id].nette)}</strong> {t('pour')} {a.nom} ({a.exercice}),{' '}
+                <strong>{nombre(c.moyennes[b.id].nette)}</strong> {t('pour')} {b.nom} ({b.exercice}).
               </p>
               <div className="grille-2">
                 <div>
-                  <h3>KRI communs</h3>
+                  <h3>{t('KRI communs')}</h3>
                   <table className="tableau compact comparatif-table">
                     <thead><tr><th>KRI</th><th className="num">{a.nom}</th><th className="num">{b.nom}</th></tr></thead>
                     <tbody>
@@ -43,9 +46,9 @@ export default function ComparaisonVie() {
                   </table>
                 </div>
                 <div>
-                  <h3>Criticité nette des risques communs (plus grands écarts en premier)</h3>
+                  <h3>{t('Criticité nette des risques communs (plus grands écarts en premier)')}</h3>
                   <table className="tableau compact comparatif-table">
-                    <thead><tr><th>Risque</th><th>{a.nom}</th><th>{b.nom}</th></tr></thead>
+                    <thead><tr><th>{t('Risque')}</th><th>{a.nom}</th><th>{b.nom}</th></tr></thead>
                     <tbody>
                       {top.map((r) => (
                         <tr key={r.code}>
@@ -58,7 +61,7 @@ export default function ComparaisonVie() {
                   </table>
                 </div>
               </div>
-              <p className="notice notice--date petit">{c.avertissement} Les risques IARD de Belife sont présentés à part et ne sont pas comparés.</p>
+              <p className="notice notice--date petit">{c.avertissement} {t('Les risques IARD de Belife sont présentés à part et ne sont pas comparés.')}</p>
             </>
           )
         }}
