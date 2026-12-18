@@ -12,13 +12,12 @@ export default function Registre() {
   const FAMILLES = ref.donnees?.familles || {}
   const [famille, setFamille] = useState('')
   const [approche, setApproche] = useState('')
-  const [origine, setOrigine] = useState('')
   const [recherche, setRecherche] = useState('')
   const [choisi, setChoisi] = useState(null)
   return (
     <Chargement etat={etat}>
       {(risques) => {
-        const filtres = risques.filter((r) => (!famille || r.famille === famille) && (!approche || r.approche === approche) && (!origine || r.origine === origine)
+        const filtres = risques.filter((r) => (!famille || r.famille === famille) && (!approche || r.approche === approche)
           && (!recherche || `${r.code} ${r.libelle} ${r.description}`.toLowerCase().includes(recherche.toLowerCase())))
         return (
           <>
@@ -45,11 +44,6 @@ export default function Registre() {
                 <option value="">Les deux approches</option>
                 <option value="descendante">Descendante (direction)</option>
                 <option value="ascendante">Ascendante (opérationnels)</option>
-              </select>
-              <select value={origine} onChange={(e) => setOrigine(e.target.value)} aria-label="Origine">
-                <option value="">Registre complet</option>
-                <option value="initial">Registre initial</option>
-                <option value="cours">Ajoutés grâce au cours</option>
               </select>
               <span className="muted">{filtres.length} risque(s)</span>
             </div>
