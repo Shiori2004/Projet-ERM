@@ -1,16 +1,11 @@
-// Apports du cours ERM (ENSPY) : grille COSO, opportunités, réponses 4T, culture du risque, plans de continuité.
+// Analyses complémentaires : grille COSO, opportunités, réponses 4T, culture du risque, plans de continuité.
 import { millions, useApi } from '../api.js'
 import { Carte, Chargement, Zone } from './ui.jsx'
 
 export const COSO = { strategique: 'Stratégique', operationnel: 'Opérationnel', reporting: 'Reporting', conformite: 'Conformité' }
 export const NIVEAUX = { entite: 'Entité', division: 'Division', unite: 'Unité commerciale', filiale: 'Filiale / Groupe' }
 
-/** Étiquette « Cours » pour un risque ajouté grâce au cours. */
-export function BadgeCours({ outil }) {
-  return <span className="badge-cours" title={`Ajouté grâce au cours : ${outil}`}>Cours</span>
-}
-
-/** Cube COSO : catégories d'objectifs × niveaux de l'organisation, avant / après les ajouts du cours. */
+/** Cube COSO : catégories d'objectifs × niveaux de l'organisation (contrôle d'exhaustivité). */
 export function GrilleCoso({ onChoisir }) {
   const etat = useApi('coso')
   return (
@@ -19,11 +14,9 @@ export function GrilleCoso({ onChoisir }) {
         <>
           <Carte titre="Contrôle d'exhaustivité par le cube COSO">
             <p className="section-intro">
-              Le cours recommande de croiser chaque risque avec les quatre catégories d'objectifs du COSO et les niveaux de
-              l'organisation, puis de combler les cases vides. Le registre initial comptait {g.nombre_initial} risques et
-              laissait {g.cases_vides_avant} cases vides sur {g.cellules.length} ; la grille, les taxonomies et la
-              décomposition du risque biométrique en ont fait émerger {g.nombre_ajoutes} de plus
-              ({g.cases_vides_apres} cases restent vides).
+              Chacun des {g.nombre_initial + g.nombre_ajoutes} risques est rattaché à l'une des quatre catégories d'objectifs du
+              référentiel COSO et au niveau de l'organisation où il naît. La grille vérifie que l'identification couvre tous
+              les objectifs et tous les niveaux ; {g.cases_vides_apres} case(s) sur {g.cellules.length} ne contiennent aucun risque.
             </p>
             <div className="table-defile">
               <table className="tableau grille-coso">
@@ -36,11 +29,11 @@ export function GrilleCoso({ onChoisir }) {
                       <th scope="row">{c.libelle}<br /><small className="muted">{c.definition}</small></th>
                       {g.niveaux.map((n) => {
                         const cel = g.cellules.find((x) => x.categorie === c.code && x.niveau === n.code)
-                        const vide = !cel.initiaux.length && !cel.ajoutes.length
+                        const codes = [...cel.initiaux, ...cel.ajoutes].sort()
+                        const vide = !codes.length
                         return (
-                          <td key={n.code} className={cel.initiaux.length ? '' : vide ? 'case-vide' : 'case-comblee'}>
-                            {cel.initiaux.map((code) => <button key={code} type="button" className="code-risque" onClick={() => onChoisir?.(code)}>{code}</button>)}
-                            {cel.ajoutes.map((code) => <button key={code} type="button" className="code-risque code-risque--cours" onClick={() => onChoisir?.(code)}>{code}</button>)}
+                          <td key={n.code} className={vide ? 'case-vide' : ''}>
+                            {codes.map((code) => <button key={code} type="button" className="code-risque" onClick={() => onChoisir?.(code)}>{code}</button>)}
                             {vide && <span className="muted petit">Aucun risque</span>}
                           </td>
                         )
@@ -51,28 +44,13 @@ export function GrilleCoso({ onChoisir }) {
               </table>
             </div>
             <p className="legende-simple petit">
-              <span className="code-risque">TV01</span> registre initial · <span className="code-risque code-risque--cours">RP01</span> ajouté grâce au cours ·
-              <span className="case-exemple case-comblee" /> case vide comblée · <span className="case-exemple case-vide" /> case encore vide
+              Cliquer sur un code ouvre la fiche du risque · <span className="case-exemple case-vide" /> case sans risque ·
+              {' '}{g.par_categorie.map((c) => `${c.libelle} : ${c.initiaux + c.ajoutes}`).join(' · ')}
             </p>
+            <p className="muted petit">Composantes du COSO appliquées à chaque catégorie : {g.composantes.join(', ')}.</p>
           </Carte>
-          <div className="grille-2">
-            <Carte titre="Ajouts par outil du cours">
-              <table className="tableau compact">
-                <thead><tr><th>Outil</th><th className="num">Risques</th><th>Codes</th></tr></thead>
-                <tbody>{g.outils.map((o) => <tr key={o.outil}><td>{o.outil}</td><td className="num">{o.risques.length}</td><td className="petit">{o.risques.join(', ')}</td></tr>)}</tbody>
-              </table>
-              <p className="muted petit">Composantes du COSO appliquées à chaque catégorie : {g.composantes.join(', ')}.</p>
-            </Carte>
-            <Carte titre="Par catégorie d'objectifs">
-              <table className="tableau compact">
-                <thead><tr><th>Catégorie</th><th className="num">Initiaux</th><th className="num">Ajoutés</th><th className="num">Total</th></tr></thead>
-                <tbody>{g.par_categorie.map((c) => <tr key={c.code}><td>{c.libelle}</td><td className="num">{c.initiaux}</td><td className="num">{c.ajoutes}</td><td className="num"><strong>{c.initiaux + c.ajoutes}</strong></td></tr>)}</tbody>
-              </table>
-              <p className="muted petit">La catégorie Reporting (fiabilité de l'information financière) était presque absente : elle devient la famille RP.</p>
-            </Carte>
-          </div>
           <Carte titre="Opportunités (risques positifs)">
-            <p className="section-intro">« Le risque n'est pas seulement une menace, c'est une opportunité » : ces risques positifs ne sont pas notés sur la carte des menaces mais suivis par un indicateur.</p>
+            <p className="section-intro">Le risque n'est pas seulement une menace : ces risques positifs ne sont pas notés sur la carte des menaces mais suivis par un indicateur.</p>
             <div className="grille-3">
               {g.opportunites.map((o) => (
                 <div key={o.code} className="bloc bloc--opportunite">
@@ -90,7 +68,7 @@ export function GrilleCoso({ onChoisir }) {
   )
 }
 
-/** Les 4T du cours : réponse de chaque risque et test économique. */
+/** Les 4T : réponse de chaque risque et test économique. */
 export function Reponses4T() {
   const etat = useApi('reponses')
   return (
@@ -101,8 +79,8 @@ export function Reponses4T() {
           <>
             <Carte titre="Les 4T : réduire, éviter, transférer, accepter">
               <p className="section-intro">
-                Chaque risque du registre reçoit une réponse. Selon le cours, toute réponse doit être économique : le plan
-                d'action doit coûter moins que la perte qu'il évite. La perte évitée sert donc de budget annuel maximal.
+                Chaque risque du registre reçoit une réponse. Toute réponse doit être économique : le plan d'action doit
+                coûter moins que la perte qu'il évite. La perte évitée sert donc de budget annuel maximal.
               </p>
               <div className="tuiles">
                 {d.types.map((t) => (
@@ -149,7 +127,7 @@ export function Reponses4T() {
 
 const NOTE_CLASSE = { 1: 'z-crit', 2: 'z-warn', 3: 'z-ok', 4: 'z-ok' }
 
-/** Culture du risque (cours, partie III) et plans de continuité d'activité. */
+/** Culture du risque et plans de continuité d'activité. */
 export function CultureEtContinuite() {
   const etat = useApi('culture')
   return (
@@ -157,7 +135,7 @@ export function CultureEtContinuite() {
       {(c) => (
         <>
           <Carte titre="Culture du risque : diagnostic des six piliers">
-            <p className="section-intro">« Une culture défaillante rend les modèles mathématiques et les contrôles inopérants. » Diagnostic établi à partir des constats du registre.</p>
+            <p className="section-intro">Une culture du risque défaillante rend les modèles et les contrôles inopérants. Diagnostic établi à partir des constats du registre.</p>
             <table className="tableau">
               <thead><tr><th>Pilier</th><th>Niveau</th><th>Constat</th><th>Action</th></tr></thead>
               <tbody>

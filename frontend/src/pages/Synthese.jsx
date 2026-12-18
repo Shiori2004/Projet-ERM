@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { Activity, ArrowRight, Banknote, ChartPie, Landmark, ShieldCheck, TrendingUp, Trophy } from 'lucide-react'
 import { formater, useApi } from '../api.js'
 import { Avertissement, Carte, Chargement, Statut, Tuile } from '../components/ui.jsx'
-import ComparaisonVie from '../components/ComparaisonVie.jsx'
 import { ETAPES } from '../etapes.js'
 import { LOGOS, logoEnspy } from '../marque.js'
 import { usePerimetre } from '../perimetre.jsx'
@@ -87,7 +86,6 @@ export default function Synthese() {
                     <Link to="/indicateurs" className="link-arrow">Voir tous les KPI et KRI <Fleche /></Link>
                   </Carte>
                 </div>
-                {s.perimetre.comparable_vie && <section className="section"><ComparaisonVie /></section>}
               </>
             )
           }}
@@ -118,7 +116,7 @@ export default function Synthese() {
           <div>
             <h2 className="section-title">Une méthode lisible</h2>
             <p>
-              Criticité = probabilité × impact, sur des échelles de 1 à 5, identiques pour SanlamAllianz et Belife. Les zones
+              Criticité = probabilité × impact, sur des échelles de 1 à 5. Les zones
               d'appétence, de tolérance et hors tolérance guident les décisions ; chaque risque cite la donnée factuelle qui
               justifie sa notation.
             </p>

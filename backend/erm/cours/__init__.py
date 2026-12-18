@@ -30,11 +30,11 @@ def _familles(familles):
 
 def _indicateurs(p, c):
     return [
-        {"code": "KRI-SCR", "type": "KRI", "nom": "Ratio de solvabilité (SCR simplifié, cours)",
+        {"code": "KRI-SCR", "type": "KRI", "nom": "Ratio de solvabilité (SCR simplifié)",
          "formule": "Fonds propres éligibles / SCR (formule standard simplifiée, VaR 99,5 % à un an)", "unite": "%",
          "frequence": "Trimestrielle", "valeur": c["ratio"], "sens": "plancher", "alerte": 1.5, "limite": 1.0,
          "risques": ["FI01"], "objectif": "OS2", "origine": "cours"},
-        {"code": "KPI-RORAC", "type": "KPI", "nom": "RORAC (rentabilité du capital consommé, cours)",
+        {"code": "KPI-RORAC", "type": "KPI", "nom": "RORAC (rentabilité du capital consommé)",
          "formule": "Résultat net / SCR", "unite": "%", "frequence": "Annuelle", "valeur": c["rorac"],
          "sens": "plancher", "alerte": 0.10, "limite": 0.0, "risques": ["FI01"], "objectif": "OS2", "origine": "cours"},
     ]

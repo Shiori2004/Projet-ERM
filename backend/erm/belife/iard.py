@@ -369,8 +369,7 @@ OBJECTIFS = [
 
 CONTEXTE = {
     "intro": "Belife Insurance General est la société IARD (non-vie) du groupe Belife au Cameroun, ex-Prudential Beneficial "
-             "General Insurance. Exercice 2025 : états CIMA et rapports du dossier annuel. Ses risques sont présentés à part, "
-             "sans comparaison avec les sociétés vie. Vision et mission de la société : propositions de l'équipe.",
+             "General Insurance. Exercice 2025 : états CIMA et rapports du dossier annuel. Vision et mission de la société : propositions de l'équipe.",
     "identite": {
         "Raison sociale": "Belife Insurance General Cameroun S.A. (ex-Prudential Beneficial General Insurance)",
         "Forme": "Société anonyme avec conseil d'administration, régie par le Code CIMA et l'Acte uniforme OHADA",
@@ -523,7 +522,7 @@ PERIMETRE = Perimetre(
         "marque": "Belife IARD Cameroun · 2025",
         "hero_titre": "Gestion des risques de Belife IARD Cameroun",
         "hero_texte": "La démarche ERM en sept étapes appliquée à la société non-vie du groupe Belife : santé, automobile, "
-                      "dommages. Risques présentés à part, sans comparaison avec les sociétés vie.",
+                      "dommages.",
         "kicker": "Belife IARD · ERM",
         "chiffres_titre": "Chiffres clés 2025",
         "chiffres_intro": "Issus des états CIMA et du rapport annuel de gestion 2025 de Belife Insurance General (montants en FCFA).",

@@ -5,6 +5,6 @@ export const ETAPES = [
   { n: 3, to: '/risques-bruts', court: 'Risques bruts', titre: 'Évaluer les risques bruts', resume: 'Échelles de probabilité et d\'impact, criticité brute et carte des risques.' },
   { n: 4, to: '/strategies', court: 'Stratégies', titre: 'Définir les stratégies de maîtrise', resume: 'Traitement, actions, responsables et échéances pour les risques prioritaires.' },
   { n: 5, to: '/indicateurs', court: 'KPI et KRI', titre: 'Fixer les KPI et les KRI', resume: 'Formules, fréquences, seuils d\'alerte et limites, valeurs calculées à partir des états CIMA.' },
-  { n: 6, to: '/risques-nets', court: 'Risques nets', titre: 'Évaluer les risques nets', resume: 'Efficacité des contrôles, carte nette avec appétence et tolérance, comparaison.' },
+  { n: 6, to: '/risques-nets', court: 'Risques nets', titre: 'Évaluer les risques nets', resume: 'Efficacité des contrôles, carte nette avec appétence et tolérance, évolution brut / net.' },
   { n: 7, to: '/gouvernance', court: 'Gouvernance', titre: 'Limites et gouvernance', resume: 'Limites, pistes d\'amélioration, matrice d\'engagement et trois lignes de défense.' },
 ]

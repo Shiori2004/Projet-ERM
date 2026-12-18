@@ -46,7 +46,7 @@ export default function Indicateurs() {
                   ))}
                 </tbody>
               </table>
-              <p className="muted petit">KRI-SCR et KPI-RORAC : indicateurs d'appétence recommandés par le cours (solvabilité et rentabilité ajustée au risque), calculés sur la page <Link to="/capital">Capital et stress tests</Link>.</p>
+              <p className="muted petit">KRI-SCR et KPI-RORAC : indicateurs d'appétence (solvabilité et rentabilité ajustée au risque), calculés sur la page <Link to="/capital">Capital et stress tests</Link>.</p>
               <p className="muted petit">Seuil d'alerte : déclenche une analyse par le propriétaire du risque. Limite : remontée immédiate au comité des risques et plan d'action.</p>
             </Carte>
           </>
