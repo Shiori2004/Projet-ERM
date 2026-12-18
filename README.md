@@ -88,6 +88,27 @@ http://localhost:5000 (Flask sert alors le front compilé).
 
 Tests de l'API : `cd backend && python -m pytest`.
 
+## Mise en ligne (GitHub Pages)
+
+Les données de l'ERM sont fixes : le site en ligne est une version statique, sans serveur Python.
+`backend/export_statique.py` enregistre chaque réponse de l'API en fichier JSON (`frontend/public/donnees/`),
+puis `npm run build:statique` compile l'interface pour qu'elle lise ces fichiers au lieu d'appeler Flask.
+
+Le workflow `.github/workflows/pages.yml` fait tout cela (tests compris) et publie le site à chaque mise à jour de
+`main`, à l'adresse https://shiori2004.github.io/projet-erm/. À faire une seule fois dans le dépôt :
+**Settings > Pages > Build and deployment > Source : GitHub Actions**.
+
+Tester la version statique en local :
+
+```bash
+python backend/export_statique.py
+cd frontend
+npm run build:statique
+npm run preview -- --mode statique
+```
+
+Après une modification des notations ou des données, il suffit de pousser sur `main` : le site se met à jour seul.
+
 ## Points d'API
 
 Chaque point accepte `?perimetre=sanlamallianz|belife-vie|belife-iard` (par défaut `sanlamallianz`).
