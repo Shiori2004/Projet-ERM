@@ -2,7 +2,9 @@ import pytest
 
 from app import create_app
 from erm.calculs import zone
-from erm.risques import REGISTRE
+from erm.perimetres import PERIMETRES
+
+REGISTRE = PERIMETRES["sanlamallianz"].registre
 
 
 @pytest.fixture
@@ -28,7 +30,7 @@ def test_zones():
 
 def test_toutes_les_familles_couvertes(client):
     familles = {r["famille"] for r in client.get("/api/risques").get_json()}
-    assert familles == {"TV", "FI", "OP", "CO", "ST", "IM"}
+    assert familles == {"TV", "FI", "OP", "CO", "RP", "ST", "IM"}
 
 
 def test_chaque_risque_prioritaire_a_une_strategie(client):

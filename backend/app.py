@@ -9,6 +9,7 @@ from flask import Flask, abort, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 from erm.calculs import ECHELLES, SEUIL_PRIORITAIRE, ZONES, carte, comparaison, evaluer_indicateurs, registre_evalue
+from erm import cours
 from erm.comparaison_vie import comparaison_vie
 from erm.perimetres import COMPAGNIES, PERIMETRES, perimetre
 
@@ -136,6 +137,25 @@ def create_app():
             "matrice_engagement": p.matrice_engagement,
             "gouvernance": p.gouvernance,
         })
+
+    # ------------------------------------------------------------ Apports du cours ERM
+    @app.get("/api/coso")
+    def get_coso():
+        p = p_courant()
+        return jsonify(cours.grille_coso(p, registre_evalue(p)))
+
+    @app.get("/api/reponses")
+    def get_reponses():
+        p = p_courant()
+        return jsonify(cours.reponses(p, registre_evalue(p)))
+
+    @app.get("/api/capital")
+    def get_capital():
+        return jsonify(cours.capital(p_courant()))
+
+    @app.get("/api/culture")
+    def get_culture():
+        return jsonify(cours.culture_du_risque(p_courant()))
 
     @app.get("/api/finances")
     def finances():

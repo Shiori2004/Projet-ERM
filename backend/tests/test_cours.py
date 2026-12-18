@@ -1,0 +1,75 @@
+"""Tests des apports du cours ERM : COSO, nouveaux risques, 4T, SCR / RORAC, stress tests, culture, PCA."""
+
+import pytest
+
+from app import create_app
+from erm.cours.capital import agreger
+from erm.perimetres import PERIMETRES
+
+
+@pytest.fixture
+def client():
+    return create_app().test_client()
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_plus_de_30_risques_et_reporting_couvert(client, pid):
+    rs = client.get(f"/api/risques?perimetre={pid}").get_json()
+    assert len(rs) > 35
+    assert all(r["coso"] in ("strategique", "operationnel", "reporting", "conformite") for r in rs)
+    assert all(r["niveau"] in ("entite", "division", "unite", "filiale") for r in rs)
+    assert all(r["outil_cours"] for r in rs if r["origine"] == "cours")
+    g = client.get(f"/api/coso?perimetre={pid}").get_json()
+    rep = next(c for c in g["par_categorie"] if c["code"] == "reporting")
+    assert rep["initiaux"] + rep["ajoutes"] >= 2
+    assert g["cases_vides_apres"] < g["cases_vides_avant"]
+    assert g["nombre_initial"] + g["nombre_ajoutes"] == len(rs)
+    assert len(g["opportunites"]) >= 3
+
+
+def test_codes_vie_communs():
+    a = {r["code"]: r["libelle"] for r in PERIMETRES["sanlamallianz"].registre}
+    b = {r["code"]: r["libelle"] for r in PERIMETRES["belife-vie"].registre}
+    nouveaux = {r["code"] for r in PERIMETRES["belife-vie"].registre if r["origine"] == "cours"}
+    for code in nouveaux & set(a):
+        assert a[code] == b[code], code
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_reponses_4t(client, pid):
+    d = client.get(f"/api/reponses?perimetre={pid}").get_json()
+    assert sum(d["repartition"].values()) == len(d["risques"])
+    for r in d["risques"]:
+        assert r["perte_evitee"] >= 0
+        if r["zone_nette"] == "appetence" and not r["plan"]:
+            assert r["principale"] == "Accepter"
+
+
+def test_agregation_diversifie():
+    assert agreger({"a": 3, "b": 4}, {}) == pytest.approx(5)
+    assert agreger({"a": 3, "b": 4}, {("a", "b"): 1.0}) == pytest.approx(7)
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_capital_et_stress(client, pid):
+    c = client.get(f"/api/capital?perimetre={pid}").get_json()
+    assert c["bscr"] < c["somme_modules"]
+    assert c["scr"] == pytest.approx(c["bscr"] + c["operationnel"]["valeur"], abs=1)
+    assert c["ratio"] == pytest.approx(c["fonds_propres"] / c["scr"], abs=1e-3)
+    for m in c["modules"]:
+        assert m["valeur"] <= m["somme"]
+    assert len(c["stress"]) == 5
+    assert {s["zone"] for s in c["stress"]} <= {"appetence", "surveillance", "stress"}
+    inds = {i["code"]: i for i in client.get(f"/api/indicateurs?perimetre={pid}").get_json()}
+    assert inds["KRI-SCR"]["valeur"] == pytest.approx(c["ratio"], abs=1e-3)
+    assert inds["KPI-RORAC"]["valeur"] == pytest.approx(c["rorac"], abs=1e-3)
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_culture_et_pca(client, pid):
+    d = client.get(f"/api/culture?perimetre={pid}").get_json()
+    assert len(d["enquete"]) == 5
+    assert {x["pilier"] for x in d["diagnostic"]} == set(d["piliers"])
+    codes = {r["code"] for r in PERIMETRES[pid].registre}
+    for plan in d["pca"]:
+        assert set(plan["risques"]) <= codes and plan["responsable"]

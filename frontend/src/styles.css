@@ -649,3 +649,17 @@ p { margin: 0 0 0.75rem; }
 .comparatif { border-top: 3px solid var(--ciel-500); }
 .comparatif-table td { vertical-align: middle; }
 .comparatif .notice { margin-top: 1rem; }
+
+/* ------------------------------------------------------------ Apports du cours ERM */
+.badge-cours { display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 999px; background: var(--gold-50); color: #7a5600; border: 1px solid var(--gold-400); vertical-align: middle; }
+.table-defile { overflow-x: auto; }
+.grille-coso th[scope="row"] { min-width: 180px; font-weight: 600; text-align: left; }
+.grille-coso td { min-width: 150px; }
+.grille-coso td.case-vide, .case-exemple.case-vide { background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 6px, #eceff4 6px, #eceff4 8px) !important; }
+.grille-coso td.case-comblee, .case-exemple.case-comblee { background: var(--gold-50) !important; }
+.case-exemple { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--line-strong); vertical-align: middle; margin: 0 4px 0 8px; }
+.code-risque { display: inline-block; margin: 2px; padding: 1px 6px; font: 600 0.78rem var(--font-sans); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--navy-800); cursor: pointer; }
+.code-risque--cours { border-color: var(--gold-400); background: var(--gold-50); color: #7a5600; }
+.code-risque:hover, .code-risque:focus-visible { background: var(--navy-800); color: #fff; }
+.bloc--opportunite { border-top: 3px solid var(--ok); }
+.tableau tr.ligne-total td { background: var(--navy-50) !important; }

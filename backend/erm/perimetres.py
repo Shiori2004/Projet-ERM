@@ -49,7 +49,8 @@ class Perimetre:
 def _charger():
     from . import sanlamallianz
     from .belife import iard, vie
-    return {p.id: p for p in (sanlamallianz.PERIMETRE, vie.PERIMETRE, iard.PERIMETRE)}
+    from .cours import enrichir  # apports du cours ERM : COSO, nouveaux risques, SCR, RORAC
+    return {p.id: enrichir(p) for p in (sanlamallianz.PERIMETRE, vie.PERIMETRE, iard.PERIMETRE)}
 
 
 PERIMETRES = _charger()

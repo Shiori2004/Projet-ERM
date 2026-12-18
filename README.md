@@ -24,12 +24,29 @@ sont présentés à part, sans comparaison.
 | Étape | Page | Contenu |
 |---|---|---|
 | 1 | Contexte | Identité, vision, mission, 3 objectifs stratégiques, organisation, processus, SWOT, parties prenantes |
-| 2 | Identification des risques | Registre codifié de 28 risques (TV, FI, OP, CO, ST, IM), approche descendante / ascendante, processus, objectifs |
+| 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 40 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
 | 3 | Risques bruts | Échelles 1 à 5, criticité = probabilité × impact, carte des risques bruts |
-| 4 | Stratégies de maîtrise | 15 risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance |
+| 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance ; réponse 4T et test économique pour tous les risques |
 | 5 | KPI et KRI | 22 indicateurs : formule, fréquence, seuil d'alerte, limite, valeur 2025 calculée, statut |
 | 6 | Risques nets | Efficacité des contrôles, carte nette avec zones d'appétence / tolérance, comparaison brut / net |
-| 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues |
+| 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues, culture du risque, plans de continuité |
+
+Annexe « Capital et stress » : SCR simplifié (VaR 99,5 %, agrégation avec diversification), ratio de solvabilité,
+RORAC et cinq stress tests par périmètre avec zones d'appétence, de surveillance et de stress.
+
+### Apports du cours ERM (ENSPY, M2 Actuariat)
+
+Module `backend/erm/cours/`, appliqué aux trois périmètres :
+- **Cube COSO** : chaque risque est classé par catégorie d'objectifs (stratégique, opérationnel, reporting,
+  conformité) et par niveau (entité, division, unité commerciale, filiale / Groupe) ; la grille montre les cases vides
+  avant et après les ajouts.
+- **Nouveaux risques** (`nouveaux_risques.py`, marqués « Cours ») trouvés grâce au cube COSO, à la taxonomie des risques,
+  au risque opérationnel de Bâle II, à la décomposition du risque biométrique (niveau, tendance, volatilité) et au risque
+  lié aux personnes (agence, biais, aléa moral). Nouvelle famille **RP · Reporting**.
+- **4T** (réduire, éviter, transférer, accepter) avec perte évitée comme budget maximal (`complements.py`).
+- **SCR, ratio de solvabilité, RORAC, stress tests** (`capital.py`) : hypothèses affichées sur la page ; ordre de grandeur
+  pédagogique, pas un calcul réglementaire.
+- **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).
 
@@ -78,7 +95,8 @@ Chaque point accepte `?perimetre=sanlamallianz|belife-vie|belife-iard` (par déf
 
 `/api/synthese`, `/api/contexte`, `/api/referentiel`, `/api/risques` (`?famille=FI`, `?prioritaires=1`),
 `/api/risques/<code>`, `/api/cartes/brute`, `/api/cartes/nette`, `/api/strategies`,
-`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`.
+`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`,
+`/api/coso`, `/api/reponses` (4T), `/api/capital` (SCR et stress tests), `/api/culture` (culture du risque et PCA).
 
 ## Modifier l'analyse
 
