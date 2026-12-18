@@ -21,9 +21,9 @@ import { Avertissement } from './components/ui.jsx'
 const NAV = [
   { to: '/', label: 'Synthèse' },
   { to: '/contexte', label: 'Démarche ERM', inclut: ETAPES.map((e) => e.to) },
-  { to: '/capital', label: 'Capital et stress' },
+  { to: '/capital', label: 'Capital' },
   { to: '/comparaison', label: 'Comparaison' },
-  { to: '/finances', label: 'Données financières' },
+  { to: '/finances', label: 'Finances' },
   { to: '/sources', label: 'Sources' },
 ]
 
