@@ -18,15 +18,15 @@ export default function Capital() {
     <Chargement etat={etat}>
       {(c) => (
         <>
-          <EnTete surtitre="Apport du cours · quantification" titre="Capital, solvabilité et stress tests">
-            Le cours propose de quantifier les risques majeurs par la VaR à 99,5 % et de les agréger en un SCR avec effet
-            de diversification, puis de piloter l'appétence par le ratio de solvabilité et le RORAC. Calcul simplifié, à
-            visée pédagogique : la CIMA applique encore une marge de solvabilité forfaitaire.
+          <EnTete surtitre="Quantification du capital" titre="Capital, solvabilité et stress tests">
+            Les risques majeurs sont quantifiés par la VaR à 99,5 % et agrégés en un SCR avec effet de diversification ;
+            l'appétence est pilotée par le ratio de solvabilité et le RORAC. Calcul simplifié, à visée pédagogique : la CIMA
+            applique encore une marge de solvabilité forfaitaire.
           </EnTete>
           <div className="tuiles">
             <Tuile libelle="SCR simplifié" valeur={millions(c.scr)} note={`dont ${millions(c.operationnel.valeur)} de risque opérationnel`} />
             <Tuile libelle="Effet de diversification" valeur={`−${millions(c.diversification)}`} note={`${pct(c.diversification_pct, 0)} de la somme des modules`} />
-            <Tuile libelle="Ratio de solvabilité (cours)" valeur={pct(c.ratio, 0)} note={`Fonds propres ${millions(c.fonds_propres)} / SCR`} ton={c.ratio >= 1.5 ? 'vert' : c.ratio >= 1 ? 'or' : 'rouge'} />
+            <Tuile libelle="Ratio de solvabilité (SCR)" valeur={pct(c.ratio, 0)} note={`Fonds propres ${millions(c.fonds_propres)} / SCR`} ton={c.ratio >= 1.5 ? 'vert' : c.ratio >= 1 ? 'or' : 'rouge'} />
             <Tuile libelle="Marge CIMA (état C11)" valeur={pct(c.marge_cima.taux, 0)} note="Méthode forfaitaire réglementaire" ton={c.marge_cima.zone === 'appetence' ? 'vert' : c.marge_cima.zone === 'surveillance' ? 'or' : 'rouge'} />
             <Tuile libelle="RORAC" valeur={pct(c.rorac, 1)} note={`Résultat net ${millions(c.resultat_net)} / SCR`} ton={c.rorac >= 0.1 ? 'vert' : c.rorac >= 0 ? 'or' : 'rouge'} />
           </div>
@@ -64,9 +64,9 @@ export default function Capital() {
 
           <Carte titre="Zones de surveillance et de stress">
             <p className="section-intro">
-              Le cours place l'entreprise dans la zone de surveillance pour saisir les opportunités sans entrer dans la zone
+              L'objectif est d'opérer dans la zone de surveillance pour saisir les opportunités sans entrer dans la zone
               de non-acceptabilité. Chaque scénario est appliqué à la marge de solvabilité CIMA (marge minimale inchangée)
-              et au ratio du cours.
+              et au ratio de solvabilité fondé sur le SCR.
             </p>
             <div className="grille-3">
               {c.zones_stress.map((z) => (
@@ -75,7 +75,7 @@ export default function Capital() {
             </div>
             <div className="table-defile">
               <table className="tableau">
-                <thead><tr><th>Scénario</th><th>Hypothèse</th><th>Risques</th><th className="num">Perte</th><th className="num">Marge CIMA après choc</th><th>Zone</th><th className="num">Ratio du cours après choc</th></tr></thead>
+                <thead><tr><th>Scénario</th><th>Hypothèse</th><th>Risques</th><th className="num">Perte</th><th className="num">Marge CIMA après choc</th><th>Zone</th><th className="num">Ratio SCR après choc</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Situation actuelle</strong></td><td /><td /><td /><td className="num">{pct(c.marge_cima.taux, 0)}</td><td><ZoneStress zone={c.marge_cima.zone} /></td><td className="num">{pct(c.ratio, 0)}</td></tr>
                   {c.stress.map((s) => (

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
-import { BadgeCours, COSO, GrilleCoso } from '../components/Cours.jsx'
+import { COSO, GrilleCoso } from '../components/Cours.jsx'
 
 const TYPES = { management: 'Management', operationnel: 'Opérationnel', support: 'Support' }
 
@@ -23,8 +23,8 @@ export default function Registre() {
           <>
             <EnTete etape="2" titre="Identifier les risques : registre codifié">
               Risques identifiés à partir des objectifs stratégiques (approche descendante, direction) et des
-              processus (approche ascendante, opérationnels), classés en sept familles, puis complétés grâce aux outils du cours (cube COSO, taxonomies, risque biométrique,
-              risque lié aux personnes). Code = famille + numéro ; un même code désigne le même risque chez SanlamAllianz Vie et Belife Vie.
+              processus (approche ascendante, opérationnels), classés en sept familles. L'exhaustivité est contrôlée par le cube COSO (objectifs × niveaux de l'organisation)
+              et par les grandes familles de risques : financiers, opérationnels, biométriques, humains, stratégiques. Code = famille + numéro.
             </EnTete>
             <div className="tuiles">
               {Object.entries(FAMILLES).map(([k, v]) => (
@@ -53,7 +53,7 @@ export default function Registre() {
                 <tbody>
                   {filtres.map((r) => (
                     <tr key={r.code} onClick={() => setChoisi(r.code)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setChoisi(r.code)}>
-                      <td className="nowrap"><strong>{r.code}</strong>{r.origine === 'cours' && <> <BadgeCours outil={r.outil_cours} /></>}</td><td>{r.libelle}</td><td>{r.famille_libelle}</td>
+                      <td className="nowrap"><strong>{r.code}</strong></td><td>{r.libelle}</td><td>{r.famille_libelle}</td>
                       <td>{TYPES[r.processus.type]} – {r.processus.nom}</td><td>{r.objectifs.join(', ')}</td><td>{COSO[r.coso]}</td>
                       <td>{r.approche}</td><td>{r.proprietaire}</td><td><Zone zone={r.zone_brute} criticite={r.criticite_brute} /></td>
                     </tr>

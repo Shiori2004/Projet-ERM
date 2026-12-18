@@ -519,7 +519,7 @@ PERIMETRE = Perimetre(
     textes={
         "marque": "Belife Vie Cameroun · données 2018",
         "hero_titre": "Gestion des risques de Belife Vie Cameroun",
-        "hero_texte": "La même démarche ERM en sept étapes, avec les mêmes échelles et les mêmes zones, appliquée à la société vie "
+        "hero_texte": "La démarche ERM en sept étapes appliquée à la société vie "
                       "du groupe Belife (ex-Prudential Beneficial), deuxième assureur vie du Cameroun.",
         "kicker": "Belife Vie · ERM",
         "chiffres_titre": "Chiffres clés",

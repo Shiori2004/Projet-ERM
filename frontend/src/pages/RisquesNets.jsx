@@ -55,7 +55,7 @@ export default function RisquesNets() {
                 </ResponsiveContainer>
               </div>
             </Carte>
-            <Carte titre="Comparaison risque par risque">
+            <Carte titre="Brut et net, risque par risque">
               <table className="tableau cliquable">
                 <thead><tr><th>Code</th><th>Risque</th><th>Brut</th><th>Efficacité des contrôles</th><th className="num">Résiduel théorique</th><th>Net</th><th>Évolution</th></tr></thead>
                 <tbody>

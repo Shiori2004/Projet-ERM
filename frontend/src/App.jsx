@@ -12,6 +12,7 @@ import Gouvernance from './pages/Gouvernance.jsx'
 import Finances from './pages/Finances.jsx'
 import Sources from './pages/Sources.jsx'
 import Capital from './pages/Capital.jsx'
+import Comparaison from './pages/Comparaison.jsx'
 import { ETAPES } from './etapes.js'
 import { LOGOS, logoBelife, logoEnspy, logoSanlamAllianz } from './marque.js'
 import { SelecteurPerimetre, usePerimetre } from './perimetre.jsx'
@@ -21,6 +22,7 @@ const NAV = [
   { to: '/', label: 'Synthèse' },
   { to: '/contexte', label: 'Démarche ERM', inclut: ETAPES.map((e) => e.to) },
   { to: '/capital', label: 'Capital et stress' },
+  { to: '/comparaison', label: 'Comparaison' },
   { to: '/finances', label: 'Données financières' },
   { to: '/sources', label: 'Sources' },
 ]
@@ -140,7 +142,7 @@ export default function App() {
       </header>
 
       <main className="site-main">
-        {pathname !== '/' && <div className="container bandeau-date"><Avertissement /></div>}
+        {pathname !== '/' && pathname !== '/comparaison' && <div className="container bandeau-date"><Avertissement /></div>}
         <Routes key={perimetre}>
           <Route path="/" element={<Synthese />} />
           <Route path="/contexte" element={<div className="container page"><Contexte /></div>} />
@@ -151,6 +153,7 @@ export default function App() {
           <Route path="/risques-nets" element={<div className="container page"><RisquesNets /></div>} />
           <Route path="/gouvernance" element={<div className="container page"><Gouvernance /></div>} />
           <Route path="/capital" element={<div className="container page"><Capital /></div>} />
+          <Route path="/comparaison" element={<div className="container page"><Comparaison /></div>} />
           <Route path="/finances" element={<div className="container page"><Finances /></div>} />
           <Route path="/sources" element={<div className="container page"><Sources /></div>} />
         </Routes>
@@ -180,6 +183,7 @@ export default function App() {
               <ul className="footer-links">
                 <li><Link to="/">Synthèse</Link></li>
                 <li><Link to="/capital">Capital et stress tests</Link></li>
+                <li><Link to="/comparaison">Comparaison des assureurs vie</Link></li>
                 <li><Link to="/finances">Données financières</Link></li>
                 <li><Link to="/sources">Sources et actualités</Link></li>
               </ul>

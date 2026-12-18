@@ -14,7 +14,7 @@ export default function ComparaisonVie() {
       <Chargement etat={etat}>
         {(c) => {
           const [a, b] = c.perimetres
-          const top = [...c.risques].sort((x, y) => Math.abs(y.ecart_net) - Math.abs(x.ecart_net)).slice(0, 6)
+          const top = [...c.risques].sort((x, y) => Math.abs(y.ecart_net) - Math.abs(x.ecart_net))
           return (
             <>
               <p className="muted">
@@ -43,7 +43,7 @@ export default function ComparaisonVie() {
                   </table>
                 </div>
                 <div>
-                  <h3>Plus grands écarts de criticité nette</h3>
+                  <h3>Criticité nette des risques communs (plus grands écarts en premier)</h3>
                   <table className="tableau compact comparatif-table">
                     <thead><tr><th>Risque</th><th>{a.nom}</th><th>{b.nom}</th></tr></thead>
                     <tbody>

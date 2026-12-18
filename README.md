@@ -9,9 +9,9 @@ Tableau de bord de gestion des risques de l'entreprise (ERM) réalisé dans le c
   chaque page), complétés par les chiffres de marché 2025 de la presse ;
 - **Belife IARD** (ex-Prudential Beneficial General Insurance), exercice 2025.
 
-Les sept étapes sont refaites pour chaque périmètre avec les mêmes échelles et zones. Un encart de la synthèse compare
-SanlamAllianz Vie et Belife Vie sur les seuls risques et KRI communs (mêmes codes, mêmes formules). Les risques IARD
-sont présentés à part, sans comparaison.
+Les sept étapes sont refaites pour chaque périmètre avec les mêmes échelles et zones. Chaque tableau de bord est centré
+sur sa compagnie : la comparaison SanlamAllianz Vie / Belife Vie (risques et KRI communs) n'apparaît que sur la page
+« Comparaison ». Belife IARD n'est pas comparée.
 
 - **API** : Flask (`backend/`) – contient le registre des risques, les échelles, les calculs de criticité,
   les stratégies, les KPI/KRI (calculés à partir des états CIMA) et la gouvernance.
@@ -40,7 +40,7 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
 - **Cube COSO** : chaque risque est classé par catégorie d'objectifs (stratégique, opérationnel, reporting,
   conformité) et par niveau (entité, division, unité commerciale, filiale / Groupe) ; la grille montre les cases vides
   avant et après les ajouts.
-- **Nouveaux risques** (`nouveaux_risques.py`, marqués « Cours ») trouvés grâce au cube COSO, à la taxonomie des risques,
+- **Nouveaux risques** (`nouveaux_risques.py`, champ `origine`, non affiché dans l'interface) trouvés grâce au cube COSO, à la taxonomie des risques,
   au risque opérationnel de Bâle II, à la décomposition du risque biométrique (niveau, tendance, volatilité) et au risque
   lié aux personnes (agence, biais, aléa moral). Nouvelle famille **RP · Reporting**.
 - **4T** (réduire, éviter, transférer, accepter) avec perte évitée comme budget maximal (`complements.py`).
