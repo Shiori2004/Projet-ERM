@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
+import { urlApi } from './api.js'
 
 // Périmètres d'analyse : une compagnie et une branche. L'API Flask sert les données de chacun
 // (paramètre ?perimetre=). Les métadonnées complètes (textes, avertissement) viennent de /api/perimetres.
@@ -8,7 +9,6 @@ export const COMPAGNIES = [
 ]
 const VALIDES = COMPAGNIES.flatMap((c) => c.perimetres.map((p) => p.id))
 const CLE = 'erm-perimetre'
-const BASE = import.meta.env.VITE_API_URL || ''
 
 const Contexte = createContext({ perimetre: 'sanlamallianz', meta: null, choisir: () => {} })
 
@@ -23,7 +23,7 @@ export function PerimetreProvider({ children }) {
   const [perimetre, setPerimetre] = useState(initial)
   const [metas, setMetas] = useState({})
   useEffect(() => {
-    fetch(`${BASE}/api/perimetres`)
+    fetch(urlApi('perimetres'))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setMetas(Object.fromEntries(d.perimetres.map((p) => [p.id, p]))))
       .catch(() => {})
