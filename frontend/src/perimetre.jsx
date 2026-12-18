@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { traduireDonnees, usePreferences, useT } from './preferences.jsx'
 
 // Périmètres d'analyse : une compagnie et une branche. L'API Flask sert les données de chacun
 // (paramètre ?perimetre=). Les métadonnées complètes (textes, avertissement) viennent de /api/perimetres.
@@ -34,8 +35,10 @@ export function PerimetreProvider({ children }) {
     try { window.localStorage.setItem(CLE, id) } catch { /* stockage indisponible */ }
   }
   const compagnie = COMPAGNIES.find((c) => c.perimetres.some((p) => p.id === perimetre))
+  const { langue } = usePreferences()
+  const meta = useMemo(() => traduireDonnees(langue, metas[perimetre] || null), [langue, metas, perimetre])
   return (
-    <Contexte.Provider value={{ perimetre, compagnie: compagnie.id, meta: metas[perimetre] || null, choisir }}>
+    <Contexte.Provider value={{ perimetre, compagnie: compagnie.id, meta, choisir }}>
       {children}
     </Contexte.Provider>
   )
@@ -46,9 +49,10 @@ export const usePerimetre = () => useContext(Contexte)
 /** Sélecteur de compagnie (SanlamAllianz / Belife) puis, pour Belife, de branche (Vie / IARD). */
 export function SelecteurPerimetre() {
   const { perimetre, compagnie, choisir } = usePerimetre()
+  const t = useT()
   const courante = COMPAGNIES.find((c) => c.id === compagnie)
   return (
-    <div className="selecteur" role="group" aria-label="Compagnie analysée">
+    <div className="selecteur" role="group" aria-label={t('Compagnie analysée')}>
       <div className="selecteur-groupe">
         {COMPAGNIES.map((c) => (
           <button key={c.id} type="button" className={`selecteur-btn selecteur-btn--${c.id}`} aria-pressed={c.id === compagnie}
@@ -58,10 +62,10 @@ export function SelecteurPerimetre() {
         ))}
       </div>
       {courante.perimetres.length > 1 && (
-        <div className="selecteur-groupe selecteur-groupe--branche" role="group" aria-label="Branche">
+        <div className="selecteur-groupe selecteur-groupe--branche" role="group" aria-label={t('Branche')}>
           {courante.perimetres.map((p) => (
             <button key={p.id} type="button" className="selecteur-btn" aria-pressed={p.id === perimetre} onClick={() => choisir(p.id)}>
-              {p.branche} <small>{p.annee}</small>
+              {t(p.branche)} <small>{p.annee}</small>
             </button>
           ))}
         </div>

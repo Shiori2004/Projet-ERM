@@ -105,3 +105,14 @@ Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/
 indicateurs dans `backend/erm/indicateurs.py` : l'interface se met à jour automatiquement.
 La vision et la raison d'être du Groupe sont officielles ; la vision et la mission de la filiale vie sont des
 déclinaisons proposées par l'équipe.
+
+## Langue (FR / EN) et mode nuit
+
+Les boutons **FR / EN** et **Mode nuit** sont dans la barre « Compagnie analysée » ; le choix est gardé
+dans le navigateur. Le mode nuit suit d'abord le réglage du système.
+
+Les contenus restent rédigés en français dans le backend. En anglais, le front traduit l'interface et chaque
+texte reçu de l'API avec le dictionnaire `frontend/src/i18n/en.js` (clé = texte français exact, chargé
+seulement quand on passe en anglais). Un texte ajouté ou modifié en français sans entrée dans ce dictionnaire
+s'affiche en français : ajouter la ligne correspondante. Les identifiants (codes, zones, statuts…) ne sont
+jamais traduits (liste `IDENTIFIANTS` dans `frontend/src/preferences.jsx`).

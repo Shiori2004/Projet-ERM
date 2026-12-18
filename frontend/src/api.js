@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { usePerimetre } from './perimetre.jsx'
+import { locale, traduireDonnees, usePreferences } from './preferences.jsx'
 
 const BASE = import.meta.env.VITE_API_URL || ''
 
@@ -17,18 +18,24 @@ export function useApi(chemin, { global = false } = {}) {
       .catch((e) => actif && setEtat({ donnees: null, erreur: e.message, chargement: false }))
     return () => { actif = false }
   }, [url])
-  return etat
+  // Les contenus sont rédigés en français ; en anglais, chaque texte passe par le dictionnaire.
+  const { langue } = usePreferences()
+  const donnees = useMemo(() => traduireDonnees(langue, etat.donnees), [langue, etat.donnees])
+  return { ...etat, donnees }
 }
 
-const nf1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
-const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
+// Mise en forme selon la langue choisie (fr-FR ou en-GB).
+const nf = (max, min = 0) => new Intl.NumberFormat(locale(), { maximumFractionDigits: max, minimumFractionDigits: min })
+const en = () => locale().startsWith('en')
 
 // Montants en millions de FCFA.
-export const mds = (m) => `${nf1.format(m / 1000)} Mds`
-export const millions = (m) => `${nf0.format(m)} M`
-export const pct = (v, d = 1) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }).format(v * 100)} %`
-export const nombre = (v) => nf1.format(v)
-export const virgule = (v) => String(v).replace('.', ',')
+export const mds = (m) => `${nf(1).format(m / 1000)} ${en() ? 'bn' : 'Mds'}`
+export const millions = (m) => `${nf(0).format(m)} M`
+export const pct = (v, d = 1) => `${nf(d, d).format(v * 100)}${en() ? '%' : ' %'}`
+export const nombre = (v, d = 1) => nf(d).format(v)
+/** Décimale à la française (virgule) ou à l'anglaise (point). */
+export const virgule = (v) => (en() ? String(v) : String(v).replace('.', ','))
+export const date = (d) => new Date(d).toLocaleDateString(locale())
 
 /** Met en forme une valeur selon le type de colonne envoyé par l'API. */
 export function formater(v, type) {
@@ -44,6 +51,7 @@ export function formater(v, type) {
 }
 
 
+// Libellés en français : à faire passer par t() à l'affichage.
 export const ZONES = {
   appetence: { libelle: 'Appétence', icone: '✓', classe: 'z-ok' },
   tolerance: { libelle: 'Tolérance', icone: '!', classe: 'z-warn' },

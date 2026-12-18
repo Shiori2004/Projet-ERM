@@ -1,9 +1,21 @@
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { formater, millions, useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Tableau } from '../components/ui.jsx'
+import { locale, useCouleursGraphiques, usePreferences, useT } from '../preferences.jsx'
+import { virgule } from '../api.js'
 
-const axe = { tick: { fill: '#5b6b80', fontSize: 12 }, tickLine: false }
-const mdsTick = (v) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(v / 1000)
+const mdsTick = (v) => new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(v / 1000)
+
+/** En mode nuit, les couleurs de série trop sombres (bleu marine, bordeaux) sont éclaircies pour rester visibles. */
+function eclaircir(hex) {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '')
+  if (!m) return hex
+  const v = parseInt(m[1], 16)
+  const rgb = [v >> 16, (v >> 8) & 255, v & 255]
+  const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255
+  if (lum > 0.35) return hex
+  return `rgb(${rgb.map((c) => Math.round(c + (255 - c) * 0.45)).join(',')})`
+}
 
 // Une ligne par année, une colonne par entité (sociétés absorbées, puis société actuelle).
 function serie(points) {
@@ -17,6 +29,11 @@ function serie(points) {
 
 export default function Finances() {
   const etat = useApi('finances')
+  const t = useT()
+  const g = useCouleursGraphiques()
+  const axe = { tick: { fill: g.texte, fontSize: 12 }, tickLine: false }
+  const { theme } = usePreferences()
+  const couleur = (f, e) => (theme === 'sombre' ? eclaircir(f.series[e]) : f.series[e])
   return (
     <Chargement etat={etat}>
       {(f) => {
@@ -25,25 +42,25 @@ export default function Finances() {
         const ticks = Array.from({ length: max / 100 + 1 }, (_, k) => k * 100)
         return (
           <>
-            <EnTete titre="Données financières utilisées">{f.intro}</EnTete>
+            <EnTete titre={t('Données financières utilisées')}>{f.intro}</EnTete>
             <Carte titre={f.marge.titre}>
               <div style={{ width: '100%', height: 300 }}>
                 <ResponsiveContainer>
                   <BarChart data={marge} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="rgba(6,36,79,0.08)" />
-                    <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c3ccd8' }} />
-                    <YAxis {...axe} axisLine={false} unit=" %" ticks={ticks} domain={[0, max]} />
-                    <Tooltip formatter={(v, n, p) => [`${String(v).replace('.', ',')} %`, p.payload.entite]} />
-                    <ReferenceLine y={100} stroke="#c0392b" strokeDasharray="4 4" />
-                    <Bar isAnimationActive={false} dataKey="taux_pct" name="Taux de couverture" radius={[4, 4, 0, 0]} maxBarSize={32}>
-                      {marge.map((m) => <Cell key={`${m.annee}-${m.entite}`} fill={f.series[m.entite]} />)}
+                    <CartesianGrid vertical={false} stroke={g.grille} />
+                    <XAxis dataKey="annee" {...axe} axisLine={{ stroke: g.axe }} />
+                    <YAxis {...axe} axisLine={false} unit={t(' %')} ticks={ticks} domain={[0, max]} />
+                    <Tooltip cursor={{ fill: g.curseur }} formatter={(v, n, p) => [`${virgule(v)}${t(' %')}`, p.payload.entite]} />
+                    <ReferenceLine y={100} stroke={g.rouge} strokeDasharray="4 4" />
+                    <Bar animationDuration={900} animationEasing="ease-out" dataKey="taux_pct" name={t('Taux de couverture')} radius={[4, 4, 0, 0]} maxBarSize={32}>
+                      {marge.map((m) => <Cell key={`${m.annee}-${m.entite}`} fill={couleur(f, m.entite)} />)}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
               <p className="legende-simple">
-                {[...new Set(marge.map((m) => m.entite))].map((e) => <span key={e}><span className="carre" style={{ background: f.series[e] }} /> {e} </span>)}
-                <span style={{ color: '#c0392b' }}>- - -</span> Minimum CIMA (100 %)
+                {[...new Set(marge.map((m) => m.entite))].map((e) => <span key={e}><span className="carre" style={{ background: couleur(f, e) }} /> {e} </span>)}
+                <span style={{ color: g.rouge }}>- - -</span> {t('Minimum CIMA (100 %)')}
               </p>
               {f.marge.note && <p className="muted petit">{f.marge.note}</p>}
             </Carte>
@@ -55,12 +72,12 @@ export default function Finances() {
                     <div style={{ width: '100%', height: 260 }}>
                       <ResponsiveContainer>
                         <LineChart data={serie(courbe.points)} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                          <CartesianGrid vertical={false} stroke="rgba(6,36,79,0.08)" />
-                          <XAxis dataKey="annee" {...axe} axisLine={{ stroke: '#c3ccd8' }} />
+                          <CartesianGrid vertical={false} stroke={g.grille} />
+                          <XAxis dataKey="annee" {...axe} axisLine={{ stroke: g.axe }} />
                           <YAxis {...axe} axisLine={false} tickFormatter={mdsTick} domain={[0, (m) => Math.ceil(m / 10000) * 10000]} tickCount={5} />
                           <Tooltip formatter={(v) => millions(v)} />
-                          <Legend formatter={(v) => <span style={{ color: '#1b2533' }}>{v}</span>} />
-                          {entites.map((n) => <Line key={n} dataKey={n} stroke={f.series[n]} strokeWidth={2} dot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />)}
+                          <Legend formatter={(v) => <span style={{ color: g.legende }}>{v}</span>} />
+                          {entites.map((n) => <Line key={n} dataKey={n} stroke={couleur(f, n)} strokeWidth={2} dot={{ r: 4 }} connectNulls={false} animationDuration={1100} animationEasing="ease-out" />)}
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
