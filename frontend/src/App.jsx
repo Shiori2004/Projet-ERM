@@ -12,7 +12,9 @@ import Gouvernance from './pages/Gouvernance.jsx'
 import Finances from './pages/Finances.jsx'
 import Sources from './pages/Sources.jsx'
 import { ETAPES } from './etapes.js'
-import { logoEnspy, logoSanlamAllianz } from './marque.js'
+import { LOGOS, logoBelife, logoEnspy, logoSanlamAllianz } from './marque.js'
+import { SelecteurPerimetre, usePerimetre } from './perimetre.jsx'
+import { Avertissement } from './components/ui.jsx'
 
 const NAV = [
   { to: '/', label: 'Synthèse' },
@@ -94,17 +96,18 @@ export default function App() {
   const [routeMenu, setRouteMenu] = useState(pathname)
   if (routeMenu !== pathname) { setRouteMenu(pathname); setMenuOuvert(false) }
   useReveal(pathname)
+  const { compagnie, perimetre, meta } = usePerimetre()
 
   return (
-    <div className="site">
+    <div className="site" data-compagnie={compagnie}>
       <header className="site-header">
         <div className="filet" aria-hidden="true" />
         <div className="site-header-inner">
           <Link to="/" className="brand" aria-label="Tableau de bord ERM — retour à la synthèse">
-            <img src={logoSanlamAllianz} alt="" className="brand-logo" />
+            <img src={LOGOS[compagnie]} alt="" className="brand-logo" />
             <span className="brand-text">
               <span className="brand-title">Tableau de bord ERM</span>
-              <span className="brand-sub">SanlamAllianz Vie Cameroun · 2025</span>
+              <span className="brand-sub">{meta?.textes.marque || '\u00a0'}</span>
             </span>
           </Link>
 
@@ -125,11 +128,18 @@ export default function App() {
             <img src={logoEnspy} alt="École nationale supérieure polytechnique de Yaoundé" />
           </div>
         </div>
+        <div className="barre-perimetre">
+          <div className="container barre-perimetre-inner">
+            <span className="barre-perimetre-libelle">Compagnie analysée</span>
+            <SelecteurPerimetre />
+          </div>
+        </div>
         <BarreEtapes pathname={pathname} />
       </header>
 
       <main className="site-main">
-        <Routes>
+        {pathname !== '/' && <div className="container bandeau-date"><Avertissement /></div>}
+        <Routes key={perimetre}>
           <Route path="/" element={<Synthese />} />
           <Route path="/contexte" element={<div className="container page"><Contexte /></div>} />
           <Route path="/registre" element={<div className="container page"><Registre /></div>} />
@@ -152,6 +162,7 @@ export default function App() {
               <div className="footer-logos">
                 <img src={logoEnspy} alt="ENSPY" />
                 <img src={logoSanlamAllianz} alt="SanlamAllianz" className="logo-large" />
+                <img src={logoBelife} alt="Belife Insurance" className="logo-large" />
               </div>
               <p className="footer-texte">Projet du cours Mesure et gestion des risques (5-IFA1), École nationale supérieure polytechnique de Yaoundé.</p>
             </div>
@@ -172,15 +183,13 @@ export default function App() {
             <div>
               <h2 className="footer-title">Périmètre</h2>
               <p className="footer-texte">
-                <strong>SanlamAllianz Cameroun Assurances Vie</strong><br />
-                Exercice clos au 31 décembre 2025<br />
-                Montants en FCFA
+                {(meta?.textes.pied || '').split('\n').map((l, k) => (k === 0 ? <strong key={k}>{l}</strong> : <span key={k}><br />{l}</span>))}
               </p>
             </div>
           </div>
           <div className="footer-bottom">
             <p>© 2026 Projet ERM · ENSPY, 5-IFA1</p>
-            <p>Données : états CIMA et dossier annuel 2025. Travail académique, sans lien officiel avec la société.</p>
+            <p>Données : états CIMA et dossiers annuels des compagnies. Travail académique, sans lien officiel avec les sociétés.</p>
           </div>
         </div>
       </footer>

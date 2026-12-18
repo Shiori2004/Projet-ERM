@@ -62,7 +62,8 @@ def test_detail_et_synthese(client):
     assert r["criticite_brute"] == 15 and r["strategie"] is not None
     assert client.get("/api/risques/XX99").status_code == 404
     s = client.get("/api/synthese").get_json()
-    assert s["chiffres_cles"]["taux_solvabilite"] == pytest.approx(1.0907, abs=1e-3)
+    tuiles = {t.get("cle"): t for t in s["chiffres_cles"]}
+    assert tuiles["taux_solvabilite"]["valeur"] == pytest.approx(1.0907, abs=1e-3)
 
 
 def test_comparaison(client):

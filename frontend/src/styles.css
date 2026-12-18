@@ -1,5 +1,5 @@
 /* =========================================================================
-   Tableau de bord ERM — SanlamAllianz Cameroun Assurances Vie
+   Tableau de bord ERM — SanlamAllianz Vie et Belife (vie et IARD)
    Socle visuel repris de l'Observatoire de la mobilité de Yaoundé
    (en-tête institutionnel, typographie Inter + Source Serif, cartes sobres),
    décliné dans les bleus de SanlamAllianz et l'orange de l'ENSPY.
@@ -593,3 +593,59 @@ p { margin: 0 0 0.75rem; }
   .site-header { position: static; }
   .suite, .nav-toggle { display: none; }
 }
+
+/* =========================================================================
+   Sélecteur de compagnie et accent Belife
+   La charte reste la même ; seules les couleurs d'accent changent pour Belife
+   (bordeaux, orange et ocre du logo).
+   ========================================================================= */
+.selecteur { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.selecteur-groupe { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; background: var(--paper); }
+.selecteur-btn {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+}
+.selecteur-btn small { font-weight: 500; color: var(--muted); margin-left: 2px; }
+.selecteur-btn:hover { color: var(--navy-700); }
+.selecteur-btn[aria-pressed="true"] { background: var(--navy-700); color: #fff; }
+.selecteur-btn[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.8); }
+.selecteur-btn--sanlamallianz[aria-pressed="true"] { background: #003781; }
+.selecteur-btn--belife[aria-pressed="true"] { background: #6b1f1a; }
+.barre-perimetre { border-top: 1px solid var(--line); background: var(--paper); }
+.barre-perimetre-inner { display: flex; align-items: center; gap: 0.9rem; padding-block: 0.35rem; }
+.barre-perimetre-libelle { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.barre-perimetre .selecteur-groupe { background: var(--surface); }
+@media (max-width: 520px) { .barre-perimetre-libelle { display: none; } }
+
+.site[data-compagnie="belife"] {
+  --navy-800: #561611;
+  --navy-700: #6b1f1a;
+  --navy-600: #8a2c22;
+  --navy-100: #f1dcd6;
+  --navy-50: #fbf1ee;
+  --ciel-500: #d65f31;
+  --ciel-50: #fcece4;
+  --gold-400: #e0a752;
+}
+.site[data-compagnie="belife"] .filet {
+  background: linear-gradient(90deg, #6b1f1a 0 45%, #d65f31 45% 75%, #e0a752 75% 100%);
+}
+.site[data-compagnie="belife"] .hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(214, 95, 49, 0.45), transparent 45%),
+    radial-gradient(circle at 10% 110%, rgba(224, 167, 82, 0.25), transparent 40%),
+    linear-gradient(135deg, #2a0b08 0%, #6b1f1a 100%);
+}
+
+.tuile--or { border-top-color: var(--warn); }
+.tuile--rouge { border-top-color: var(--crit); }
+
+.bandeau-date { padding-top: 1.25rem; }
+.bandeau-date .notice { margin: 0; }
+.notice--date { border-left-color: var(--gold-400); background: var(--gold-50); }
+.page--accueil > .notice--date { margin-bottom: 1.5rem; }
+
+.comparatif { border-top: 3px solid var(--ciel-500); }
+.comparatif-table td { vertical-align: middle; }
+.comparatif .notice { margin-top: 1rem; }

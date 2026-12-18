@@ -1,7 +1,17 @@
-# Projet ERM – SanlamAllianz Cameroun Assurances Vie
+# Projet ERM – SanlamAllianz Vie et Belife (Vie et IARD)
 
 Tableau de bord de gestion des risques de l'entreprise (ERM) réalisé dans le cadre du cours
-**Mesure et gestion des risques (5-IFA1)**. Périmètre : SanlamAllianz Cameroun Assurances Vie, exercice 2025.
+**Mesure et gestion des risques (5-IFA1)**. Trois périmètres, au choix dans le sélecteur « Compagnie analysée » :
+
+- **SanlamAllianz Cameroun Assurances Vie**, exercice 2025 ;
+- **Belife Vie** (ex-Beneficial Life, groupe Prudential, repris par la famille Brown en 2025) : derniers états CIMA
+  disponibles, **exercice 2018** (la base ne contient aucun état Vie Belife plus récent ; la date est signalée sur
+  chaque page), complétés par les chiffres de marché 2025 de la presse ;
+- **Belife IARD** (ex-Prudential Beneficial General Insurance), exercice 2025.
+
+Les sept étapes sont refaites pour chaque périmètre avec les mêmes échelles et zones. Un encart de la synthèse compare
+SanlamAllianz Vie et Belife Vie sur les seuls risques et KRI communs (mêmes codes, mêmes formules). Les risques IARD
+sont présentés à part, sans comparaison.
 
 - **API** : Flask (`backend/`) – contient le registre des risques, les échelles, les calculs de criticité,
   les stratégies, les KPI/KRI (calculés à partir des états CIMA) et la gouvernance.
@@ -34,6 +44,10 @@ vision officielle du Groupe, actionnariat, fusion au Cameroun, marché 2025, act
 « Sources et actualités » et dans `backend/erm/contexte.py` (`SOURCES`).
 Les chiffres sont regroupés dans `backend/erm/donnees_financieres.py` ; chaque risque cite sa donnée factuelle.
 
+Belife : états CIMA Vie 2012-2018 (dossiers `DATABASE\<année>\VIE\PRUBGI`, mal nommés), états et rapport IARD 2025
+(`DOSSIERS ANNUELS2025\IARD\BELIFE GENERAL`, `DATABASE\2025\IARD 2025\PRUBGI`), presse (EcoMatin) et site de
+Belife. Chiffres dans `backend/erm/belife/donnees.py` (millions de FCFA).
+
 ## Lancer le projet
 
 Prérequis : Python 3.10+ et Node.js 18+.
@@ -59,13 +73,17 @@ Tests de l'API : `cd backend && python -m pytest`.
 
 ## Points d'API
 
+Chaque point accepte `?perimetre=sanlamallianz|belife-vie|belife-iard` (par défaut `sanlamallianz`).
+`/api/perimetres` liste les périmètres ; `/api/comparaison-vie` renvoie la comparaison SanlamAllianz Vie / Belife Vie.
+
 `/api/synthese`, `/api/contexte`, `/api/referentiel`, `/api/risques` (`?famille=FI`, `?prioritaires=1`),
 `/api/risques/<code>`, `/api/cartes/brute`, `/api/cartes/nette`, `/api/strategies`,
 `/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`.
 
 ## Modifier l'analyse
 
-Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/risques.py`, les seuils des
+Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/risques.py`
+(SanlamAllianz) et `backend/erm/belife/vie.py` / `iard.py` (Belife), les seuils des
 indicateurs dans `backend/erm/indicateurs.py` : l'interface se met à jour automatiquement.
 La vision et la raison d'être du Groupe sont officielles ; la vision et la mission de la filiale vie sont des
 déclinaisons proposées par l'équipe.

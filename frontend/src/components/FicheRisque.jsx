@@ -1,10 +1,12 @@
 import { pct, useApi } from '../api.js'
+import { usePerimetre } from '../perimetre.jsx'
 import { Chargement, Statut, Zone } from './ui.jsx'
 
-const fmt = (i) => (i.unite === '%' ? pct(i.valeur) : `${i.valeur} ${i.unite}`)
+const fmt = (i) => (i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${String(Math.round(i.valeur * 100) / 100).replace('.', ',')} ${i.unite}`)
 
 export default function FicheRisque({ code, onFermer }) {
   const etat = useApi(`risques/${code}`)
+  const { meta } = usePerimetre()
   return (
     <div className="voile" onClick={onFermer}>
       <aside className="fiche" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={`Fiche du risque ${code}`}>
@@ -15,7 +17,7 @@ export default function FicheRisque({ code, onFermer }) {
               <span className="etape">{r.code} · {r.famille_libelle}</span>
               <h2>{r.libelle}</h2>
               <p>{r.description}</p>
-              <h3>Donnée factuelle (2025)</h3>
+              <h3>Donnée factuelle{meta ? ` (${meta.textes.annee_valeur})` : ''}</h3>
               <p className="citation">{r.donnee}</p>
               <div className="grille-2">
                 <div><h3>Causes</h3><ul className="liste">{r.causes.map((x) => <li key={x}>{x}</li>)}</ul></div>

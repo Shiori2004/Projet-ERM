@@ -12,7 +12,7 @@ export default function Strategies() {
           <>
             <EnTete etape="4" titre="Définir les stratégies de maîtrise">
               Pour chacun des {ss.length} risques prioritaires (criticité brute ≥ 12) : type de traitement, actions,
-              responsable et échéance. Les échéances reprennent les engagements des rapports 2025 lorsqu'ils existent.
+              responsable et échéance. Les échéances reprennent les engagements des rapports de la compagnie lorsqu'ils existent.
             </EnTete>
             <Carte>
               <table className="tableau">

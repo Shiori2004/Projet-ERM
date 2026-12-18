@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { FAMILLES, useApi } from '../api.js'
+import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
 
@@ -7,6 +7,8 @@ const TYPES = { management: 'Management', operationnel: 'Opérationnel', support
 
 export default function Registre() {
   const etat = useApi('risques')
+  const ref = useApi('referentiel')
+  const FAMILLES = ref.donnees?.familles || {}
   const [famille, setFamille] = useState('')
   const [approche, setApproche] = useState('')
   const [recherche, setRecherche] = useState('')
@@ -20,7 +22,8 @@ export default function Registre() {
           <>
             <EnTete etape="2" titre="Identifier les risques : registre codifié">
               Risques identifiés à partir des objectifs stratégiques (approche descendante, direction) et des
-              processus (approche ascendante, opérationnels), classés en six familles. Code = famille + numéro.
+              processus (approche ascendante, opérationnels), classés en six familles. Code = famille + numéro ; un même code
+              désigne le même risque chez SanlamAllianz Vie et Belife Vie.
             </EnTete>
             <div className="tuiles">
               {Object.entries(FAMILLES).map(([k, v]) => (

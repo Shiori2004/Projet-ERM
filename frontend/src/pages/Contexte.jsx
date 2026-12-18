@@ -1,7 +1,15 @@
-import { millions, pct, useApi } from '../api.js'
-import { Carte, Chargement, EnTete } from '../components/ui.jsx'
+import { formater, useApi, virgule } from '../api.js'
+import { Carte, Chargement, EnTete, Tableau } from '../components/ui.jsx'
 
 const TYPES = { management: 'Processus de management', operationnels: 'Processus opérationnels', support: 'Processus support' }
+
+function Definitions({ valeurs }) {
+  return (
+    <dl className="defs">
+      {Object.entries(valeurs).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  )
+}
 
 export default function Contexte() {
   const etat = useApi('contexte')
@@ -9,41 +17,22 @@ export default function Contexte() {
     <Chargement etat={etat}>
       {(c) => (
         <>
-          <EnTete etape="1" titre="Poser le contexte">
-            Identité, vision, mission, objectifs stratégiques, écosystème interne et parties prenantes de
-            SanlamAllianz Vie. La vision et la raison d'être du Groupe sont officielles ; celles de la filiale sont
-            des déclinaisons proposées par l'équipe (sources : page « Sources et actualités »).
-          </EnTete>
-          <Carte titre="Identité">
-            <dl className="defs">
-              {Object.entries({ 'Raison sociale': c.identite.raison_sociale, 'Forme': c.identite.forme, 'Capital': c.identite.capital,
-                'Origine': c.identite.origine, 'Actionnariat': c.identite.actionnariat, 'Rang': c.identite.rang,
-                'Effectif': `${c.identite.effectif} collaborateurs` }).map(([k, v]) => (
-                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-              ))}
-            </dl>
-          </Carte>
-          <Carte titre="Groupe SanlamAllianz (actionnaire)">
+          <EnTete etape="1" titre="Poser le contexte">{c.intro}</EnTete>
+          <Carte titre="Identité"><Definitions valeurs={c.identite} /></Carte>
+          <Carte titre={c.groupe.titre}>
             <div className="grille-2">
-              <div><h3>Vision officielle du Groupe</h3><p className="citation">{c.groupe.vision_officielle}</p></div>
-              <div><h3>Raison d'être officielle</h3><p className="citation">{c.groupe.raison_etre_officielle}</p></div>
+              {c.groupe.citations.map((q) => <div key={q.titre}><h3>{q.titre}</h3><p className="citation">{q.texte}</p></div>)}
             </div>
-            <dl className="defs">
-              {Object.entries({ 'Lancement': c.groupe.lancement, 'Présence': c.groupe.presence, 'Actionnariat': c.groupe.actionnariat,
-                'Gouvernance': c.groupe.gouvernance, 'Ambition': c.groupe.ambition, 'Piliers stratégiques': c.groupe.piliers.join(' · ') }).map(([k, v]) => (
-                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-              ))}
-            </dl>
+            <Definitions valeurs={c.groupe.details} />
           </Carte>
           <div className="grille-2">
-            <Carte titre="Vision de SanlamAllianz Vie (proposée)"><p className="citation">{c.vision}</p></Carte>
-            <Carte titre="Mission de SanlamAllianz Vie (proposée)"><p className="citation">{c.mission}</p></Carte>
+            <Carte titre={c.vision.titre}><p className="citation">{c.vision.texte}</p></Carte>
+            <Carte titre={c.mission.titre}><p className="citation">{c.mission.texte}</p></Carte>
           </div>
           <div className="tuiles">
-            <div className="tuile"><div className="tuile-libelle">Marché camerounais 2025</div><div className="tuile-valeur">{String(c.marche_cameroun.primes_totales_mds).replace('.', ',')} Mds</div><div className="tuile-note">{c.marche_cameroun.rang_cima}</div></div>
-            <div className="tuile"><div className="tuile-libelle">Dont assurance vie</div><div className="tuile-valeur">{String(c.marche_cameroun.vie_mds).replace('.', ',')} Mds</div><div className="tuile-note">+5,5 % · 35 % du marché · {c.marche_cameroun.compagnies_vie} compagnies</div></div>
-            <div className="tuile"><div className="tuile-libelle">Vie individuelle / collective</div><div className="tuile-valeur">{String(c.marche_cameroun.vie_individuelle_mds).replace('.', ',')} / {String(c.marche_cameroun.vie_collective_mds).replace('.', ',')}</div><div className="tuile-note">Mds FCFA</div></div>
-            <div className="tuile"><div className="tuile-libelle">Pénétration de l'assurance</div><div className="tuile-valeur">≈ 1 %</div><div className="tuile-note">du PIB</div></div>
+            {c.tuiles_marche.map((t) => (
+              <div key={t.libelle} className="tuile"><div className="tuile-libelle">{t.libelle}</div><div className="tuile-valeur">{t.valeur}</div><div className="tuile-note">{t.note}</div></div>
+            ))}
           </div>
           <Carte titre="Objectifs stratégiques">
             <div className="grille-3">
@@ -73,21 +62,13 @@ export default function Contexte() {
             </div>
           </Carte>
           <div className="grille-2">
-            <Carte titre="Chiffre d'affaires 2025 par segment">
-              <table className="tableau">
-                <thead><tr><th>Segment</th><th className="num">Réalisé</th><th className="num">Budget</th><th className="num">% budget</th><th className="num">Part du CA</th></tr></thead>
-                <tbody>
-                  {c.segments.map((s) => (
-                    <tr key={s.segment}><td>{s.segment}</td><td className="num">{millions(s.realise)}</td><td className="num">{millions(s.budget)}</td>
-                      <td className="num">{pct(s.realise / s.budget, 0)}</td><td className="num">{pct(s.realise / 32219, 0)}</td></tr>
-                  ))}
-                </tbody>
-              </table>
+            <Carte titre={c.activite.titre}>
+              <Tableau colonnes={c.activite.colonnes} lignes={c.activite.lignes} formater={formater} />
             </Carte>
-            <Carte titre="Marché de l'assurance vie au Cameroun (2025, Mds FCFA)">
+            <Carte titre={c.marche.titre}>
               <table className="tableau">
                 <thead><tr><th>Compagnie</th><th className="num">CA</th><th className="num">Part</th></tr></thead>
-                <tbody>{c.marche.map((m) => <tr key={m.compagnie}><td>{m.compagnie}</td><td className="num">{m.ca.toString().replace('.', ',')}</td><td className="num">{m.part} %</td></tr>)}</tbody>
+                <tbody>{c.marche.lignes.map((m) => <tr key={m.compagnie}><td>{m.compagnie}</td><td className="num">{virgule(m.ca)}</td><td className="num">{virgule(m.part)} %</td></tr>)}</tbody>
               </table>
             </Carte>
           </div>

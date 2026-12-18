@@ -1,4 +1,5 @@
 import { ZONES } from '../api.js'
+import { usePerimetre } from '../perimetre.jsx'
 
 export function Chargement({ etat, children }) {
   if (etat.chargement) {
@@ -20,9 +21,11 @@ export function Chargement({ etat, children }) {
 }
 
 export function EnTete({ etape, titre, surtitre, children }) {
+  const { meta } = usePerimetre()
+  const nom = meta?.nom
   return (
     <header className="page-head">
-      <span className="kicker">{etape ? `Étape ${etape} sur 7` : surtitre || 'SanlamAllianz Vie · ERM'}</span>
+      <span className="kicker">{etape ? `${nom ? `${nom} · ` : ''}Étape ${etape} sur 7` : surtitre || meta?.textes.kicker || 'ERM'}</span>
       <h1>{titre}</h1>
       {children && <p className="lead">{children}</p>}
     </header>
@@ -52,9 +55,9 @@ export function Zone({ zone, criticite }) {
 }
 
 const STATUTS = { vert: ['✓', 'Conforme', 'z-ok'], orange: ['!', 'Alerte', 'z-warn'], rouge: ['✕', 'Limite franchie', 'z-crit'] }
-export function Statut({ statut }) {
+export function Statut({ statut, compact = false }) {
   const [i, l, c] = STATUTS[statut]
-  return <span className={`pastille ${c}`}><span aria-hidden="true">{i}</span> {l}</span>
+  return <span className={`pastille ${c}`} title={l} aria-label={compact ? l : undefined}><span aria-hidden="true">{i}</span>{compact ? '' : ` ${l}`}</span>
 }
 
 export function Carte({ titre, children, className = '' }) {
@@ -64,4 +67,27 @@ export function Carte({ titre, children, className = '' }) {
       {children}
     </section>
   )
+}
+
+/** Tableau générique : colonnes [{cle, libelle, type}] envoyées par l'API. */
+export function Tableau({ colonnes, lignes, formater }) {
+  return (
+    <table className="tableau">
+      <thead><tr>{colonnes.map((c) => <th key={c.cle} className={c.type ? 'num' : undefined}>{c.libelle}</th>)}</tr></thead>
+      <tbody>
+        {lignes.map((l, k) => (
+          <tr key={k}>{colonnes.map((c) => (
+            <td key={c.cle} className={`${c.type ? 'num' : ''}${c.type === 'ecart' && l[c.cle] < -0.1 ? ' neg' : ''}`}>{formater(l[c.cle], c.type)}</td>
+          ))}</tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** Mise en garde sur la date des données (Belife Vie : états 2018). */
+export function Avertissement() {
+  const { meta } = usePerimetre()
+  if (!meta?.avertissement) return null
+  return <p className="notice notice--date"><strong>Données {meta.exercice}.</strong> {meta.avertissement}</p>
 }
