@@ -71,7 +71,7 @@ def test_kri_belife_vie_et_avertissement(client):
 def test_comparaison_vie_limitee_aux_risques_communs(client):
     c = client.get("/api/comparaison-vie").get_json()
     codes = {r["code"] for r in c["risques"]}
-    assert codes and all(r["famille"] in ("TV", "FI", "OP", "CO", "ST", "IM") for r in c["risques"])
+    assert codes and all(r["famille"] in ("TV", "FI", "OP", "CO", "RP", "ST", "IM") for r in c["risques"])
     assert not codes & {r["code"] for r in PERIMETRES["belife-iard"].registre if r["famille"] == "TN"}
     assert {"KRI01", "KRI02", "KRI03"} <= {k["code"] for k in c["kri"]}
     for k in c["kri"]:

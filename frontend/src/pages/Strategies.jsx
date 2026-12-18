@@ -1,6 +1,7 @@
 import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import { zoneDe } from '../api.js'
+import { Reponses4T } from '../components/Cours.jsx'
 
 export default function Strategies() {
   const etat = useApi('strategies')
@@ -30,6 +31,7 @@ export default function Strategies() {
                 </tbody>
               </table>
             </Carte>
+            <Reponses4T />
           </>
         )
       }}

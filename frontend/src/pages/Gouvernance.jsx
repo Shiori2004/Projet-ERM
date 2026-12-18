@@ -1,5 +1,6 @@
 import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete } from '../components/ui.jsx'
+import { CultureEtContinuite } from '../components/Cours.jsx'
 
 export default function Gouvernance() {
   const etat = useApi('gouvernance')
@@ -9,7 +10,7 @@ export default function Gouvernance() {
         <>
           <EnTete etape="7" titre="Analyser les limites et organiser la gouvernance">
             Limites de chaque mesure et pistes d'amélioration, matrice d'engagement des parties prenantes et
-            modèle de gouvernance des risques.
+            modèle de gouvernance des risques, culture du risque et plans de continuité d'activité.
           </EnTete>
           <Carte titre="Limites des mesures et pistes d'amélioration">
             <table className="tableau">
@@ -60,6 +61,7 @@ export default function Gouvernance() {
               <tbody>{g.gouvernance.revues.map((r) => <tr key={r.objet}><td>{r.objet}</td><td>{r.frequence}</td><td>{r.instance}</td></tr>)}</tbody>
             </table>
           </Carte>
+          <CultureEtContinuite />
         </>
       )}
     </Chargement>

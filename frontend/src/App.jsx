@@ -11,6 +11,7 @@ import RisquesNets from './pages/RisquesNets.jsx'
 import Gouvernance from './pages/Gouvernance.jsx'
 import Finances from './pages/Finances.jsx'
 import Sources from './pages/Sources.jsx'
+import Capital from './pages/Capital.jsx'
 import { ETAPES } from './etapes.js'
 import { LOGOS, logoBelife, logoEnspy, logoSanlamAllianz } from './marque.js'
 import { SelecteurPerimetre, usePerimetre } from './perimetre.jsx'
@@ -19,6 +20,7 @@ import { Avertissement } from './components/ui.jsx'
 const NAV = [
   { to: '/', label: 'Synthèse' },
   { to: '/contexte', label: 'Démarche ERM', inclut: ETAPES.map((e) => e.to) },
+  { to: '/capital', label: 'Capital et stress' },
   { to: '/finances', label: 'Données financières' },
   { to: '/sources', label: 'Sources' },
 ]
@@ -148,6 +150,7 @@ export default function App() {
           <Route path="/indicateurs" element={<div className="container page"><Indicateurs /></div>} />
           <Route path="/risques-nets" element={<div className="container page"><RisquesNets /></div>} />
           <Route path="/gouvernance" element={<div className="container page"><Gouvernance /></div>} />
+          <Route path="/capital" element={<div className="container page"><Capital /></div>} />
           <Route path="/finances" element={<div className="container page"><Finances /></div>} />
           <Route path="/sources" element={<div className="container page"><Sources /></div>} />
         </Routes>
@@ -176,6 +179,7 @@ export default function App() {
               <h2 className="footer-title">Ressources</h2>
               <ul className="footer-links">
                 <li><Link to="/">Synthèse</Link></li>
+                <li><Link to="/capital">Capital et stress tests</Link></li>
                 <li><Link to="/finances">Données financières</Link></li>
                 <li><Link to="/sources">Sources et actualités</Link></li>
               </ul>

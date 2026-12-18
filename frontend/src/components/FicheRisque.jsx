@@ -1,6 +1,7 @@
 import { pct, useApi } from '../api.js'
 import { usePerimetre } from '../perimetre.jsx'
 import { Chargement, Statut, Zone } from './ui.jsx'
+import { COSO, NIVEAUX } from './Cours.jsx'
 
 const fmt = (i) => (i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${String(Math.round(i.valeur * 100) / 100).replace('.', ',')} ${i.unite}`)
 
@@ -17,6 +18,7 @@ export default function FicheRisque({ code, onFermer }) {
               <span className="etape">{r.code} · {r.famille_libelle}</span>
               <h2>{r.libelle}</h2>
               <p>{r.description}</p>
+              <p className="muted petit">COSO : objectif {COSO[r.coso].toLowerCase()} · niveau {NIVEAUX[r.niveau].toLowerCase()}{r.origine === 'cours' && ` · ajouté grâce au cours (${r.outil_cours})`}</p>
               <h3>Donnée factuelle{meta ? ` (${meta.textes.annee_valeur})` : ''}</h3>
               <p className="citation">{r.donnee}</p>
               <div className="grille-2">
