@@ -1,7 +1,17 @@
-# Projet ERM – SanlamAllianz Cameroun Assurances Vie
+# Projet ERM – SanlamAllianz Vie et Belife (Vie et IARD)
 
 Tableau de bord de gestion des risques de l'entreprise (ERM) réalisé dans le cadre du cours
-**Mesure et gestion des risques (5-IFA1)**. Périmètre : SanlamAllianz Cameroun Assurances Vie, exercice 2025.
+**Mesure et gestion des risques (5-IFA1)**. Trois périmètres, au choix dans le sélecteur « Compagnie analysée » :
+
+- **SanlamAllianz Cameroun Assurances Vie**, exercice 2025 ;
+- **Belife Vie** (ex-Beneficial Life, groupe Prudential, repris par la famille Brown en 2025) : derniers états CIMA
+  disponibles, **exercice 2018** (la base ne contient aucun état Vie Belife plus récent ; la date est signalée sur
+  chaque page), complétés par les chiffres de marché 2025 de la presse ;
+- **Belife IARD** (ex-Prudential Beneficial General Insurance), exercice 2025.
+
+Les sept étapes sont refaites pour chaque périmètre avec les mêmes échelles et zones. Un encart de la synthèse compare
+SanlamAllianz Vie et Belife Vie sur les seuls risques et KRI communs (mêmes codes, mêmes formules). Les risques IARD
+sont présentés à part, sans comparaison.
 
 - **API** : Flask (`backend/`) – contient le registre des risques, les échelles, les calculs de criticité,
   les stratégies, les KPI/KRI (calculés à partir des états CIMA) et la gouvernance.
@@ -14,12 +24,29 @@ Tableau de bord de gestion des risques de l'entreprise (ERM) réalisé dans le c
 | Étape | Page | Contenu |
 |---|---|---|
 | 1 | Contexte | Identité, vision, mission, 3 objectifs stratégiques, organisation, processus, SWOT, parties prenantes |
-| 2 | Identification des risques | Registre codifié de 28 risques (TV, FI, OP, CO, ST, IM), approche descendante / ascendante, processus, objectifs |
+| 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 40 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
 | 3 | Risques bruts | Échelles 1 à 5, criticité = probabilité × impact, carte des risques bruts |
-| 4 | Stratégies de maîtrise | 15 risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance |
+| 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance ; réponse 4T et test économique pour tous les risques |
 | 5 | KPI et KRI | 22 indicateurs : formule, fréquence, seuil d'alerte, limite, valeur 2025 calculée, statut |
 | 6 | Risques nets | Efficacité des contrôles, carte nette avec zones d'appétence / tolérance, comparaison brut / net |
-| 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues |
+| 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues, culture du risque, plans de continuité |
+
+Annexe « Capital et stress » : SCR simplifié (VaR 99,5 %, agrégation avec diversification), ratio de solvabilité,
+RORAC et cinq stress tests par périmètre avec zones d'appétence, de surveillance et de stress.
+
+### Apports du cours ERM (ENSPY, M2 Actuariat)
+
+Module `backend/erm/cours/`, appliqué aux trois périmètres :
+- **Cube COSO** : chaque risque est classé par catégorie d'objectifs (stratégique, opérationnel, reporting,
+  conformité) et par niveau (entité, division, unité commerciale, filiale / Groupe) ; la grille montre les cases vides
+  avant et après les ajouts.
+- **Nouveaux risques** (`nouveaux_risques.py`, marqués « Cours ») trouvés grâce au cube COSO, à la taxonomie des risques,
+  au risque opérationnel de Bâle II, à la décomposition du risque biométrique (niveau, tendance, volatilité) et au risque
+  lié aux personnes (agence, biais, aléa moral). Nouvelle famille **RP · Reporting**.
+- **4T** (réduire, éviter, transférer, accepter) avec perte évitée comme budget maximal (`complements.py`).
+- **SCR, ratio de solvabilité, RORAC, stress tests** (`capital.py`) : hypothèses affichées sur la page ; ordre de grandeur
+  pédagogique, pas un calcul réglementaire.
+- **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).
 
@@ -33,6 +60,10 @@ Recherches web (site du Groupe SanlamAllianz, communiqués d'Allianz, EcoMatin, 
 vision officielle du Groupe, actionnariat, fusion au Cameroun, marché 2025, actualités. Liste complète dans la page
 « Sources et actualités » et dans `backend/erm/contexte.py` (`SOURCES`).
 Les chiffres sont regroupés dans `backend/erm/donnees_financieres.py` ; chaque risque cite sa donnée factuelle.
+
+Belife : états CIMA Vie 2012-2018 (dossiers `DATABASE\<année>\VIE\PRUBGI`, mal nommés), états et rapport IARD 2025
+(`DOSSIERS ANNUELS2025\IARD\BELIFE GENERAL`, `DATABASE\2025\IARD 2025\PRUBGI`), presse (EcoMatin) et site de
+Belife. Chiffres dans `backend/erm/belife/donnees.py` (millions de FCFA).
 
 ## Lancer le projet
 
@@ -59,13 +90,18 @@ Tests de l'API : `cd backend && python -m pytest`.
 
 ## Points d'API
 
+Chaque point accepte `?perimetre=sanlamallianz|belife-vie|belife-iard` (par défaut `sanlamallianz`).
+`/api/perimetres` liste les périmètres ; `/api/comparaison-vie` renvoie la comparaison SanlamAllianz Vie / Belife Vie.
+
 `/api/synthese`, `/api/contexte`, `/api/referentiel`, `/api/risques` (`?famille=FI`, `?prioritaires=1`),
 `/api/risques/<code>`, `/api/cartes/brute`, `/api/cartes/nette`, `/api/strategies`,
-`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`.
+`/api/indicateurs` (`?type=KRI`), `/api/comparaison`, `/api/gouvernance`, `/api/finances`, `/api/sources`,
+`/api/coso`, `/api/reponses` (4T), `/api/capital` (SCR et stress tests), `/api/culture` (culture du risque et PCA).
 
 ## Modifier l'analyse
 
-Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/risques.py`, les seuils des
+Les notations (probabilité, impact, efficacité) se changent dans `backend/erm/risques.py`
+(SanlamAllianz) et `backend/erm/belife/vie.py` / `iard.py` (Belife), les seuils des
 indicateurs dans `backend/erm/indicateurs.py` : l'interface se met à jour automatiquement.
 La vision et la raison d'être du Groupe sont officielles ; la vision et la mission de la filiale vie sont des
 déclinaisons proposées par l'équipe.

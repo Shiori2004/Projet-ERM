@@ -1,6 +1,7 @@
 import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import { zoneDe } from '../api.js'
+import { Reponses4T } from '../components/Cours.jsx'
 
 export default function Strategies() {
   const etat = useApi('strategies')
@@ -12,7 +13,7 @@ export default function Strategies() {
           <>
             <EnTete etape="4" titre="Définir les stratégies de maîtrise">
               Pour chacun des {ss.length} risques prioritaires (criticité brute ≥ 12) : type de traitement, actions,
-              responsable et échéance. Les échéances reprennent les engagements des rapports 2025 lorsqu'ils existent.
+              responsable et échéance. Les échéances reprennent les engagements des rapports de la compagnie lorsqu'ils existent.
             </EnTete>
             <Carte>
               <table className="tableau">
@@ -30,6 +31,7 @@ export default function Strategies() {
                 </tbody>
               </table>
             </Carte>
+            <Reponses4T />
           </>
         )
       }}

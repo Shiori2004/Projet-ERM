@@ -5,6 +5,7 @@ Chaque valeur 2025 est CALCULÉE à partir des chiffres de ``donnees_financieres
 de ses seuils. Statut : 'vert' (conforme), 'orange' (seuil d'alerte franchi), 'rouge' (limite franchie).
 """
 
+from .calculs import evaluer_indicateurs
 from .donnees_financieres import (
     AUTRES_FAITS_2025 as F,
     BILAN_2025 as B,
@@ -112,15 +113,5 @@ DEFINITIONS = [
 ]
 
 
-def statut(ind):
-    v, a, l = ind["valeur"], ind["alerte"], ind["limite"]
-    if ind["sens"] == "plancher":
-        return "rouge" if v < l else "orange" if v < a else "vert"
-    return "rouge" if v > l else "orange" if v > a else "vert"
-
-
 def indicateurs():
-    res = []
-    for d in DEFINITIONS:
-        res.append({**d, "valeur": round(d["valeur"], 4), "statut": statut(d)})
-    return res
+    return evaluer_indicateurs(DEFINITIONS)

@@ -1,6 +1,8 @@
-"""Échelles de notation, criticité et zones d'appétence / tolérance."""
+"""Échelles de notation, criticité et zones d'appétence / tolérance.
 
-from .risques import FAMILLES, REGISTRE
+Les mêmes échelles (1 à 5) et les mêmes zones servent à toutes les compagnies et à toutes les branches :
+les fonctions prennent en paramètre un périmètre (voir ``perimetres.py``) qui fournit son registre.
+"""
 
 ECHELLES = {
     "probabilite": [
@@ -50,7 +52,7 @@ def _efficacite(niveau):
     return next(e for e in ECHELLES["efficacite"] if e["niveau"] == niveau)
 
 
-def evaluer(risque):
+def evaluer(risque, familles):
     """Ajoute au risque ses criticités brute et nette et leurs zones."""
     brute = risque["proba_brute"] * risque["impact_brut"]
     nette = risque["proba_nette"] * risque["impact_net"]
@@ -58,7 +60,7 @@ def evaluer(risque):
     type_processus, nom_processus = risque["processus"]
     return {
         **risque,
-        "famille_libelle": FAMILLES[risque["famille"]],
+        "famille_libelle": familles[risque["famille"]],
         "processus": {"type": type_processus, "nom": nom_processus},
         "criticite_brute": brute,
         "zone_brute": zone(brute),
@@ -72,20 +74,20 @@ def evaluer(risque):
     }
 
 
-def registre_evalue():
-    return [evaluer(r) for r in REGISTRE]
+def registre_evalue(p):
+    return [evaluer(r, p.familles) for r in p.registre]
 
 
-def carte(type_carte):
+def carte(p, type_carte):
     """Matrice 5 × 5 : pour chaque case, la liste des codes de risques."""
     if type_carte not in ("brute", "nette"):
         raise ValueError("type_carte doit valoir 'brute' ou 'nette'")
     suffixe_p, suffixe_i = ("proba_brute", "impact_brut") if type_carte == "brute" else ("proba_nette", "impact_net")
     cellules = []
-    for p in range(1, 6):
+    for pr in range(1, 6):
         for i in range(1, 6):
-            codes = [r["code"] for r in REGISTRE if r[suffixe_p] == p and r[suffixe_i] == i]
-            cellules.append({"probabilite": p, "impact": i, "criticite": p * i, "zone": zone(p * i), "risques": codes})
+            codes = [r["code"] for r in p.registre if r[suffixe_p] == pr and r[suffixe_i] == i]
+            cellules.append({"probabilite": pr, "impact": i, "criticite": pr * i, "zone": zone(pr * i), "risques": codes})
     return cellules
 
 
@@ -93,14 +95,16 @@ def repartition_zones(evalues, cle_zone):
     return {z["code"]: sum(1 for r in evalues if r[cle_zone] == z["code"]) for z in ZONES}
 
 
-def comparaison():
-    evalues = registre_evalue()
+def comparaison(p):
+    evalues = registre_evalue(p)
     n = len(evalues)
     moy_brute = sum(r["criticite_brute"] for r in evalues) / n
     moy_nette = sum(r["criticite_nette"] for r in evalues) / n
     par_famille = []
-    for code, libelle in FAMILLES.items():
+    for code, libelle in p.familles.items():
         rs = [r for r in evalues if r["famille"] == code]
+        if not rs:
+            continue
         par_famille.append({
             "famille": code, "libelle": libelle, "nombre": len(rs),
             "brute_moyenne": round(sum(r["criticite_brute"] for r in rs) / len(rs), 1),
@@ -122,3 +126,16 @@ def comparaison():
             for r in sorted(evalues, key=lambda r: -r["criticite_brute"])
         ],
     }
+
+
+# --------------------------------------------------------------------------- Indicateurs
+def statut(ind):
+    """'vert' (conforme), 'orange' (seuil d'alerte franchi), 'rouge' (limite franchie)."""
+    v, a, l = ind["valeur"], ind["alerte"], ind["limite"]
+    if ind["sens"] == "plancher":
+        return "rouge" if v < l else "orange" if v < a else "vert"
+    return "rouge" if v > l else "orange" if v > a else "vert"
+
+
+def evaluer_indicateurs(definitions):
+    return [{**d, "valeur": round(d["valeur"], 4), "statut": statut(d)} for d in definitions]
