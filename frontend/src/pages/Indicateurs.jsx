@@ -4,6 +4,7 @@ import { pct, useApi } from '../api.js'
 import { usePerimetre } from '../perimetre.jsx'
 import { locale, useT } from '../preferences.jsx'
 import { Carte, Chargement, EnTete, Statut } from '../components/ui.jsx'
+import { J } from '../components/Jargon.jsx'
 
 const fmt = (v, u) => (u === '%' ? pct(v) : `${new Intl.NumberFormat(locale(), { maximumFractionDigits: 2 }).format(v)}${u === 'nombre' ? '' : ' ' + u}`)
 
@@ -38,7 +39,7 @@ export default function Indicateurs() {
                 <tbody>
                   {liste.map((i) => (
                     <tr key={i.code}>
-                      <td><strong>{i.code}</strong></td><td>{i.nom}</td><td className="muted petit">{i.formule}</td><td>{i.frequence}</td>
+                      <td><strong>{i.code}</strong></td><td><J>{i.nom}</J></td><td className="muted petit"><J>{i.formule}</J></td><td>{i.frequence}</td>
                       <td className="num nowrap">{i.sens === 'plancher' ? '< ' : '> '}{fmt(i.alerte, i.unite)}</td>
                       <td className="num nowrap">{i.sens === 'plancher' ? '< ' : '> '}{fmt(i.limite, i.unite)}</td>
                       <td className="num nowrap"><strong>{fmt(i.valeur, i.unite)}</strong>{i.annee && String(i.annee) !== annee && <small className="muted"> ({i.annee})</small>}</td>

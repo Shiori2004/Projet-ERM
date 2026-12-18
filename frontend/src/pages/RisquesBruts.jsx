@@ -4,6 +4,7 @@ import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import CarteRisques from '../components/CarteRisques.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
 import { useT } from '../preferences.jsx'
+import { J } from '../components/Jargon.jsx'
 
 export function Echelles({ referentiel }) {
   const t = useT()
@@ -44,7 +45,7 @@ export default function RisquesBruts() {
                 {[...rs].sort((a, b) => b.criticite_brute - a.criticite_brute).map((r) => (
                   <tr key={r.code} onClick={() => setChoisi(r.code)}>
                     <td><strong>{r.code}</strong></td><td>{r.libelle}</td><td className="num">{r.proba_brute}</td><td className="num">{r.impact_brut}</td>
-                    <td><Zone zone={r.zone_brute} criticite={r.criticite_brute} /></td><td className="muted petit">{r.donnee}</td>
+                    <td><Zone zone={r.zone_brute} criticite={r.criticite_brute} /></td><td className="muted petit"><J>{r.donnee}</J></td>
                   </tr>
                 ))}
               </tbody>

@@ -2,6 +2,7 @@
 import { millions, useApi, virgule } from '../api.js'
 import { Carte, Chargement, Zone } from './ui.jsx'
 import { useT } from '../preferences.jsx'
+import { J } from './Jargon.jsx'
 
 export const COSO = { strategique: 'Stratégique', operationnel: 'Opérationnel', reporting: 'Reporting', conformite: 'Conformité' }
 export const NIVEAUX = { entite: 'Entité', division: 'Division', unite: 'Unité commerciale', filiale: 'Filiale / Groupe' }
@@ -104,7 +105,7 @@ export function Reponses4T() {
                         <td><Zone zone={r.zone_brute} criticite={r.criticite_brute} /></td>
                         <td><Zone zone={r.zone_nette} criticite={r.criticite_nette} /></td>
                         <td className="nowrap">{r.reponses.map((x) => lib[x]).join(' + ')}</td>
-                        <td className="petit">{r.justification}{r.transfert && <><br /><span className="muted">{t('Transfert :')} {r.transfert}</span></>}{r.evitement && <><br /><span className="muted">{t('Évitement :')} {r.evitement}</span></>}</td>
+                        <td className="petit"><J>{r.justification}</J>{r.transfert && <><br /><span className="muted">{t('Transfert :')} {r.transfert}</span></>}{r.evitement && <><br /><span className="muted">{t('Évitement :')} {r.evitement}</span></>}</td>
                         <td className="num nowrap">{millions(r.perte_brute)}</td>
                         <td className="num nowrap"><strong>{millions(r.perte_evitee)}</strong></td>
                       </tr>
@@ -144,7 +145,7 @@ export function CultureEtContinuite() {
                   <tr key={d.pilier}>
                     <td><strong>{d.pilier}</strong></td>
                     <td className="nowrap"><span className={`pastille ${NOTE_CLASSE[d.note]}`}>{d.note}/4 · {c.notes[d.note]}</span></td>
-                    <td>{d.constat}</td><td>{d.action}</td>
+                    <td><J>{d.constat}</J></td><td><J>{d.action}</J></td>
                   </tr>
                 ))}
               </tbody>
@@ -160,7 +161,7 @@ export function CultureEtContinuite() {
             <Carte titre={t('Indicateurs de culture du risque')}>
               <table className="tableau compact">
                 <thead><tr><th>{t('Indicateur')}</th><th>{t('Cible')}</th><th>{t('Pilier')}</th></tr></thead>
-                <tbody>{c.indicateurs.map((i) => <tr key={i.nom}><td>{i.nom}</td><td>{i.cible}</td><td>{i.pilier}</td></tr>)}</tbody>
+                <tbody>{c.indicateurs.map((i) => <tr key={i.nom}><td><J>{i.nom}</J></td><td><J>{i.cible}</J></td><td>{i.pilier}</td></tr>)}</tbody>
               </table>
             </Carte>
           </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ZONES } from '../api.js'
 import { usePerimetre } from '../perimetre.jsx'
 import { locale, useT } from '../preferences.jsx'
+import { J } from './Jargon.jsx'
 
 export function Chargement({ etat, children }) {
   const t = useT()
@@ -31,7 +32,7 @@ export function EnTete({ etape, titre, surtitre, children }) {
     <header className="page-head">
       <span className="kicker">{etape ? `${nom ? `${nom} · ` : ''}${t('Étape {n} sur 7', { n: etape })}` : surtitre || meta?.textes.kicker || 'ERM'}</span>
       <h1>{titre}</h1>
-      {children && <p className="lead">{children}</p>}
+      {children && <p className="lead"><J>{children}</J></p>}
     </header>
   )
 }
@@ -40,11 +41,11 @@ export function Tuile({ libelle, valeur, note, icone: Icone, ton }) {
   return (
     <div className={`tuile reveal${ton ? ` tuile--${ton}` : ''}`}>
       <div className="tuile-tete">
-        <div className="tuile-libelle">{libelle}</div>
+        <div className="tuile-libelle"><J>{libelle}</J></div>
         {Icone && <Icone size={18} aria-hidden="true" className="tuile-icone" />}
       </div>
       <div className="tuile-valeur"><Compteur valeur={valeur} /></div>
-      {note && <div className="tuile-note">{note}</div>}
+      {note && <div className="tuile-note"><J>{note}</J></div>}
     </div>
   )
 }
@@ -70,7 +71,7 @@ export function Statut({ statut, compact = false }) {
 export function Carte({ titre, children, className = '' }) {
   return (
     <section className={`carte reveal ${className}`}>
-      {titre && <h2 className="carte-titre">{titre}</h2>}
+      {titre && <h2 className="carte-titre"><J>{titre}</J></h2>}
       {children}
     </section>
   )
@@ -80,11 +81,11 @@ export function Carte({ titre, children, className = '' }) {
 export function Tableau({ colonnes, lignes, formater }) {
   return (
     <table className="tableau">
-      <thead><tr>{colonnes.map((c) => <th key={c.cle} className={c.type ? 'num' : undefined}>{c.libelle}</th>)}</tr></thead>
+      <thead><tr>{colonnes.map((c) => <th key={c.cle} className={c.type ? 'num' : undefined}><J>{c.libelle}</J></th>)}</tr></thead>
       <tbody>
         {lignes.map((l, k) => (
           <tr key={k}>{colonnes.map((c) => (
-            <td key={c.cle} className={`${c.type ? 'num' : ''}${c.type === 'ecart' && l[c.cle] < -0.1 ? ' neg' : ''}`}>{formater(l[c.cle], c.type)}</td>
+            <td key={c.cle} className={`${c.type ? 'num' : ''}${c.type === 'ecart' && l[c.cle] < -0.1 ? ' neg' : ''}`}><J>{formater(l[c.cle], c.type)}</J></td>
           ))}</tr>
         ))}
       </tbody>

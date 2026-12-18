@@ -106,6 +106,15 @@ indicateurs dans `backend/erm/indicateurs.py` : l'interface se met à jour autom
 La vision et la raison d'être du Groupe sont officielles ; la vision et la mission de la filiale vie sont des
 déclinaisons proposées par l'équipe.
 
+## Infobulles de jargon et carte animée
+
+Les sigles (SCR, RORAC, VaR, PREC, PSAP, KRI, CIMA…) sont soulignés en pointillés : au survol ou au clavier, une
+infobulle les définit. La liste et les définitions sont dans `frontend/src/components/Jargon.jsx` (chaque définition
+doit aussi avoir son entrée dans `en.js`).
+
+La page « Risques nets » ouvre sur une carte animée : chaque code glisse de sa case brute à sa case nette. Boutons
+Brut / Net pour figer un état, bouton « Animer brut → net » pour rejouer en boucle.
+
 ## Langue (FR / EN) et mode nuit
 
 Les boutons **FR / EN** et **Mode nuit** sont dans la barre « Compagnie analysée » ; le choix est gardé

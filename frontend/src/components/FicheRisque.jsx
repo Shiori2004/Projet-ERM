@@ -3,6 +3,7 @@ import { useT } from '../preferences.jsx'
 import { usePerimetre } from '../perimetre.jsx'
 import { Chargement, Statut, Zone } from './ui.jsx'
 import { COSO, NIVEAUX } from './Cours.jsx'
+import { J } from './Jargon.jsx'
 
 const fmt = (i) => (i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${virgule(Math.round(i.valeur * 100) / 100)} ${i.unite}`)
 
@@ -19,12 +20,12 @@ export default function FicheRisque({ code, onFermer }) {
             <>
               <span className="etape">{r.code} · {r.famille_libelle}</span>
               <h2>{r.libelle}</h2>
-              <p>{r.description}</p>
+              <p><J>{r.description}</J></p>
               <p className="muted petit">{t('COSO : objectif {o} · niveau {n}', { o: t(COSO[r.coso]).toLowerCase(), n: t(NIVEAUX[r.niveau]).toLowerCase() })}</p>
               <h3>{t('Donnée factuelle')}{meta ? ` (${meta.textes.annee_valeur})` : ''}</h3>
-              <p className="citation">{r.donnee}</p>
+              <p className="citation"><J>{r.donnee}</J></p>
               <div className="grille-2">
-                <div><h3>{t('Causes')}</h3><ul className="liste">{r.causes.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                <div><h3>{t('Causes')}</h3><ul className="liste">{r.causes.map((x) => <li key={x}><J>{x}</J></li>)}</ul></div>
                 <div><h3>{t('Conséquences')}</h3><ul className="liste">{r.consequences.map((x) => <li key={x}>{x}</li>)}</ul></div>
               </div>
               <h3>{t('Évaluation')}</h3>
@@ -43,7 +44,7 @@ export default function FicheRisque({ code, onFermer }) {
               </>)}
               {r.indicateurs.length > 0 && (<>
                 <h3>{t('Indicateurs associés')}</h3>
-                <ul className="liste">{r.indicateurs.map((i) => <li key={i.code}><strong>{i.code}</strong> {i.nom} : {fmt(i)} <Statut statut={i.statut} /></li>)}</ul>
+                <ul className="liste">{r.indicateurs.map((i) => <li key={i.code}><strong>{i.code}</strong> <J>{i.nom}</J> : {fmt(i)} <Statut statut={i.statut} /></li>)}</ul>
               </>)}
               <p className="muted">{t('Propriétaire : {p}', { p: r.proprietaire })}</p>
             </>

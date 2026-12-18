@@ -4,6 +4,7 @@ import { zoneDe } from '../api.js'
 import { Reponses4T } from '../components/Cours.jsx'
 import { date } from '../api.js'
 import { useT } from '../preferences.jsx'
+import { J } from '../components/Jargon.jsx'
 
 export default function Strategies() {
   const etat = useApi('strategies')
@@ -26,7 +27,7 @@ export default function Strategies() {
                       {l.premier && <td rowSpan={l.n}><strong>{l.s.risque}</strong> {l.s.libelle}</td>}
                       {l.premier && <td rowSpan={l.n}><Zone zone={zoneDe(l.s.criticite_brute)} criticite={l.s.criticite_brute} /></td>}
                       {l.premier && <td rowSpan={l.n}>{l.s.traitement}</td>}
-                      <td>{l.action}</td><td>{l.responsable}</td>
+                      <td><J>{l.action}</J></td><td>{l.responsable}</td>
                       <td className="nowrap">{date(l.echeance)}</td>
                     </tr>
                   ))}

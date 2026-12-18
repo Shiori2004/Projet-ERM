@@ -1,6 +1,7 @@
 import { formater, useApi, virgule } from '../api.js'
 import { Carte, Chargement, EnTete, Tableau } from '../components/ui.jsx'
 import { useT } from '../preferences.jsx'
+import { J } from '../components/Jargon.jsx'
 
 const TYPES = { management: 'Processus de management', operationnels: 'Processus opérationnels', support: 'Processus support' }
 
@@ -43,7 +44,7 @@ export default function Contexte() {
                 <div key={o.code} className="objectif">
                   <span className="code">{o.code}</span>
                   <h3>{o.titre}</h3>
-                  <ul className="liste">{o.cibles.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <ul className="liste">{o.cibles.map((x) => <li key={x}><J>{x}</J></li>)}</ul>
                 </div>
               ))}
             </div>

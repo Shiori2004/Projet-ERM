@@ -7,6 +7,7 @@ import { LOGOS, logoEnspy } from '../marque.js'
 import { usePerimetre } from '../perimetre.jsx'
 import { useT } from '../preferences.jsx'
 import { virgule } from '../api.js'
+import { J } from '../components/Jargon.jsx'
 
 const Fleche = () => <ArrowRight size={16} aria-hidden="true" />
 const TONS = ['', 'ciel', 'or', 'rouge', 'ciel', 'vert', 'encre']
@@ -85,7 +86,7 @@ export default function Synthese() {
                     </div>
                     <h3 className="sous-titre"><Activity size={16} aria-hidden="true" /> {t('Limites franchies')}</h3>
                     <ul className="liste-alertes">
-                      {s.alertes.map((a) => <li key={a.code}><strong>{a.code}</strong> {a.nom}</li>)}
+                      {s.alertes.map((a) => <li key={a.code}><strong>{a.code}</strong> <J>{a.nom}</J></li>)}
                     </ul>
                     <Link to="/indicateurs" className="link-arrow">{t('Voir tous les KPI et KRI')} <Fleche /></Link>
                   </Carte>

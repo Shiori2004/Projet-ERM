@@ -17,6 +17,7 @@ import { ETAPES } from './etapes.js'
 import { LOGOS, logoBelife, logoEnspy, logoSanlamAllianz } from './marque.js'
 import { SelecteurPerimetre, usePerimetre } from './perimetre.jsx'
 import { Avertissement } from './components/ui.jsx'
+import { BulleJargon } from './components/Jargon.jsx'
 import { usePreferences, useT } from './preferences.jsx'
 
 const NAV = [
@@ -189,6 +190,8 @@ export default function App() {
         </div>
         <Suite pathname={pathname} />
       </main>
+
+      <BulleJargon />
 
       <footer className="site-footer">
         <div className="container">

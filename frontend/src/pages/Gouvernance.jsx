@@ -2,6 +2,7 @@ import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete } from '../components/ui.jsx'
 import { CultureEtContinuite } from '../components/Cours.jsx'
 import { useT } from '../preferences.jsx'
+import { J } from '../components/Jargon.jsx'
 
 export default function Gouvernance() {
   const etat = useApi('gouvernance')
@@ -16,7 +17,7 @@ export default function Gouvernance() {
           <Carte titre={t("Limites des mesures et pistes d'amélioration")}>
             <table className="tableau">
               <thead><tr><th>{t('Risque')}</th><th>{t('Limite de la mesure')}</th><th>{t("Piste d'amélioration")}</th></tr></thead>
-              <tbody>{g.limites.map((l) => <tr key={l.risque}><td><strong>{l.risque}</strong> {l.libelle}</td><td>{l.limite}</td><td>{l.piste}</td></tr>)}</tbody>
+              <tbody>{g.limites.map((l) => <tr key={l.risque}><td><strong>{l.risque}</strong> {l.libelle}</td><td><J>{l.limite}</J></td><td><J>{l.piste}</J></td></tr>)}</tbody>
             </table>
           </Carte>
           <Carte titre={t("Matrice d'engagement des parties prenantes")}>
@@ -44,7 +45,7 @@ export default function Gouvernance() {
                 <div key={o.organe} className="bloc">
                   <span className="etape">{o.ligne} · {o.frequence}</span>
                   <h3>{o.organe}</h3>
-                  <ul className="liste">{o.roles.map((r) => <li key={r}>{r}</li>)}</ul>
+                  <ul className="liste">{o.roles.map((r) => <li key={r}><J>{r}</J></li>)}</ul>
                 </div>
               ))}
             </div>
@@ -52,7 +53,7 @@ export default function Gouvernance() {
           <Carte titre={t('Trois lignes de défense')}>
             <div className="lignes">
               {g.gouvernance.trois_lignes.map((l) => (
-                <div key={l.ligne} className="bloc"><h3>{l.ligne}</h3><p><strong>{l.acteurs}</strong></p><p>{l.responsabilites}</p></div>
+                <div key={l.ligne} className="bloc"><h3>{l.ligne}</h3><p><strong>{l.acteurs}</strong></p><p><J>{l.responsabilites}</J></p></div>
               ))}
             </div>
           </Carte>

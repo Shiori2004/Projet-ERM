@@ -4,6 +4,7 @@ import { useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import CarteRisques from '../components/CarteRisques.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
+import CarteAnimee from '../components/CarteAnimee.jsx'
 import { virgule } from '../api.js'
 import { useCouleursGraphiques, usePreferences, useT } from '../preferences.jsx'
 
@@ -33,6 +34,9 @@ export default function RisquesNets() {
           </div>
         )}
       </Chargement>
+      <Carte titre={t('Du brut au net : effet des contrôles')}>
+        <Chargement etat={risques}>{(d) => <CarteAnimee risques={d} onChoisir={setChoisi} />}</Chargement>
+      </Carte>
       <div className="grille-2">
         <Carte titre={t('Carte brute')}>
           <Chargement etat={brute}>{(d) => <CarteRisques cellules={d} risques={risques.donnees} onChoisir={setChoisi} />}</Chargement>

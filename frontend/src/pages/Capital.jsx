@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { millions, pct, useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Tuile } from '../components/ui.jsx'
 import { useT } from '../preferences.jsx'
+import { J } from '../components/Jargon.jsx'
 
 const ZONES_STRESS = {
   appetence: ['✓', 'Appétence', 'z-ok'],
@@ -45,7 +46,7 @@ export default function Capital() {
                     ...m.sous_modules.map((s, k) => (
                       <tr key={`${m.code}-${s.code}`} className={k === 0 ? 'separe' : ''}>
                         {k === 0 && <td rowSpan={m.sous_modules.length + 1}><strong>{m.libelle}</strong></td>}
-                        <td>{s.libelle}</td><td className="petit">{s.assiette}</td><td className="num nowrap">{millions(s.valeur)}</td><td>{s.risques.join(', ')}</td>
+                        <td>{s.libelle}</td><td className="petit"><J>{s.assiette}</J></td><td className="num nowrap">{millions(s.valeur)}</td><td>{s.risques.join(', ')}</td>
                       </tr>
                     )),
                     <tr key={`${m.code}-total`} className="ligne-total">
@@ -79,7 +80,7 @@ export default function Capital() {
                   <tr><td><strong>{t('Situation actuelle')}</strong></td><td /><td /><td /><td className="num">{pct(c.marge_cima.taux, 0)}</td><td><ZoneStress zone={c.marge_cima.zone} /></td><td className="num">{pct(c.ratio, 0)}</td></tr>
                   {c.stress.map((s) => (
                     <tr key={s.scenario}>
-                      <td><strong>{s.scenario}</strong></td><td>{s.hypothese}</td><td>{s.risques.join(', ')}</td>
+                      <td><strong>{s.scenario}</strong></td><td><J>{s.hypothese}</J></td><td>{s.risques.join(', ')}</td>
                       <td className="num nowrap">{millions(s.perte)}</td><td className="num">{pct(s.marge_apres, 0)}</td>
                       <td><ZoneStress zone={s.zone} /></td><td className="num">{pct(s.ratio_scr_apres, 0)}</td>
                     </tr>
@@ -92,7 +93,7 @@ export default function Capital() {
           <Carte titre={t('Hypothèses de calcul')}>
             <table className="tableau compact">
               <thead><tr><th>{t('Choc')}</th><th>{t('Valeur')}</th><th>{t('Origine')}</th></tr></thead>
-              <tbody>{c.hypotheses.map((h) => <tr key={h.choc}><td>{h.choc}</td><td>{h.valeur}</td><td className="petit">{h.origine}</td></tr>)}</tbody>
+              <tbody>{c.hypotheses.map((h) => <tr key={h.choc}><td><J>{h.choc}</J></td><td><J>{h.valeur}</J></td><td className="petit"><J>{h.origine}</J></td></tr>)}</tbody>
             </table>
             <p className="muted petit">
               {t("Limites : pas de module de taux (aucune courbe des taux CEMAC ni duration publiée), pas de capacité d'absorption par la participation aux bénéfices, fonds propres approchés par la marge disponible de l'état C11. Les indicateurs KRI-SCR et KPI-RORAC sont repris à l'")}<Link to="/indicateurs">{t('étape 5')}</Link>.
