@@ -3,12 +3,25 @@ import { usePerimetre } from './perimetre.jsx'
 import { locale, traduireDonnees, usePreferences } from './preferences.jsx'
 
 const BASE = import.meta.env.VITE_API_URL || ''
+// Version statique (GitHub Pages) : les réponses de l'API sont des fichiers JSON exportés au build
+// par backend/export_statique.py et copiés dans donnees/.
+const STATIQUE = import.meta.env.VITE_STATIQUE === '1'
+
+/** Adresse d'un point d'API ; `perimetre` vaut null pour les points communs (perimetres, comparaison-vie). */
+export function urlApi(chemin, perimetre = null) {
+  if (STATIQUE) {
+    if (chemin.includes('?')) throw new Error(`Filtre non disponible en version statique : ${chemin}`)
+    return `${import.meta.env.BASE_URL}donnees/${perimetre ? `${perimetre}/` : ''}${chemin}.json`
+  }
+  if (!perimetre) return `${BASE}/api/${chemin}`
+  return `${BASE}/api/${chemin}${chemin.includes('?') ? '&' : '?'}perimetre=${perimetre}`
+}
 
 /** Appelle l'API pour le périmètre courant (?perimetre=), sauf si `global` est vrai. */
 export function useApi(chemin, { global = false } = {}) {
   const { perimetre } = usePerimetre()
   const [etat, setEtat] = useState({ donnees: null, erreur: null, chargement: true })
-  const url = global ? `${BASE}/api/${chemin}` : `${BASE}/api/${chemin}${chemin.includes('?') ? '&' : '?'}perimetre=${perimetre}`
+  const url = urlApi(chemin, global ? null : perimetre)
   useEffect(() => {
     let actif = true
     setEtat({ donnees: null, erreur: null, chargement: true })

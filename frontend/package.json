@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:statique": "vite build --mode statique",
     "preview": "vite preview"
   },
   "dependencies": {
