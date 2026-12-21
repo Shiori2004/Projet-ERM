@@ -42,13 +42,15 @@ GROUPE = {
         "Entités au Cameroun": "Belife Insurance (vie) et Belife Insurance General (IARD, non-vie)",
         "Dirigeants": "Eddie Ford Brown, PDG du groupe et DG de Belife Insurance General ; Allyson Brown, présidente du conseil "
                       "de Belife Insurance General ; Brain Nkwenti, directeur général de Belife Insurance Cameroun (2026)",
-        "Réseau": "Plus de 2 000 conseillers financiers en vie et plus de 500 agents en non-vie, agences dans les 10 régions",
+        "Réseau": "Plus de 2 000 conseillers financiers en vie ; en non-vie, 13 bureaux directs, des agents généraux, des courtiers et des partenaires de bancassurance",
     },
 }
 
 SOURCES = {
     "belife_iard_2025": {"titre": "Belife Insurance General – états CIMA 2025, rapport annuel de gestion, rapports sur le contrôle interne, "
                                   "la politique de placement, la réassurance et la LBC/FT (dossier annuel 2025)", "url": None, "type": "Document interne"},
+    "belife_iard_pv": {"titre": "Belife Insurance General – PV du conseil d'administration du 4 mai 2026 et de l'assemblée générale du 22 mai 2026 ; "
+                               "rapports de Deloitte & Touche Afrique Centrale (commissaire aux comptes) sur l'exercice 2025", "url": None, "type": "Document interne"},
     "belife_vie_cima": {"titre": "Beneficial Life Insurance S.A. – états CIMA 2012-2018 (bilan, CEG, C1, C4, C11, C26), base de données de l'équipe",
                         "url": None, "type": "Document interne"},
     "ecomatin_brown": {"titre": "EcoMatin – Cameroun, Côte d'Ivoire, Togo : la famille Brown prend le contrôle total des filiales Prudential Beneficial (23/07/2025)",
@@ -69,6 +71,7 @@ ACTUALITES = [
     {"date": "2026-03-25", "titre": "Marché vie 2025 : « Prudential » (Belife) 2e avec 26,7 Mds FCFA, soit 26 % du marché", "source": "ecomatin_vie"},
     {"date": "2026-04-23", "titre": "Changement de nom officiel : Belife Insurance (vie) et Belife Insurance General (non-vie)", "source": "vitrine_belife"},
     {"date": "2026-05-04", "titre": "Rapport de gestion 2025 de Belife Insurance General : perte nette de 2,35 Mds FCFA", "source": "belife_iard_2025"},
+    {"date": "2026-05-22", "titre": "L'assemblée générale de Belife Insurance General approuve les comptes 2025 : perte nette de 2,36 Mds FCFA", "source": "belife_iard_pv"},
 ]
 
 NIVEAUX_ENGAGEMENT = ["Inconscient", "Résistant", "Neutre", "Favorable", "Moteur"]

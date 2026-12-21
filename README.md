@@ -24,7 +24,7 @@ sur sa compagnie : la comparaison SanlamAllianz Vie / Belife Vie (risques et KRI
 | Étape | Page | Contenu |
 |---|---|---|
 | 1 | Contexte | Identité, vision, mission, 3 objectifs stratégiques, organisation, processus, SWOT, parties prenantes |
-| 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 40 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
+| 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 43 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
 | 3 | Risques bruts | Échelles 1 à 5, criticité = probabilité × impact, carte des risques bruts |
 | 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance ; réponse 4T et test économique pour tous les risques |
 | 5 | KPI et KRI | 22 indicateurs : formule, fréquence, seuil d'alerte, limite, valeur 2025 calculée, statut |

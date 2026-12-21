@@ -76,7 +76,7 @@ IARD_COMPTE_RESULTAT = {
     "sinistres_payes": 4_825.8, "variation_sap": 182.8, "commissions": 1_724.0, "charges_gestion": 2_853.2,
     "frais_personnel": 864.7, "produits_financiers": 479.3, "charges_placement": 68.8,
     "resultat_exploitation": -2_549.1, "resultat_avant_impot": -2_138.6,
-    "resultat_net": -2_352.4, "resultat_net_2024": 193.8,
+    "resultat_net": -2_359.2,  # montant approuvé par l'AG du 22/05/2026 (rapport de gestion : −2 352,4 ; CAC : −2 145) "resultat_net_2024": 193.8,
     "provision_annulations": 432.5, "charges_exercices_anterieurs": 252.6,
 }
 

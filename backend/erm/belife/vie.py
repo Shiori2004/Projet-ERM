@@ -119,10 +119,10 @@ REGISTRE = [
       "Directeur Administratif et Financier"),
     R("FI07", "Contagion financière de la filiale IARD",
       "La société vie détient des actions de sociétés d'assurance, dont Belife Insurance General, en forte perte en 2025.",
-      ["Perte de 2,35 Mds de la filiale IARD en 2025", "Capitaux propres IARD < moitié du capital", "Transfert à la société vie des actions détenues par Prudential"],
+      ["Perte de 2,36 Mds de la filiale IARD en 2025", "Capitaux propres IARD < moitié du capital", "Transfert à la société vie des actions détenues par Prudential"],
       ["Dépréciation de la participation", "Appel à recapitaliser la filiale"],
       ("management", "Gestion du capital"), ["OS2"], "descendante",
-      "C4 2018 : 11 422 M d'actions d'entreprises d'assurance (37 % des engagements). 2025 : Belife General perd 2 352 M, capitaux propres 2 351 M pour 5 000 M de capital.",
+      "C4 2018 : 11 422 M d'actions d'entreprises d'assurance (37 % des engagements). 2025 : Belife General perd 2 359 M, capitaux propres 2 351 M pour 5 000 M de capital.",
       (4, 4), ["Représentation au conseil de la filiale"], 2, (3, 4),
       "Directeur général"),
     # ------------------------------------------------------------- Opérationnel
@@ -222,7 +222,7 @@ REGISTRE = [
       ["Marque Belife récente", "Pertes de la filiale IARD"],
       ["Perte de notoriété"],
       ("management", "Communication"), ["OS1"], "descendante",
-      "La marque Prudential disparaît au profit de Belife en 2026 ; la filiale IARD affiche une perte de 2,35 Mds en 2025.",
+      "La marque Prudential disparaît au profit de Belife en 2026 ; la filiale IARD affiche une perte de 2,36 Mds en 2025.",
       (3, 3), ["Campagne de lancement de la marque", "Actions RSE"], 3, (2, 3),
       "Directeur marketing et communication"),
 ]
@@ -425,7 +425,7 @@ CONTEXTE = {
                        "États CIMA récents non disponibles pour l'analyse"],
         "opportunites": ["Pénétration de l'assurance d'environ 1 % du PIB", "Marque nouvelle, plus africaine et plus proche des clients",
                          "Digital et mobile money pour encaisser et payer", "Microassurance et bancassurance"],
-        "menaces": ["Sortie de Prudential : moins de soutien technique et financier", "Pertes de la filiale IARD (2,35 Mds en 2025)",
+        "menaces": ["Sortie de Prudential : moins de soutien technique et financier", "Pertes de la filiale IARD (2,36 Mds en 2025)",
                     "Leader SanlamAllianz à 31 % et nouveaux entrants", "Tensions de liquidité bancaire et souveraine en CEMAC"],
     },
     "parties_prenantes": [
