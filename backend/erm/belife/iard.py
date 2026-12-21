@@ -432,10 +432,10 @@ CONTEXTE = {
     "mission": {"titre": "Raison d'être de Belife Cameroun (avril 2026)", "texte":
                 "Permettre aux particuliers et aux entreprises d'avancer avec assurance, grâce à des solutions de protection adaptées."},
     "tuiles_marche": [
-        {"libelle": "Marché IARD 2025", "valeur": "194,2 Mds", "note": "+3,3 % ; 65 % du marché ; 17 sociétés"},
-        {"libelle": "CA Belife IARD 2025", "valeur": "9,7 Mds", "note": "+5,1 % ; 8e, 5,0 % du marché"},
-        {"libelle": "Santé + automobile", "valeur": "83 %", "note": "des primes 2025"},
-        {"libelle": "Résultat net 2025", "valeur": "−2,36 Mds", "note": "+0,19 Md en 2024"},
+        {"libelle": "Marché IARD camerounais 2025", "valeur": "194,2 Mds FCFA", "note": "Primes de l'année, en hausse de 3,3 %. L'IARD fait 65 % de toute l'assurance au Cameroun, avec 17 sociétés."},
+        {"libelle": "Chiffre d'affaires Belife IARD 2025", "valeur": "9,7 Mds FCFA", "note": "Primes émises, en hausse de 5,1 %. Belife est 8e sur 17, avec 5,0 % du marché IARD."},
+        {"libelle": "Poids de la santé et de l'automobile", "valeur": "83 %", "note": "Part de ces deux branches dans les primes 2025 : santé 46 %, automobile 37 %. Les autres branches font 17 %."},
+        {"libelle": "Résultat net 2025", "valeur": "−2,36 Mds FCFA", "note": "Perte de 2 359 M approuvée par l'AG de mai 2026, après un bénéfice de 194 M en 2024."},
     ],
     "objectifs": OBJECTIFS,
     "ecosysteme": {
