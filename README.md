@@ -109,6 +109,13 @@ npm run preview -- --mode statique
 
 Après une modification des notations ou des données, il suffit de pousser sur `main` : le site se met à jour seul.
 
+### Hébergement de secours (Netlify)
+
+Si GitHub Pages ne s'ouvre pas sur un réseau (certaines connexions mobiles), le même site peut aussi être publié
+sur Netlify. Le fichier `netlify.toml` contient déjà la commande de build et le dossier à publier. À faire une
+seule fois : sur https://app.netlify.com, **Add new project > Import an existing project > GitHub**, choisir
+`Shiori2004/Projet-ERM`, puis **Deploy**. Netlify republie ensuite le site à chaque mise à jour de `main`.
+
 ## Points d'API
 
 Chaque point accepte `?perimetre=sanlamallianz|belife-vie|belife-iard` (par défaut `sanlamallianz`).
