@@ -1,0 +1,9 @@
+# Hébergement de secours sur Netlify (même version statique que GitHub Pages).
+# Netlify lit ce fichier quand on importe le dépôt : aucun réglage à saisir à la main.
+[build]
+  command = "pip install -r backend/requirements.txt && python backend/export_statique.py && cd frontend && npm ci && npm run build:statique"
+  publish = "frontend/dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+  NODE_VERSION = "20"
