@@ -388,10 +388,10 @@ CONTEXTE = {
                 "Aider les familles à épargner, à préparer l'avenir de leurs enfants et à se protéger contre les aléas de la vie, "
                 "grâce à un réseau de conseillers formés et à des prestations payées à temps."},
     "tuiles_marche": [
-        {"libelle": "Marché vie 2025", "valeur": "102,7 Mds", "note": "+5,7 % ; 10 compagnies"},
-        {"libelle": "CA Belife Vie 2025", "valeur": "26,7 Mds", "note": "2e, 26 % du marché (presse)"},
-        {"libelle": "CA 2018 (dernier état CIMA)", "valeur": "12,8 Mds", "note": "+14 % vs 2017"},
-        {"libelle": "Conseillers financiers", "valeur": "> 2 000", "note": "réseau d'agents, 10 régions"},
+        {"libelle": "Marché vie camerounais 2025", "valeur": "102,7 Mds FCFA", "note": "Primes de l'année, en hausse de 5,7 %, réparties entre 10 compagnies."},
+        {"libelle": "Chiffre d'affaires Belife Vie 2025", "valeur": "26,7 Mds FCFA", "note": "Primes émises selon la presse : Belife Vie est 2e, avec 26 % du marché vie."},
+        {"libelle": "Chiffre d'affaires 2018", "valeur": "12,8 Mds FCFA", "note": "Dernier chiffre publié dans les états CIMA, en hausse de 14 % sur 2017."},
+        {"libelle": "Conseillers financiers", "valeur": "> 2 000", "note": "Agents commerciaux qui vendent les contrats, présents dans les 10 régions."},
     ],
     "objectifs": OBJECTIFS,
     "ecosysteme": {
