@@ -95,7 +95,7 @@ Les données de l'ERM sont fixes : le site en ligne est une version statique, sa
 puis `npm run build:statique` compile l'interface pour qu'elle lise ces fichiers au lieu d'appeler Flask.
 
 Le workflow `.github/workflows/pages.yml` fait tout cela (tests compris) et publie le site à chaque mise à jour de
-`main`, à l'adresse https://shiori2004.github.io/projet-erm/. À faire une seule fois dans le dépôt :
+`main`, à l'adresse https://shiori2004.github.io/Projet-ERM/. À faire une seule fois dans le dépôt :
 **Settings > Pages > Build and deployment > Source : GitHub Actions**.
 
 Tester la version statique en local :
