@@ -10,6 +10,7 @@ from flask_cors import CORS
 
 from erm.calculs import ECHELLES, SEUIL_PRIORITAIRE, ZONES, carte, comparaison, evaluer_indicateurs, registre_evalue
 from erm import cours
+from erm.cours.suivi import suivre
 from erm.comparaison_vie import comparaison_vie
 from erm.perimetres import COMPAGNIES, PERIMETRES, perimetre
 
@@ -95,7 +96,8 @@ def create_app():
         r = next((r for r in registre_evalue(p) if r["code"] == code.upper()), None)
         if r is None:
             abort(404, description=f"Risque {code} introuvable")
-        r["strategie"] = next((s for s in p.strategies if s["risque"] == r["code"]), None)
+        s = next((s for s in p.strategies if s["risque"] == r["code"]), None)
+        r["strategie"] = suivre(p.id, s, r) if s else None
         r["indicateurs"] = [i for i in indicateurs(p) if r["code"] in i["risques"]]
         return jsonify(r)
 
@@ -109,7 +111,7 @@ def create_app():
     def strategies():
         p = p_courant()
         idx = {r["code"]: r for r in registre_evalue(p)}
-        return jsonify([{**s, "libelle": idx[s["risque"]]["libelle"],
+        return jsonify([{**suivre(p.id, s, idx[s["risque"]]), "libelle": idx[s["risque"]]["libelle"],
                          "famille": idx[s["risque"]]["famille"],
                          "criticite_brute": idx[s["risque"]]["criticite_brute"],
                          "criticite_nette": idx[s["risque"]]["criticite_nette"]} for s in p.strategies])

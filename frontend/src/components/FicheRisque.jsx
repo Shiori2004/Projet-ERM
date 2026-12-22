@@ -4,6 +4,7 @@ import { usePerimetre } from '../perimetre.jsx'
 import { Chargement, Statut, Zone } from './ui.jsx'
 import { COSO, NIVEAUX } from './Cours.jsx'
 import { J } from './Jargon.jsx'
+import { EtatAction } from './Actions.jsx'
 
 const fmt = (i) => (i.valeur === null ? '–' : i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${virgule(Math.round(i.valeur * 100) / 100)} ${i.unite}`)
 
@@ -40,7 +41,8 @@ export default function FicheRisque({ code, onFermer }) {
               <ul className="liste">{r.controles.map((x) => <li key={x}>{x}</li>)}</ul>
               {r.strategie && (<>
                 <h3>{t('Stratégie : {s}', { s: r.strategie.traitement })}</h3>
-                <ul className="liste">{r.strategie.actions.map((a) => <li key={a.action}>{a.action} <span className="muted">({a.responsable}, {date(a.echeance)})</span></li>)}</ul>
+                <p className="petit">{t('Criticité visée')} : <Zone zone={r.strategie.cible.zone} criticite={r.strategie.cible.criticite} /></p>
+                <ul className="liste">{r.strategie.actions.map((a) => <li key={a.action}>{a.action} <span className="muted">({a.responsable}, {date(a.echeance)})</span> <EtatAction action={a} /></li>)}</ul>
               </>)}
               {r.indicateurs.length > 0 && (<>
                 <h3>{t('Indicateurs associés')}</h3>
