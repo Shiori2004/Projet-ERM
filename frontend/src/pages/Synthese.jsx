@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, Banknote, ChartPie, Landmark, ShieldCheck, TrendingUp, Trophy } from 'lucide-react'
+import { ArrowRight, Banknote, ChartPie, Landmark, ShieldCheck, TrendingUp, Trophy } from 'lucide-react'
 import { formater, useApi } from '../api.js'
 import { Avertissement, Carte, Chargement, Statut, Tuile } from '../components/ui.jsx'
 import { ETAPES } from '../etapes.js'
@@ -8,7 +8,7 @@ import { usePerimetre } from '../perimetre.jsx'
 import { useT } from '../preferences.jsx'
 import { virgule } from '../api.js'
 import { J } from '../components/Jargon.jsx'
-import { ActionsAccueil } from '../components/Actions.jsx'
+import Comite from '../components/Comite.jsx'
 import StressTests from '../components/StressTests.jsx'
 
 const Fleche = () => <ArrowRight size={16} aria-hidden="true" />
@@ -66,12 +66,12 @@ export default function Synthese() {
       <Hero exercice={etat.donnees?.exercice} />
       <div className="container page page--accueil">
         <Avertissement />
+        <Comite />
         <Chargement etat={etat}>
           {(s) => {
-            const k = s.chiffres_cles
             return (
               <>
-                <section>
+                <section className="section">
                   <h2 className="section-title reveal">{meta?.textes.chiffres_titre || t('Chiffres clés')}</h2>
                   <p className="section-intro reveal">{meta?.textes.chiffres_intro}</p>
                   <div className="tuiles cascade">
@@ -104,14 +104,9 @@ export default function Synthese() {
                       <span><Statut statut="rouge" /> <strong>{s.indicateurs.rouge}</strong></span>
                       {s.indicateurs.a_mesurer > 0 && <span><Statut statut="a_mesurer" /> <strong>{s.indicateurs.a_mesurer}</strong></span>}
                     </div>
-                    <h3 className="sous-titre"><Activity size={16} aria-hidden="true" /> {t('Limites franchies')}</h3>
-                    <ul className="liste-alertes">
-                      {s.alertes.map((a) => <li key={a.code}><strong>{a.code}</strong> <J>{a.nom}</J></li>)}
-                    </ul>
                     <Link to="/indicateurs" className="link-arrow">{t('Voir tous les KPI et KRI')} <Fleche /></Link>
                   </Carte>
                 </div>
-                <ActionsAccueil />
                 <StressAccueil />
               </>
             )

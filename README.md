@@ -57,6 +57,9 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
 - **Preuve des contrôles** (`preuves.py`) : méthode de test, testeur et date pour chaque contrôle ; `CONSTATS` tient les
   résultats tirés des rapports, avec leur preuve. Pour les autres, hypothèse : résultat conforme à la note. Le « net
   prudent » baisse d'un cran toute note non confirmée, sans modifier la criticité nette du registre.
+- **Accueil « comité des risques »** (`comite.py`) : cinq décisions au plus par périmètre, avec recommandation, instance et
+  date, puis limites franchies, actions en retard et contrôles défaillants. Un test vérifie que chaque risque hors
+  tolérance est couvert par une décision.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).

@@ -54,7 +54,7 @@ export function ActionsAccueil() {
   const etat = useApi('strategies')
   const t = useT()
   return (
-    <Carte titre={t("Plan d'action : échéances à relancer")} className="section">
+    <Carte titre={t('Actions en retard')}>
       <Chargement etat={etat}>
         {(ss) => {
           const actions = toutesLesActions(ss)
@@ -62,12 +62,11 @@ export function ActionsAccueil() {
           const proches = actions.filter((a) => etatAction(a).code === 'proche').length
           return (
             <>
-              <p><strong>{t('{n} action(s) sur {m} sont en retard.', { n: depassees.length, m: actions.length })}</strong> {t('{n} arrivent à échéance dans les 90 jours.', { n: proches })}{depassees.some((a) => a.statut === 'hypothese') && <> <span className="muted">{t('Hypothèse : une action dont l’échéance est passée n’est pas réalisée.')}</span></>}</p>
-              {depassees.length > 0 && (
-                <ul className="liste-alertes">
-                  {depassees.slice(0, 4).map((a) => <li key={a.s.risque + a.action}><strong>{a.s.risque}</strong> <J>{a.action}</J> <span className="muted">({a.responsable}, {date(a.echeance)})</span></li>)}
-                </ul>
-              )}
+              <p className="bilan"><strong>{depassees.length}</strong> {t('sur {m}, et {n} à finir dans les 90 jours', { m: actions.length, n: proches })}</p>
+              <ul className="liste-alertes">
+                {depassees.slice(0, 4).map((a) => <li key={a.s.risque + a.action}><strong>{a.s.risque}</strong> <J>{a.action}</J> <span className="muted">({a.responsable}, {date(a.echeance)})</span></li>)}
+              </ul>
+              {depassees.some((a) => a.statut === 'hypothese') && <p className="muted petit">{t('Hypothèse : une action dont l’échéance est passée n’est pas réalisée.')}</p>}
               <Link to="/strategies" className="link-arrow">{t("Voir le suivi du plan d'action")} <ArrowRight size={16} aria-hidden="true" /></Link>
             </>
           )

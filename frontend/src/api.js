@@ -50,6 +50,9 @@ export const nombre = (v, d = 1) => nf(d).format(v)
 export const virgule = (v) => (en() ? String(v) : String(v).replace('.', ','))
 export const date = (d) => new Date(d).toLocaleDateString(locale())
 
+/** Valeur ou limite d'un indicateur, avec son unité ; « – » si la donnée reste à mesurer. */
+export const valeurIndicateur = (v, u) => (v === null ? '–' : u === '%' ? pct(v) : `${nf(2).format(v)}${u === 'nombre' ? '' : ` ${u}`}`)
+
 /** Met en forme une valeur selon le type de colonne envoyé par l'API. */
 export function formater(v, type) {
   if (v === null || v === undefined) return '–'

@@ -24,7 +24,7 @@ from erm.perimetres import PERIMETRES  # noqa: E402
 
 GLOBAUX = ["perimetres", "comparaison-vie"]
 PAR_PERIMETRE = [
-    "synthese", "contexte", "sources", "referentiel", "risques", "cartes/brute", "cartes/nette",
+    "synthese", "comite", "contexte", "sources", "referentiel", "risques", "cartes/brute", "cartes/nette",
     "controles", "strategies", "indicateurs", "comparaison", "gouvernance", "coso", "reponses", "capital",
     "culture", "finances",
 ]

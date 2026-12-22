@@ -10,6 +10,7 @@ from flask_cors import CORS
 
 from erm.calculs import ECHELLES, SEUIL_PRIORITAIRE, ZONES, carte, comparaison, evaluer_indicateurs, registre_evalue
 from erm import cours
+from erm.cours.comite import comite
 from erm.cours.preuves import controles, prouver
 from erm.cours.suivi import suivre
 from erm.comparaison_vie import comparaison_vie
@@ -113,6 +114,11 @@ def create_app():
     def get_controles():
         p = p_courant()
         return jsonify(controles(p.id, registre_evalue(p)))
+
+    @app.get("/api/comite")
+    def get_comite():
+        p = p_courant()
+        return jsonify(comite(p.id, indicateurs(p), cours.capital(p), controles(p.id, registre_evalue(p))))
 
     @app.get("/api/strategies")
     def strategies():
