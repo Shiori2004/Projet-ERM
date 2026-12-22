@@ -60,6 +60,8 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
 - **Accueil « comité des risques »** (`comite.py`) : cinq décisions au plus par périmètre, avec recommandation, instance et
   date, puis limites franchies, actions en retard et contrôles défaillants. Un test vérifie que chaque risque hors
   tolérance est couvert par une décision.
+- **Simulateur de chocs** (`simulateur.py`) : l'API fournit les paramètres, le navigateur calcule la perte, la marge et le
+  capital à apporter. Un test vérifie que les réglages prédéfinis redonnent les stress tests.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).

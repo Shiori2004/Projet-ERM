@@ -14,6 +14,7 @@ par l'API à partir du périmètre enrichi.
 
 from . import capital as cap
 from . import complements, culture, depassements
+from .simulateur import simulateur
 from .nouveaux_risques import AJOUTS, COSO_INITIAL
 
 FAMILLE_REPORTING = ("RP", "Reporting")
@@ -103,7 +104,7 @@ def reponses(p, evalues):
 
 
 def capital(p):
-    return cap.capital(p.id, seuils_marge(p))
+    return {**cap.capital(p.id, seuils_marge(p)), "simulateur": simulateur(p.id)}
 
 
 def culture_du_risque(p):

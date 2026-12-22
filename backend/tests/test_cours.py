@@ -5,6 +5,7 @@ import pytest
 from app import create_app
 from erm.cours.capital import agreger
 from erm.cours.preuves import CONSTATS, CONTROLES, NOTE_MAX, SANS_TEST
+from erm.cours.simulateur import leviers_du_plan, perte
 from erm.cours.suivi import STATUTS
 from erm.perimetres import PERIMETRES
 
@@ -200,3 +201,25 @@ def test_decisions_du_comite(client, pid):
     for d in ds:
         assert d["avant"] <= min(rouges[i["code"]]["echeance"] for i in d["indicateurs"])
     assert sum(1 for d in ds if d["montant"]) == 1
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_simulateur_redonne_les_stress_tests(client, pid):
+    """Avec et sans le plan, chaque scénario prédéfini du simulateur redonne la perte du stress test."""
+    c = client.get(f"/api/capital?perimetre={pid}").get_json()
+    s = c["simulateur"]
+    assert [x["libelle"] for x in s["scenarios"]] == [x["scenario"] for x in c["stress"]]
+    for sc, st in zip(s["scenarios"], c["stress"]):
+        assert perte(s["chocs"], sc["valeurs"]) == pytest.approx(st["perte"], abs=0.51)
+        assert perte(s["chocs_plan"], sc["valeurs"]) == pytest.approx(st["perte_plan"], abs=0.51)
+        for choc in s["chocs"]:
+            v = sc["valeurs"].get(choc["code"], 0)
+            assert 0 <= v <= choc["max"] and v % choc["pas"] == 0
+        assert set(sc["valeurs"]) <= {x["code"] for x in s["chocs"]}
+    assert leviers_du_plan(pid) and perte(s["chocs"], {}) == 0
+
+
+def test_simulateur_une_faillite_bancaire_aggrave_les_rachats(client):
+    chocs = client.get("/api/capital").get_json()["simulateur"]["chocs"]
+    ensemble = perte(chocs, {"rachats": 40, "banque": 50})
+    assert ensemble > perte(chocs, {"rachats": 40}) + perte(chocs, {"banque": 50})
