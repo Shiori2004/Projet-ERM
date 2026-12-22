@@ -1,18 +1,19 @@
 import { Link } from 'react-router-dom'
-import { millions, pct, useApi } from '../api.js'
+import { date, millions, pct, useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Tuile } from '../components/ui.jsx'
 import { useT } from '../preferences.jsx'
 import { J } from '../components/Jargon.jsx'
+import StressTests, { ZoneStress } from '../components/StressTests.jsx'
 
-const ZONES_STRESS = {
-  appetence: ['✓', 'Appétence', 'z-ok'],
-  surveillance: ['!', 'Surveillance', 'z-warn'],
-  stress: ['✕', 'Stress', 'z-crit'],
-}
-function ZoneStress({ zone }) {
-  const t = useT()
-  const [i, l, c] = ZONES_STRESS[zone]
-  return <span className={`pastille ${c}`}><span aria-hidden="true">{i}</span> {t(l)}</span>
+/** Cinq cellules : fonds propres, SCR, ratio, marge et marge après le pire scénario (rouge sous 100 %). */
+function Etat({ e }) {
+  const c = (v) => `num nowrap${v < 1 ? ' neg' : ''}`
+  return (
+    <>
+      <td className="num nowrap">{millions(e.fonds_propres)}</td><td className="num nowrap">{millions(e.scr)}</td>
+      <td className={c(e.ratio_scr)}>{pct(e.ratio_scr, 0)}</td><td className={c(e.marge)}>{pct(e.marge, 0)}</td><td className={c(e.marge_stress)}>{pct(e.marge_stress, 0)}</td>
+    </>
+  )
 }
 
 export default function Capital() {
@@ -32,6 +33,52 @@ export default function Capital() {
             <Tuile libelle={t('Marge CIMA (état C11)')} valeur={pct(c.marge_cima.taux, 0)} note={t('Méthode forfaitaire réglementaire')} ton={c.marge_cima.zone === 'appetence' ? 'vert' : c.marge_cima.zone === 'surveillance' ? 'or' : 'rouge'} />
             <Tuile libelle="RORAC" valeur={pct(c.rorac, 1)} note={t('Résultat net {v} / SCR', { v: millions(c.resultat_net) })} ton={c.rorac >= 0.1 ? 'vert' : c.rorac >= 0 ? 'or' : 'rouge'} />
           </div>
+
+          <Carte titre={t("L'appétence au risque, exprimée en capital")}>
+            <p className="section-intro">
+              {t('Aujourd’hui, la compagnie peut perdre {s} avant de passer sous la marge minimale. Le pire scénario ({p}) coûterait {v}.', { s: millions(c.plan.perte_supportable), p: c.plan.pire_scenario, v: millions(c.plan.pire_perte) })}
+            </p>
+            <div className="table-defile">
+              <table className="tableau">
+                <thead><tr><th>{t('Mesure')}</th><th className="num">{t('Appétence')}</th><th className="num">{t('Limite')}</th><th className="num">{t('Actuel')}</th><th>{t('Zone')}</th><th className="num">{t('Après le plan')}</th><th>{t('Zone')}</th></tr></thead>
+                <tbody>
+                  {c.plan.mesures.map((m) => (
+                    <tr key={m.code}>
+                      <td><strong><J>{m.libelle}</J></strong></td><td className="num nowrap">≥ {pct(m.appetence, 0)}</td><td className="num nowrap">≥ {pct(m.limite, 0)}</td>
+                      <td className="num"><strong>{pct(m.actuel, 0)}</strong></td><td><ZoneStress zone={m.zone} /></td>
+                      <td className="num"><strong>{pct(m.apres_plan, 0)}</strong></td><td><ZoneStress zone={m.zone_plan} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Carte>
+
+          <Carte titre={t('Stress tests : que resterait-il de la marge ?')}>
+            <StressTests capital={c} />
+          </Carte>
+
+          <Carte titre={t('Plan de rétablissement')}>
+            <p className="section-intro">
+              {t('Les leviers sont appliqués dans cet ordre et tout est recalculé à chaque étape. Le capital à apporter vient en dernier : c’est ce qui manque encore pour respecter toutes les limites.')}
+            </p>
+            <div className="table-defile">
+              <table className="tableau">
+                <thead><tr><th>{t('Levier')}</th><th>{t('Contrepartie')}</th><th>{t('Responsable')}</th><th>{t('Échéance')}</th><th className="num">{t('Fonds propres')}</th><th className="num">SCR</th><th className="num">{t('Ratio SCR')}</th><th className="num">{t('Marge CIMA')}</th><th className="num">{t('Marge après le pire stress')}</th></tr></thead>
+                <tbody>
+                  <tr><td colSpan={4}><strong>{t('Situation actuelle')}</strong></td><Etat e={c.plan.avant} /></tr>
+                  {c.plan.etapes.map((e, k) => (
+                    <tr key={e.libelle}>
+                      <td><strong>{k + 1}. {e.libelle}{e.montant ? ` : ${millions(e.montant)}` : ''}</strong><br /><span className="muted petit"><J>{e.detail}</J></span></td>
+                      <td className="petit">{e.cout}</td><td>{e.responsable}</td><td className="nowrap">{date(e.echeance)}</td><Etat e={e.apres} />
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {c.plan.apport_appetence > 0 && <p>{t("Pour passer de la limite à la zone d'appétence sur les trois mesures, il faudrait encore {v} de fonds propres, par exemple par la mise en réserve des résultats suivants.", { v: millions(c.plan.apport_appetence) })}</p>}
+            <p className="muted petit">{t('Propositions à valider par le conseil. Hypothèses : marge minimale constante et leviers réalisés en entier. Les montants sont en millions de FCFA.')}</p>
+          </Carte>
 
           <Carte titre={t('Du risque par module au SCR global')}>
             <p className="section-intro">

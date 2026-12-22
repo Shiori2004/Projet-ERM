@@ -27,12 +27,13 @@ sur sa compagnie : la comparaison SanlamAllianz Vie / Belife Vie (risques et KRI
 | 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 43 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
 | 3 | Risques bruts | Échelles 1 à 5, criticité = probabilité × impact, carte des risques bruts |
 | 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance ; réponse 4T et test économique pour tous les risques |
-| 5 | KPI et KRI | 22 indicateurs : formule, fréquence, seuil d'alerte, limite, valeur 2025 calculée, statut |
+| 5 | KPI et KRI | Formule, fréquence, seuil d'alerte, limite, valeur calculée, statut ; traitement de chaque limite franchie (écart, action, responsable, date de retour) ; indicateurs à mesurer quand la donnée manque |
 | 6 | Risques nets | Efficacité des contrôles, carte nette avec zones d'appétence / tolérance, comparaison brut / net |
 | 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues, culture du risque, plans de continuité |
 
 Annexe « Capital et stress » : SCR simplifié (VaR 99,5 %, agrégation avec diversification), ratio de solvabilité,
-RORAC et cinq stress tests par périmètre avec zones d'appétence, de surveillance et de stress.
+RORAC, appétence exprimée en capital, cinq stress tests par périmètre (graphique, aussi sur l'accueil) et plan de
+rétablissement recalculé levier par levier.
 
 ### Apports du cours ERM (ENSPY, M2 Actuariat)
 
@@ -46,6 +47,9 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
 - **4T** (réduire, éviter, transférer, accepter) avec perte évitée comme budget maximal (`complements.py`).
 - **SCR, ratio de solvabilité, RORAC, stress tests** (`capital.py`) : hypothèses affichées sur la page ; ordre de grandeur
   pédagogique, pas un calcul réglementaire.
+- **Plan de rétablissement** (`retablissement.py`) : leviers, effet recalculé sur le SCR et les stress tests, apport en
+  capital restant. **Limites franchies** (`depassements.py`) : traitement proposé et indicateurs ajoutés pour que chaque
+  risque prioritaire soit suivi. Seuils, responsables et dates sont des propositions de l'équipe.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).

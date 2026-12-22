@@ -73,3 +73,47 @@ def test_culture_et_pca(client, pid):
     codes = {r["code"] for r in PERIMETRES[pid].registre}
     for plan in d["pca"]:
         assert set(plan["risques"]) <= codes and plan["responsable"]
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_chaque_limite_franchie_a_un_traitement(client, pid):
+    inds = client.get(f"/api/indicateurs?perimetre={pid}").get_json()
+    assert len({i["code"] for i in inds}) == len(inds)
+    codes = {r["code"] for r in PERIMETRES[pid].registre}
+    rouges = {i["code"] for i in inds if i["statut"] == "rouge"}
+    # Ni limite franchie sans plan, ni plan orphelin.
+    assert rouges == set(PERIMETRES[pid].extra["traitements"])
+    for i in inds:
+        assert set(i["risques"]) <= codes
+        if i["statut"] == "rouge":
+            tr = i["traitement"]
+            assert tr["responsable"] and tr["echeance"] and tr["instance"] and tr["ecart"] != 0
+        if i["statut"] == "a_mesurer":
+            assert i["valeur"] is None and i["collecte"]
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_chaque_risque_prioritaire_a_un_indicateur(client, pid):
+    suivis = {x for i in client.get(f"/api/indicateurs?perimetre={pid}").get_json() for x in i["risques"]}
+    prioritaires = {r["code"] for r in client.get(f"/api/risques?perimetre={pid}&prioritaires=1").get_json()}
+    assert prioritaires <= suivis
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_plan_de_retablissement_ramene_dans_les_limites(client, pid):
+    c = client.get(f"/api/capital?perimetre={pid}").get_json()
+    p = c["plan"]
+    assert p["avant"]["scr"] == c["scr"] and p["etapes"][-1]["apres"]["marge"] == p["mesures"][0]["apres_plan"]
+    for m in p["mesures"]:
+        assert m["apres_plan"] >= m["limite"] and m["appetence"] > m["limite"]
+    assert all(s["marge_plan"] >= 1 for s in c["stress"])
+    assert p["pire_perte"] > p["perte_supportable"]  # le plan se justifie : un scénario dépasse la capacité d'absorption
+    # L'apport est le minimum (à la centaine de millions près) : sans lui, au moins une limite reste franchie.
+    avant = p["etapes"][-2]["apres"]
+    assert min(avant["marge"], avant["marge_stress"], avant["ratio_scr"]) < 1
+
+
+def test_mise_en_reserve_du_resultat_2025(client):
+    """129 % de marge : chiffre visé par la compagnie dans son plan d'action."""
+    e = client.get("/api/capital").get_json()["plan"]["etapes"][0]
+    assert e["apres"]["marge"] == pytest.approx(1.29, abs=2e-3)

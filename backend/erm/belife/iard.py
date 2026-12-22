@@ -362,7 +362,7 @@ DEFINITIONS = [
     {"code": "KRI04", "type": "KRI", "nom": "Sinistres / primes de la branche maladie",
      "formule": "Sinistres maladie payés / Primes maladie émises", "unite": "%", "frequence": "Mensuelle",
      "valeur": _maladie["sinistres"] / _maladie["primes"], "sens": "plafond", "alerte": 0.70, "limite": 0.80,
-     "risques": ["TN01", "TN04"], "objectif": "OS1"},
+     "risques": ["TN01", "TN04", "TN08"], "objectif": "OS1"},
     {"code": "KRI05", "type": "KRI", "nom": "Dépôts bancaires / engagements réglementés",
      "formule": "Dépôts en banque (valeur de couverture) / Engagements réglementés", "unite": "%", "frequence": "Mensuelle",
      "valeur": _depots / _ER, "sens": "plafond", "alerte": 0.35, "limite": 0.40,

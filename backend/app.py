@@ -34,7 +34,10 @@ def create_app():
         return p
 
     def indicateurs(p):
-        return evaluer_indicateurs(p.definitions_indicateurs)
+        """Indicateurs évalués ; chaque limite franchie porte son traitement (action, responsable, date de retour)."""
+        plans = p.extra["traitements"]
+        return [{**i, "traitement": plans.get(i["code"]) if i["statut"] == "rouge" else None}
+                for i in evaluer_indicateurs(p.definitions_indicateurs)]
 
     @app.get("/api/perimetres")
     def perimetres():
@@ -54,7 +57,7 @@ def create_app():
                 "zones_brutes": comp["zones_brutes"], "zones_nettes": comp["zones_nettes"],
                 "baisse_moyenne_pct": comp["baisse_moyenne_pct"],
             },
-            "indicateurs": {s: sum(1 for i in inds if i["statut"] == s) for s in ("vert", "orange", "rouge")},
+            "indicateurs": {s: sum(1 for i in inds if i["statut"] == s) for s in ("vert", "orange", "rouge", "a_mesurer")},
             "alertes": [i for i in inds if i["statut"] == "rouge"],
         })
 

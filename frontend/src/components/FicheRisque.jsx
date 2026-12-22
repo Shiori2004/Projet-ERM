@@ -5,7 +5,7 @@ import { Chargement, Statut, Zone } from './ui.jsx'
 import { COSO, NIVEAUX } from './Cours.jsx'
 import { J } from './Jargon.jsx'
 
-const fmt = (i) => (i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${virgule(Math.round(i.valeur * 100) / 100)} ${i.unite}`)
+const fmt = (i) => (i.valeur === null ? '–' : i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${virgule(Math.round(i.valeur * 100) / 100)} ${i.unite}`)
 
 export default function FicheRisque({ code, onFermer }) {
   const etat = useApi(`risques/${code}`)

@@ -57,6 +57,22 @@ def _s(code, libelle, valeur, assiette, risques):
     return {"code": code, "libelle": libelle, "valeur": round(valeur), "assiette": assiette, "risques": risques}
 
 
+# Leviers du plan de rétablissement (voir ``retablissement.py``) : valeurs neutres = situation actuelle.
+NEUTRE = {
+    "fonds_propres": 0.0,     # fonds propres ajoutés (M FCFA)
+    "depots": None,           # niveau cible des dépôts bancaires (l'excédent est replacé sans charge de capital)
+    "part_banque": 0.20,      # part des dépôts placée dans la banque qui fait défaut
+    "reass_deces": 0.0,       # part de la surmortalité cédée en réassurance
+    "participations": None,   # niveau cible des participations d'assurance
+    "creances": None,         # niveau cible des créances de primes
+    "qp_sante": 0.0,          # quote-part de la santé cédée en réassurance
+}
+
+
+def _cible(actuel, cible):
+    return actuel if cible is None else min(actuel, cible)
+
+
 def _rachat(pm, depots):
     rachete = 0.40 * pm
     return 0.01 * rachete + 0.05 * max(0.0, rachete - depots)
@@ -79,12 +95,12 @@ def _calculer(modules, primes, taux_op, fonds_propres, resultat, risques_op):
 
 
 # ------------------------------------------------------------------------------- SanlamAllianz Vie
-def _sanlamallianz():
+def _sanlamallianz(lv=NEUTRE):
     a = {x["classe"]: x["realisation"] for x in COUVERTURE_ENGAGEMENTS_2025["actifs"]}
     cotees = a["Actions cotées"]
     autres = a["Actions d'entreprises d'assurance"] + a["Actions et obligations de sociétés commerciales"] + a["Actions de sociétés d'investissement"]
     non_souv = a["Obligations d'organismes internationaux"] + a["Obligations d'institutions financières"] + a["Autres obligations"]
-    depots = a["Dépôts en banque"]
+    depots = _cible(a["Dépôts en banque"], lv["depots"])
     pm = BILAN_2025["provisions_mathematiques"]
     cr = COMPTE_RESULTAT_2025
     marge = next(m for m in MARGE_SOLVABILITE if m["annee"] == 2025)
@@ -95,31 +111,31 @@ def _sanlamallianz():
             _s("spread", "Spread", 0.03 * non_souv, f"{non_souv:,.0f} M d'obligations non souveraines".replace(",", " "), ["FI02", "FI10"]),
         ], RHO_MARCHE, ["FI02", "FI05", "FI10"]),
         _module("defaut", "Défaut de contrepartie", [
-            _s("banques", "Banques dépositaires", 0.5 * 0.2 * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
+            _s("banques", "Banques dépositaires", 0.5 * lv["part_banque"] * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
         ], {}, ["FI03"]),
         _module("vie", "Souscription vie", [
-            _s("mortalite", "Mortalité", 0.15 * cr["sinistres_deces"] * 5, f"{cr['sinistres_deces']:,.0f} M de décès par an".replace(",", " "), ["TV04", "TV07", "TV09"]),
+            _s("mortalite", "Mortalité", 0.15 * cr["sinistres_deces"] * 5 * (1 - lv["reass_deces"]), f"{cr['sinistres_deces']:,.0f} M de décès par an".replace(",", " "), ["TV04", "TV07", "TV09"]),
             _s("rachat", "Rachat massif", _rachat(pm, depots), f"{pm:,.0f} M de PM".replace(",", " "), ["TV01", "FI04"]),
             _s("frais", "Frais", 0.10 * cr["frais_generaux"] * 3, f"{cr['frais_generaux']:,.0f} M de frais par an".replace(",", " "), ["TV05", "FI08"]),
         ], RHO_VIE, ["TV01", "TV04", "TV05", "TV07", "TV09", "FI04", "FI08"]),
     ]
-    return _calculer(modules, cr["primes_emises"], 0.04, marge["disponible"], cr["resultat_net"],
+    return _calculer(modules, cr["primes_emises"], 0.04, marge["disponible"] + lv["fonds_propres"], cr["resultat_net"],
                      ["OP02", "OP03", "OP07", "OP08", "OP09", "OP10"])
 
 
-def _stress_sanlamallianz():
+def _stress_sanlamallianz(lv=NEUTRE):
     a = {x["classe"]: x["realisation"] for x in COUVERTURE_ENGAGEMENTS_2025["actifs"]}
     actions = sum(a[k] for k in ("Actions cotées", "Actions d'entreprises d'assurance",
                                  "Actions et obligations de sociétés commerciales", "Actions de sociétés d'investissement"))
     immo = a["Droits réels immobiliers"]
-    depots = a["Dépôts en banque"]
+    depots = _cible(a["Dépôts en banque"], lv["depots"])
     pm = BILAN_2025["provisions_mathematiques"]
-    deces = COMPTE_RESULTAT_2025["sinistres_deces"]
+    deces = COMPTE_RESULTAT_2025["sinistres_deces"] * (1 - lv["reass_deces"])
     krach = 0.30 * actions + 0.25 * immo
     return [
         {"scenario": "Rachats massifs", "hypothese": "40 % des PM rachetées dans l'année", "risques": ["TV01", "FI04"], "perte": _rachat(pm, depots)},
         {"scenario": "Krach financier", "hypothese": "Actions −30 %, immobilier −25 %", "risques": ["FI05"], "perte": krach},
-        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.1 * depots},
+        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.5 * lv["part_banque"] * depots},
         {"scenario": "Pandémie", "hypothese": "Décès multipliés par 2 pendant un an", "risques": ["TV04", "TV09"], "perte": deces},
         {"scenario": "Scénario combiné", "hypothese": "Krach + pandémie + 20 % de rachats", "risques": ["FI05", "TV04", "TV01"],
          "perte": krach + deces + 0.01 * 0.2 * pm},
@@ -127,12 +143,12 @@ def _stress_sanlamallianz():
 
 
 # ------------------------------------------------------------------------------- Belife Vie (2018)
-def _belife_vie():
+def _belife_vie(lv=NEUTRE):
     a = {x["classe"]: x["realisation"] for x in bd.VIE_C4["actifs"]}
-    part = a["Actions d'entreprises d'assurance"]
+    part = _cible(a["Actions d'entreprises d'assurance"], lv["participations"])
     autres = a["Actions et obligations de sociétés commerciales"]
     oif = a["Obligations d'institutions financières"]
-    depots = a["Dépôts en banque"]
+    depots = _cible(a["Dépôts en banque"], lv["depots"])
     pm = bd.VIE_BILAN["provisions_mathematiques"]
     cr = bd.VIE_COMPTE_RESULTAT
     h = bd.VIE_HISTORIQUE[-1]
@@ -144,44 +160,48 @@ def _belife_vie():
             _s("spread", "Spread", 0.03 * oif, f"{oif:,.0f} M".replace(",", " "), ["FI02"]),
         ], RHO_MARCHE, ["FI02", "FI05", "FI07"]),
         _module("defaut", "Défaut de contrepartie", [
-            _s("banques", "Banques dépositaires", 0.1 * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
+            _s("banques", "Banques dépositaires", 0.5 * lv["part_banque"] * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
         ], {}, ["FI03"]),
         _module("vie", "Souscription vie", [
-            _s("mortalite", "Mortalité", 0.15 * cr["sinistres_deces"] * 5, f"{cr['sinistres_deces']:,.0f} M de décès par an".replace(",", " "), ["TV04", "TV07"]),
+            _s("mortalite", "Mortalité", 0.15 * cr["sinistres_deces"] * 5 * (1 - lv["reass_deces"]), f"{cr['sinistres_deces']:,.0f} M de décès par an".replace(",", " "), ["TV04", "TV07"]),
             _s("rachat", "Rachat massif", _rachat(pm, depots), f"{pm:,.0f} M de PM".replace(",", " "), ["TV01", "FI04"]),
             _s("frais", "Frais", 0.10 * cr["frais_generaux"] * 3, f"{cr['frais_generaux']:,.0f} M de frais par an".replace(",", " "), ["TV05", "FI08"]),
         ], RHO_VIE, ["TV01", "TV04", "TV05", "TV07", "FI04", "FI08"]),
     ]
-    return _calculer(modules, cr["primes_emises"], 0.04, h["disponible"], cr["resultat_net"],
+    return _calculer(modules, cr["primes_emises"], 0.04, h["disponible"] + lv["fonds_propres"], cr["resultat_net"],
                      ["OP02", "OP03", "OP06", "OP07", "OP08", "OP09", "OP10"])
 
 
-def _stress_belife_vie():
+def _stress_belife_vie(lv=NEUTRE):
     a = {x["classe"]: x["realisation"] for x in bd.VIE_C4["actifs"]}
-    part = a["Actions d'entreprises d'assurance"]
+    part = _cible(a["Actions d'entreprises d'assurance"], lv["participations"])
     immo = a["Droits réels immobiliers"]
-    depots = a["Dépôts en banque"]
+    depots = _cible(a["Dépôts en banque"], lv["depots"])
     pm = bd.VIE_BILAN["provisions_mathematiques"]
-    deces = bd.VIE_COMPTE_RESULTAT["sinistres_deces"]
+    deces = bd.VIE_COMPTE_RESULTAT["sinistres_deces"] * (1 - lv["reass_deces"])
     return [
         {"scenario": "Pertes de la filiale IARD", "hypothese": "Actions d'entreprises d'assurance −50 %", "risques": ["FI07"], "perte": 0.5 * part},
         {"scenario": "Baisse de l'immobilier", "hypothese": "Immobilier −25 %", "risques": ["FI05"], "perte": 0.25 * immo},
         {"scenario": "Rachats massifs", "hypothese": "40 % des PM rachetées dans l'année", "risques": ["TV01", "FI04"], "perte": _rachat(pm, depots)},
-        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.1 * depots},
+        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.5 * lv["part_banque"] * depots},
         {"scenario": "Scénario combiné", "hypothese": "Filiale IARD −30 %, immobilier −25 %, décès × 2", "risques": ["FI07", "FI05", "TV04"],
          "perte": 0.3 * part + 0.25 * immo + deces},
     ]
 
 
 # ------------------------------------------------------------------------------- Belife IARD (2025)
-def _belife_iard():
+def _belife_iard(lv=NEUTRE):
     a = {x["classe"]: x["v2025"] for x in bd.IARD_C4["actifs"]}
     actions = a["Actions d'entreprises d'assurance"] + a["Actions et obligations de sociétés commerciales"]
     non_souv = a["Obligations d'institutions financières"] + a["Obligations d'organismes internationaux"] + a["Autres obligations"]
-    depots = a["Dépôts en banque"]
+    depots = _cible(a["Dépôts en banque"], lv["depots"])
     cr, bil = bd.IARD_COMPTE_RESULTAT, bd.IARD_BILAN
-    primes_nettes = cr["primes_emises"] - cr["primes_cedees"]
-    pr, re = 0.07 * primes_nettes, 0.09 * bil["psap"]
+    sante = next(b for b in bd.IARD_BRANCHES if b["branche"] == "Maladie")["primes"]
+    primes_nettes = cr["primes_emises"] - cr["primes_cedees"] - lv["qp_sante"] * sante
+    # PSAP santé non publiée : supposée proportionnelle à la part de la santé dans les primes.
+    psap = bil["psap"] * (1 - lv["qp_sante"] * sante / cr["primes_emises"])
+    creances = _cible(bil["creances_assures_agents"], lv["creances"])
+    pr, re = 0.07 * primes_nettes, 0.09 * psap
     primes_reserves = 3 * sqrt(pr ** 2 + 2 * 0.5 * pr * re + re ** 2)
     cat = 2 * bd.IARD_FAITS["reassurance_retention_incendie"]
     modules = [
@@ -190,32 +210,33 @@ def _belife_iard():
             _s("spread", "Spread", 0.03 * non_souv, f"{non_souv:,.0f} M d'obligations non souveraines".replace(",", " "), ["FI05"]),
         ], RHO_MARCHE, ["FI05"]),
         _module("defaut", "Défaut de contrepartie", [
-            _s("banques", "Banques dépositaires", 0.1 * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
-            _s("creances", "Créances de primes", 0.15 * bil["creances_assures_agents"], f"{bil['creances_assures_agents']:,.0f} M de créances".replace(",", " "), ["FI04"]),
+            _s("banques", "Banques dépositaires", 0.5 * lv["part_banque"] * depots, f"{depots:,.0f} M de dépôts".replace(",", " "), ["FI03"]),
+            _s("creances", "Créances de primes", 0.15 * creances, f"{creances:,.0f} M de créances".replace(",", " "), ["FI04"]),
         ], {("banques", "creances"): 0.25}, ["FI03", "FI04", "FI06"]),
         _module("non_vie", "Souscription non-vie", [
             _s("primes_reserves", "Primes et réserves", primes_reserves,
-               f"{primes_nettes:,.0f} M de primes nettes, {bil['psap']:,.0f} M de PSAP".replace(",", " "), ["TN01", "TN02", "TN03", "TN08", "TN09"]),
+               f"{primes_nettes:,.0f} M de primes nettes, {psap:,.0f} M de PSAP".replace(",", " "), ["TN01", "TN02", "TN03", "TN08", "TN09"]),
             _s("catastrophe", "Catastrophe", cat, "Rétention incendie de 100 M", ["TN05", "TN07"]),
         ], RHO_NONVIE, ["TN01", "TN02", "TN03", "TN05", "TN07", "TN08", "TN09"]),
     ]
     h = bd.IARD_HISTORIQUE[-1]
-    return _calculer(modules, cr["primes_emises"], 0.03, h["disponible"], cr["resultat_net"],
+    return _calculer(modules, cr["primes_emises"], 0.03, h["disponible"] + lv["fonds_propres"], cr["resultat_net"],
                      ["OP01", "OP02", "OP05", "OP06", "OP07", "OP08"])
 
 
-def _stress_belife_iard():
+def _stress_belife_iard(lv=NEUTRE):
     cr, bil = bd.IARD_COMPTE_RESULTAT, bd.IARD_BILAN
-    sante = next(b for b in bd.IARD_BRANCHES if b["branche"] == "Maladie")["primes"]
-    depots = next(x["v2025"] for x in bd.IARD_C4["actifs"] if x["classe"] == "Dépôts en banque")
+    sante = next(b for b in bd.IARD_BRANCHES if b["branche"] == "Maladie")["primes"] * (1 - lv["qp_sante"])
+    creances = _cible(bil["creances_assures_agents"], lv["creances"])
+    depots = _cible(next(x["v2025"] for x in bd.IARD_C4["actifs"] if x["classe"] == "Dépôts en banque"), lv["depots"])
     cat = 2 * bd.IARD_FAITS["reassurance_retention_incendie"]
     return [
         {"scenario": "Dérive santé", "hypothese": "Sinistralité santé +10 points", "risques": ["TN01", "TN08"], "perte": 0.10 * sante},
         {"scenario": "Inondation majeure", "hypothese": "Deux sinistres à la rétention du traité incendie", "risques": ["TN05", "TN07"], "perte": cat},
-        {"scenario": "Impayés", "hypothese": "30 % des créances de primes irrécouvrables", "risques": ["FI04"], "perte": 0.30 * bil["creances_assures_agents"]},
-        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.1 * depots},
+        {"scenario": "Impayés", "hypothese": "30 % des créances de primes irrécouvrables", "risques": ["FI04"], "perte": 0.30 * creances},
+        {"scenario": "Faillite d'une banque", "hypothese": "Perte de 50 % sur 20 % des dépôts", "risques": ["FI03"], "perte": 0.5 * lv["part_banque"] * depots},
         {"scenario": "Scénario combiné", "hypothese": "Dérive santé + inondation + impayés", "risques": ["TN01", "TN07", "FI04"],
-         "perte": 0.10 * sante + cat + 0.30 * bil["creances_assures_agents"]},
+         "perte": 0.10 * sante + cat + 0.30 * creances},
     ]
 
 
@@ -226,27 +247,44 @@ _CALCULS = {
 }
 
 
-def capital(pid, seuils_marge):
-    """SCR simplifié et stress tests du périmètre. ``seuils_marge`` = (alerte, limite) du KRI de marge CIMA."""
+def evaluer_capital(pid, leviers=None):
+    """SCR, marge CIMA et stress tests, éventuellement après application de leviers (marge minimale inchangée)."""
     f_scr, f_stress, f_marge = _CALCULS[pid]
-    scr = f_scr()
-    marge = f_marge()
+    lv = {**NEUTRE, **(leviers or {})}
+    scr, marge = f_scr(lv), f_marge()
+    disponible = marge["disponible"] + lv["fonds_propres"]
+    stress = []
+    for s in f_stress(lv):
+        perte = round(s["perte"])
+        stress.append({**s, "perte": perte,
+                       "marge_apres": round((disponible - perte) / marge["minimale"], 4),
+                       "ratio_scr_apres": round((scr["fonds_propres"] - perte) / scr["scr"], 4)})
+    return {"scr": scr, "disponible": disponible, "minimale": marge["minimale"],
+            "taux": round(disponible / marge["minimale"], 4), "stress": stress,
+            "pire": min(stress, key=lambda x: x["marge_apres"])}
+
+
+def capital(pid, seuils_marge):
+    from .retablissement import retablissement
+    """SCR simplifié et stress tests du périmètre. ``seuils_marge`` = (alerte, limite) du KRI de marge CIMA."""
     alerte, limite = seuils_marge
-    base = marge["disponible"] / marge["minimale"]
+    e = evaluer_capital(pid)
+    scr = e["scr"]
 
     def zone(t):
         return "appetence" if t >= alerte else "surveillance" if t >= limite else "stress"
 
-    stress = []
-    for s in f_stress():
-        perte = round(s["perte"])
-        taux = (marge["disponible"] - perte) / marge["minimale"]
-        ratio_scr = (scr["fonds_propres"] - perte) / scr["scr"]
-        stress.append({**s, "perte": perte, "marge_apres": round(taux, 4), "zone": zone(taux), "ratio_scr_apres": round(ratio_scr, 4)})
+    plan = retablissement(pid, seuils_marge)
+    apres = {x["scenario"]: x for x in plan["stress"]}
+    stress = [{**x, "zone": zone(x["marge_apres"]),
+               "perte_plan": apres[x["scenario"]]["perte"],
+               "marge_plan": apres[x["scenario"]]["marge_apres"], "zone_plan": zone(apres[x["scenario"]]["marge_apres"]),
+               "ratio_scr_plan": apres[x["scenario"]]["ratio_scr_apres"]} for x in e["stress"]]
     return {
         **scr,
         "hypotheses": HYPOTHESES_COMMUNES,
-        "marge_cima": {"disponible": marge["disponible"], "minimale": marge["minimale"], "taux": round(base, 4), "zone": zone(base)},
+        "marge_cima": {"disponible": e["disponible"], "minimale": e["minimale"], "taux": e["taux"], "zone": zone(e["taux"]),
+                       "alerte": alerte, "limite": limite},
         "zones_stress": [
             {"code": "appetence", "libelle": "Zone d'appétence", "regle": f"Marge ≥ {alerte * 100:.0f} %", "decision": "Pilotage normal"},
             {"code": "surveillance", "libelle": "Zone de surveillance", "regle": f"{limite * 100:.0f} % ≤ marge < {alerte * 100:.0f} %",
@@ -255,4 +293,5 @@ def capital(pid, seuils_marge):
              "decision": "Plan de redressement CIMA, recapitalisation, conseil d'administration saisi"},
         ],
         "stress": stress,
+        "plan": {k: v for k, v in plan.items() if k != "stress"},
     }

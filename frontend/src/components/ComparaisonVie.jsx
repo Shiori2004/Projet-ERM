@@ -3,7 +3,7 @@ import { Carte, Chargement, Statut, Zone } from './ui.jsx'
 import { useT } from '../preferences.jsx'
 import { nombre } from '../api.js'
 
-const fmt = (v, u) => (u === '%' ? pct(v, 0) : `${v}`)
+const fmt = (v, u) => (v === null ? '–' : u === '%' ? pct(v, 0) : `${v}`)
 
 /**
  * Encart comparatif SanlamAllianz Vie / Belife Vie : uniquement les risques vie communs (même code,

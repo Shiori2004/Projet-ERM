@@ -994,3 +994,41 @@ p { margin: 0 0 0.75rem; }
   .puce-animee { transition: none; }
   .compte-anime, .bulle-jargon { animation: none; }
 }
+
+/* =========================================================================
+   Stress tests : une piste par scénario, sur une échelle commune
+   ========================================================================= */
+.z-neutre { background: var(--surface-2); color: var(--ink-2); border-color: var(--line-strong); }
+.stress { --stress-colonnes: minmax(180px, 260px) minmax(0, 1fr) 170px; }
+.stress-case { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.filtres .stress-case input { min-width: 0; width: 18px; height: 18px; padding: 0; accent-color: var(--navy-700); }
+.stress-legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.85rem; color: var(--ink-2); margin-bottom: 0.5rem; }
+.stress-legende span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.stress-legende .stress-point { position: static; transform: none; }
+.stress-trait { width: 2px; height: 16px; background: var(--ink); }
+.stress-lignes { list-style: none; margin: 0; padding: 0; }
+.stress-ligne { position: relative; display: grid; grid-template-columns: var(--stress-colonnes); gap: 0.25rem 1rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.stress-nom { display: flex; flex-direction: column; }
+.stress-piste { position: relative; height: 30px; border-radius: var(--radius-sm); overflow: hidden; }
+.stress-bande { position: absolute; top: 0; bottom: 0; }
+.stress-bande--crit { background: var(--crit-fond); }
+.stress-bande--warn { background: var(--warn-fond); border-inline: 2px solid var(--surface); }
+.stress-bande--ok { background: var(--ok-fond); }
+.stress-lien { position: absolute; top: 14px; height: 2px; background: var(--ink-2); }
+.stress-actuel { position: absolute; top: 3px; bottom: 3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.stress-point { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); transform: translate(-50%, -50%); transition: left 0.5s var(--ease); flex-shrink: 0; }
+.stress-point--plan { background: var(--surface); border: 4px solid var(--ciel-500); }
+.stress-valeur { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; font-variant-numeric: tabular-nums; }
+.stress-axe { display: grid; grid-template-columns: var(--stress-colonnes); gap: 1rem; font-size: 0.78rem; color: var(--muted); height: 1.5rem; }
+.stress-axe > div { grid-column: 2; position: relative; }
+.stress-axe span { position: absolute; top: 0; }
+.stress-axe-limite { transform: translateX(-100%); }
+.stress-bulle { position: absolute; z-index: 5; bottom: calc(100% - 6px); left: 50%; transform: translateX(-50%); display: none; flex-direction: column; gap: 2px; padding: 0.55rem 0.75rem; border-radius: var(--radius); background: var(--tooltip); color: #fff; font-size: 0.82rem; box-shadow: var(--shadow-lg); pointer-events: none; white-space: nowrap; }
+.stress-ligne:hover .stress-bulle, .stress-ligne:focus-visible .stress-bulle { display: flex; }
+@media (max-width: 720px) {
+  .stress { --stress-colonnes: minmax(0, 1fr); }
+  .stress-ligne { grid-template-columns: minmax(0, 1fr) auto; }
+  .stress-piste { grid-column: 1 / -1; grid-row: 2; }
+  .stress-axe > div { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .stress-point { transition: none; } }

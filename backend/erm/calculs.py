@@ -130,12 +130,14 @@ def comparaison(p):
 
 # --------------------------------------------------------------------------- Indicateurs
 def statut(ind):
-    """'vert' (conforme), 'orange' (seuil d'alerte franchi), 'rouge' (limite franchie)."""
+    """'vert' (conforme), 'orange' (seuil d'alerte franchi), 'rouge' (limite franchie), 'a_mesurer' (donnée à collecter)."""
     v, a, l = ind["valeur"], ind["alerte"], ind["limite"]
+    if v is None:
+        return "a_mesurer"
     if ind["sens"] == "plancher":
         return "rouge" if v < l else "orange" if v < a else "vert"
     return "rouge" if v > l else "orange" if v > a else "vert"
 
 
 def evaluer_indicateurs(definitions):
-    return [{**d, "valeur": round(d["valeur"], 4), "statut": statut(d)} for d in definitions]
+    return [{**d, "valeur": None if d["valeur"] is None else round(d["valeur"], 4), "statut": statut(d)} for d in definitions]
