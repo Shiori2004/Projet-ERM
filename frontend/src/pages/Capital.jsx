@@ -4,6 +4,7 @@ import { date, millions, pct, useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Tuile } from '../components/ui.jsx'
 import { useT } from '../preferences.jsx'
 import { J } from '../components/Jargon.jsx'
+import Simulateur from '../components/Simulateur.jsx'
 import StressTests, { ZoneStress } from '../components/StressTests.jsx'
 
 /** Cinq cellules : fonds propres, SCR, ratio, marge et marge après le pire scénario (rouge sous 100 %). */
@@ -93,6 +94,11 @@ export default function Capital() {
 
           <Carte titre={t('Stress tests : que resterait-il de la marge ?')}>
             <StressTests capital={c} />
+          </Carte>
+
+          <Carte titre={t('Simulateur : réglez vous-même les chocs')}>
+            <p className="section-intro">{t('Partez d’un scénario ou déplacez les curseurs. La perte, la marge et le capital à apporter se recalculent aussitôt.')}</p>
+            <Simulateur capital={c} />
           </Carte>
 
           <Carte titre={t('Plan de rétablissement')}>
