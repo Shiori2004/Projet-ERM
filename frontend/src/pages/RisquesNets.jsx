@@ -5,6 +5,7 @@ import { Carte, Chargement, EnTete, Zone } from '../components/ui.jsx'
 import CarteRisques from '../components/CarteRisques.jsx'
 import FicheRisque from '../components/FicheRisque.jsx'
 import CarteAnimee from '../components/CarteAnimee.jsx'
+import { PreuveControles } from '../components/Controles.jsx'
 import { virgule } from '../api.js'
 import { useCouleursGraphiques, usePreferences, useT } from '../preferences.jsx'
 
@@ -84,6 +85,7 @@ export default function RisquesNets() {
           </>
         )}
       </Chargement>
+      <PreuveControles onChoisir={setChoisi} />
       {choisi && <FicheRisque code={choisi} onFermer={() => setChoisi(null)} />}
     </>
   )

@@ -54,6 +54,9 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
 - **Suivi du plan d'action** (`suivi.py`) : pour enregistrer l'avancement réel d'une action, compléter `STATUTS`
   (statut et preuve). Sans statut, hypothèse : l'action n'est pas réalisée ; passé l'échéance,
   elle s'affiche « En retard » avec la mention « Hypothèse ».
+- **Preuve des contrôles** (`preuves.py`) : méthode de test, testeur et date pour chaque contrôle ; `CONSTATS` tient les
+  résultats tirés des rapports, avec leur preuve. Pour les autres, hypothèse : résultat conforme à la note. Le « net
+  prudent » baisse d'un cran toute note non confirmée, sans modifier la criticité nette du registre.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).

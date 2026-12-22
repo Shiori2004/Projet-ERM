@@ -10,6 +10,7 @@ from flask_cors import CORS
 
 from erm.calculs import ECHELLES, SEUIL_PRIORITAIRE, ZONES, carte, comparaison, evaluer_indicateurs, registre_evalue
 from erm import cours
+from erm.cours.preuves import controles, prouver
 from erm.cours.suivi import suivre
 from erm.comparaison_vie import comparaison_vie
 from erm.perimetres import COMPAGNIES, PERIMETRES, perimetre
@@ -98,6 +99,7 @@ def create_app():
             abort(404, description=f"Risque {code} introuvable")
         s = next((s for s in p.strategies if s["risque"] == r["code"]), None)
         r["strategie"] = suivre(p.id, s, r) if s else None
+        r.update(prouver(p.id, r))
         r["indicateurs"] = [i for i in indicateurs(p) if r["code"] in i["risques"]]
         return jsonify(r)
 
@@ -106,6 +108,11 @@ def create_app():
         if type_carte not in ("brute", "nette"):
             abort(404, description="Carte inconnue : utilisez 'brute' ou 'nette'")
         return jsonify(carte(p_courant(), type_carte))
+
+    @app.get("/api/controles")
+    def get_controles():
+        p = p_courant()
+        return jsonify(controles(p.id, registre_evalue(p)))
 
     @app.get("/api/strategies")
     def strategies():

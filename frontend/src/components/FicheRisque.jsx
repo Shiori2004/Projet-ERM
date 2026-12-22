@@ -5,6 +5,7 @@ import { Chargement, Statut, Zone } from './ui.jsx'
 import { COSO, NIVEAUX } from './Cours.jsx'
 import { J } from './Jargon.jsx'
 import { EtatAction } from './Actions.jsx'
+import { ResultatTest } from './Controles.jsx'
 
 const fmt = (i) => (i.valeur === null ? '–' : i.unite === '%' ? pct(i.valeur) : i.unite === 'nombre' ? `${i.valeur}` : `${virgule(Math.round(i.valeur * 100) / 100)} ${i.unite}`)
 
@@ -38,7 +39,8 @@ export default function FicheRisque({ code, onFermer }) {
                 </tbody>
               </table>
               <h3>{t('Contrôles existants (efficacité : {e})', { e: r.efficacite_libelle })}</h3>
-              <ul className="liste">{r.controles.map((x) => <li key={x}>{x}</li>)}</ul>
+              <ul className="liste">{r.tests.map((x) => <li key={x.controle}>{x.controle} {x.resultat && <ResultatTest test={x} />}{x.constat && <span className="muted petit"> {x.constat}</span>}</li>)}</ul>
+              {r.criticite_prudente > r.criticite_nette && <p className="petit">{t('Net prudent, tant que la note n’est pas confirmée')} : <Zone zone={r.zone_prudente} criticite={r.criticite_prudente} /></p>}
               {r.strategie && (<>
                 <h3>{t('Stratégie : {s}', { s: r.strategie.traitement })}</h3>
                 <p className="petit">{t('Criticité visée')} : <Zone zone={r.strategie.cible.zone} criticite={r.strategie.cible.criticite} /></p>

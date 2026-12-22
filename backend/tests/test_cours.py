@@ -4,6 +4,7 @@ import pytest
 
 from app import create_app
 from erm.cours.capital import agreger
+from erm.cours.preuves import CONSTATS, CONTROLES, NOTE_MAX, SANS_TEST
 from erm.cours.suivi import STATUTS
 from erm.perimetres import PERIMETRES
 
@@ -155,3 +156,29 @@ def test_statuts_declares_visent_une_action_existante():
         actions = {(s["risque"], k) for s in PERIMETRES[pid].strategies for k in range(len(s["actions"]))}
         assert set(statuts) <= actions
         assert all(x["statut"] in ("a_faire", "en_cours", "terminee") and x.get("preuve") for x in statuts.values())
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_preuve_des_controles(client, pid):
+    d = client.get(f"/api/controles?perimetre={pid}").get_json()
+    risques = {r["code"]: r for r in client.get(f"/api/risques?perimetre={pid}").get_json()}
+    assert {l["code"] for l in d["risques"]} == set(risques)
+    for l in d["risques"]:
+        r = risques[l["code"]]
+        assert [t["controle"] for t in l["tests"]] == r["controles"]
+        assert r["criticite_nette"] == l["criticite_nette"] <= l["criticite_prudente"] <= r["criticite_brute"]
+        assert (l["preuve"] == "etayee") <= (l["criticite_prudente"] == l["criticite_nette"])
+        for t in l["tests"]:
+            testable = t["nature"] not in SANS_TEST
+            assert bool(t["resultat"]) == bool(t["testeur"]) == bool(t["echeance"]) == testable
+            assert t["testeur"] != r["proprietaire"]  # personne ne teste ses propres contrôles
+            assert t["hypothese"] == (testable and not t["constat"])
+
+
+def test_controles_classes_et_constats_rattaches():
+    """Un contrôle renommé ou ajouté doit garder sa nature et son constat."""
+    presents = {pid: {(r["code"], c) for r in p.registre for c in r["controles"]} for pid, p in PERIMETRES.items()}
+    assert {c for cles in presents.values() for _, c in cles} == set(CONTROLES)
+    for pid, constats in CONSTATS.items():
+        assert set(constats) <= presents[pid]
+        assert all(CONTROLES[c] not in SANS_TEST and res in NOTE_MAX and fait for (_, c), (res, fait) in constats.items())
