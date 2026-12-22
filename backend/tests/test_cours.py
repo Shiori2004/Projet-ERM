@@ -4,6 +4,7 @@ import pytest
 
 from app import create_app
 from erm.cours.capital import agreger
+from erm.cours.suivi import STATUTS
 from erm.perimetres import PERIMETRES
 
 
@@ -132,3 +133,25 @@ def test_simulation_du_vote_sur_le_resultat_2025(client):
     assert "dépôts" in votes["dividende"]["plan"]["etapes"][0]["libelle"]
     for pid in ("belife-vie", "belife-iard"):
         assert client.get(f"/api/capital?perimetre={pid}").get_json()["votes"] == []
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_suivi_du_plan_d_action(client, pid):
+    rangs = {"appetence": 0, "tolerance": 1, "hors_tolerance": 2}
+    risques = {r["code"]: r for r in client.get(f"/api/risques?perimetre={pid}").get_json()}
+    for s in client.get(f"/api/strategies?perimetre={pid}").get_json():
+        r, c = risques[s["risque"]], s["cible"]
+        assert c["criticite"] == c["probabilite"] * c["impact"] <= r["criticite_nette"]
+        assert c["probabilite"] <= r["proba_nette"] and c["impact"] <= r["impact_net"]
+        if "Accepter" in s["traitement"] or r["zone_nette"] == "appetence":
+            assert c["criticite"] == r["criticite_nette"] and s["budget_max"] == 0
+        else:
+            assert rangs[c["zone"]] == rangs[r["zone_nette"]] - 1 and s["budget_max"] > 0
+        assert all(a["statut"] in ("a_confirmer", "a_faire", "en_cours", "terminee") for a in s["actions"])
+
+
+def test_statuts_declares_visent_une_action_existante():
+    for pid, statuts in STATUTS.items():
+        actions = {(s["risque"], k) for s in PERIMETRES[pid].strategies for k in range(len(s["actions"]))}
+        assert set(statuts) <= actions
+        assert all(x["statut"] in ("a_faire", "en_cours", "terminee") and x.get("preuve") for x in statuts.values())

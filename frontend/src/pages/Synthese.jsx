@@ -8,6 +8,7 @@ import { usePerimetre } from '../perimetre.jsx'
 import { useT } from '../preferences.jsx'
 import { virgule } from '../api.js'
 import { J } from '../components/Jargon.jsx'
+import { ActionsAccueil } from '../components/Actions.jsx'
 import StressTests from '../components/StressTests.jsx'
 
 const Fleche = () => <ArrowRight size={16} aria-hidden="true" />
@@ -110,6 +111,7 @@ export default function Synthese() {
                     <Link to="/indicateurs" className="link-arrow">{t('Voir tous les KPI et KRI')} <Fleche /></Link>
                   </Carte>
                 </div>
+                <ActionsAccueil />
                 <StressAccueil />
               </>
             )

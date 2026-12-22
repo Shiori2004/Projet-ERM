@@ -26,7 +26,7 @@ sur sa compagnie : la comparaison SanlamAllianz Vie / Belife Vie (risques et KRI
 | 1 | Contexte | Identité, vision, mission, 3 objectifs stratégiques, organisation, processus, SWOT, parties prenantes |
 | 2 | Identification des risques | Registre codifié (48 risques pour SanlamAllianz Vie, 44 pour Belife Vie, 43 pour Belife IARD ; familles TV/TN, FI, OP, CO, RP, ST, IM), approche descendante / ascendante, processus, objectifs, grille COSO, opportunités |
 | 3 | Risques bruts | Échelles 1 à 5, criticité = probabilité × impact, carte des risques bruts |
-| 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance ; réponse 4T et test économique pour tous les risques |
+| 4 | Stratégies de maîtrise | Risques prioritaires (criticité ≥ 12) : traitement, actions, responsable, échéance, état à la date du jour, criticité visée, budget maximal, responsables à relancer ; réponse 4T et test économique pour tous les risques |
 | 5 | KPI et KRI | Formule, fréquence, seuil d'alerte, limite, valeur calculée, statut ; traitement de chaque limite franchie (écart, action, responsable, date de retour) ; indicateurs à mesurer quand la donnée manque |
 | 6 | Risques nets | Efficacité des contrôles, carte nette avec zones d'appétence / tolérance, comparaison brut / net |
 | 7 | Limites et gouvernance | Limites et pistes d'amélioration, matrice d'engagement, CA, comités, 3 lignes de défense, revues, culture du risque, plans de continuité |
@@ -51,6 +51,8 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
   capital restant. **Limites franchies** (`depassements.py`) : traitement proposé et indicateurs ajoutés pour que chaque
   risque prioritaire soit suivi. Pour SanlamAllianz, la page Capital simule le vote de
   l'assemblée de 2026 sur le résultat 2025 (réserve, moitié, dividende : `VOTES`). Seuils, responsables et dates sont des propositions de l'équipe.
+- **Suivi du plan d'action** (`suivi.py`) : pour enregistrer l'avancement réel d'une action, compléter `STATUTS`
+  (statut et preuve). Sans statut, une échéance passée s'affiche « Date dépassée », à confirmer auprès du responsable.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).
