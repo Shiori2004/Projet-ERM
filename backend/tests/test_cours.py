@@ -182,3 +182,21 @@ def test_controles_classes_et_constats_rattaches():
     for pid, constats in CONSTATS.items():
         assert set(constats) <= presents[pid]
         assert all(CONTROLES[c] not in SANS_TEST and res in NOTE_MAX and fait for (_, c), (res, fait) in constats.items())
+
+
+@pytest.mark.parametrize("pid", PERIMETRES)
+def test_decisions_du_comite(client, pid):
+    c = client.get(f"/api/comite?perimetre={pid}").get_json()
+    risques = {r["code"]: r for r in client.get(f"/api/risques?perimetre={pid}").get_json()}
+    rouges = {i["code"]: i["traitement"] for i in client.get(f"/api/indicateurs?perimetre={pid}").get_json() if i["statut"] == "rouge"}
+    ds = c["decisions"]
+    assert 3 <= len(ds) <= 5 and {i["code"] for i in c["limites"]} == set(rouges)
+    codes = {i["code"] for d in ds for i in d["indicateurs"]}
+    assert codes <= set(rouges)  # une décision ne cite que des limites encore franchies
+    assert {k for k, t in rouges.items() if t["instance"] == "Conseil d'administration"} <= codes
+    vises = {r for d in ds for r in d["risques"]}
+    assert vises <= set(risques)
+    assert {k for k, r in risques.items() if r["zone_nette"] == "hors_tolerance"} <= vises
+    for d in ds:
+        assert d["avant"] <= min(rouges[i["code"]]["echeance"] for i in d["indicateurs"])
+    assert sum(1 for d in ds if d["montant"]) == 1

@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { date, nombre, pct, useApi } from '../api.js'
+import { date, nombre, useApi, valeurIndicateur as fmt } from '../api.js'
 import { usePerimetre } from '../perimetre.jsx'
-import { locale, useT } from '../preferences.jsx'
+import { useT } from '../preferences.jsx'
 import { Carte, Chargement, EnTete, Statut } from '../components/ui.jsx'
 import { J } from '../components/Jargon.jsx'
-
-const fmt = (v, u) => (v === null ? '–' : u === '%' ? pct(v) : `${new Intl.NumberFormat(locale(), { maximumFractionDigits: 2 }).format(v)}${u === 'nombre' ? '' : ' ' + u}`)
 
 export default function Indicateurs() {
   const etat = useApi('indicateurs')

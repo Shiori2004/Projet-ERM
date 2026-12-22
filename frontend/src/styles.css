@@ -224,7 +224,7 @@ p { margin: 0 0 0.75rem; }
    Pages
    ========================================================================= */
 .page { padding-block: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.5rem); }
-.page--accueil { padding-top: clamp(2.25rem, 5vw, 3.25rem); }
+.page--accueil { padding-top: clamp(1.5rem, 3vw, 2rem); }
 .page-head { margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem); max-width: 860px; }
 .kicker {
   display: block;
@@ -486,17 +486,18 @@ p { margin: 0 0 0.75rem; }
   mask-image: linear-gradient(to left, #000 0%, transparent 70%);
   pointer-events: none;
 }
-.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .hero .kicker { color: #fff; }
-.hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; margin-bottom: 1rem; }
-.hero p { font-size: clamp(1rem, 2vw, 1.12rem); color: rgba(255, 255, 255, 0.88); max-width: 58ch; margin-bottom: 1.75rem; }
+.hero h1 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); max-width: 26ch; margin-bottom: 0.6rem; }
+.hero p { font-size: clamp(1rem, 2vw, 1.12rem); color: rgba(255, 255, 255, 0.88); max-width: 58ch; margin-bottom: 1.1rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.hero-logos { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.hero-logos { display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem; }
 .hero-logo { background: #fff; border-radius: var(--radius-lg); padding: 1rem 1.4rem; box-shadow: var(--shadow-lg); }
-.hero-logo img { height: 52px; width: auto; }
+.hero-logo img { height: 40px; width: auto; max-width: 100%; object-fit: contain; }
 .hero-logo--rond { border-radius: 50%; padding: 0.6rem; overflow: hidden; }
 .hero-logo--rond img { border-radius: 50%; }
-.hero-logo--rond img { height: 104px; }
+.hero-logo--rond { flex: none; }
+.hero-logo--rond img { height: 84px; }
 .hero-inner > .hero-texte > * { animation: monte 0.7s ease-out both; }
 .hero-inner > .hero-texte > *:nth-child(2) { animation-delay: 0.08s; }
 .hero-inner > .hero-texte > *:nth-child(3) { animation-delay: 0.16s; }
@@ -543,7 +544,6 @@ p { margin: 0 0 0.75rem; }
 .profil-val strong { font-size: 1.15rem; }
 .statuts { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-bottom: 0.5rem; }
 .statuts strong { font-size: 1.2rem; margin-left: 0.2rem; }
-.sous-titre { display: flex; align-items: center; gap: 0.4rem; color: var(--crit); }
 .liste-alertes { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .liste-alertes li { padding: 0.45rem 0.7rem; background: var(--crit-fond); border-left: 3px solid var(--crit); border-radius: var(--radius-sm); font-size: 0.9rem; }
 
@@ -1038,3 +1038,24 @@ p { margin: 0 0 0.75rem; }
 
 .lien-risque { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .lien-risque:hover, .lien-risque:focus-visible { text-decoration: underline; }
+
+/* Accueil : décisions du comité des risques */
+.decisions { list-style: none; margin: 0 0 1.25rem; padding-block: 0.25rem; }
+.decision { display: grid; grid-template-columns: 2rem minmax(0, 1.7fr) minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 0.5rem 1.25rem; padding-block: 1rem; }
+.decision + .decision { border-top: 1px solid var(--line); }
+.decision h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.decision p { margin: 0 0 0.25rem; font-size: 0.94rem; }
+.decision-rang { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--crit); }
+.decision-mesures { list-style: none; margin: 0 0 0.75rem; padding: 0; font-size: 0.88rem; }
+.decision-mesures li { display: flex; justify-content: space-between; gap: 0.75rem; padding-block: 0.35rem; }
+.decision-mesures li + li { border-top: 1px solid var(--line); }
+.decision-mesures li > .nowrap { text-align: right; }
+.decision-qui { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; font-size: 0.9rem; }
+.bilan { margin-bottom: 0.75rem; }
+.bilan > strong { font-family: var(--font-serif); font-size: 1.6rem; color: var(--crit); }
+.page--accueil .comite-raisons > .carte { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .decision { grid-template-columns: 2rem minmax(0, 1fr); }
+  .decision-mesures, .decision-qui { grid-column: 2; }
+  .grille-3 .decision-mesures { grid-column: auto; }
+}
