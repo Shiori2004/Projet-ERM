@@ -117,3 +117,18 @@ def test_mise_en_reserve_du_resultat_2025(client):
     """129 % de marge : chiffre visé par la compagnie dans son plan d'action."""
     e = client.get("/api/capital").get_json()["plan"]["etapes"][0]
     assert e["apres"]["marge"] == pytest.approx(1.29, abs=2e-3)
+
+
+def test_simulation_du_vote_sur_le_resultat_2025(client):
+    c = client.get("/api/capital").get_json()
+    votes = {v["code"]: v for v in c["votes"]}
+    assert votes["reserve"]["plan"] == c["plan"] and votes["reserve"]["stress"] == c["stress"]
+    apports = [votes[k]["plan"]["apport"] for k in ("reserve", "moitie", "dividende")]
+    assert apports == sorted(apports) and apports[0] < apports[2]
+    for v in votes.values():
+        assert v["reserve"] + v["dividende"] == pytest.approx(1509.2, abs=2)
+        assert all(m["apres_plan"] >= m["limite"] for m in v["plan"]["mesures"])
+    # Sans mise en réserve, le premier levier est le plafond des dépôts.
+    assert "dépôts" in votes["dividende"]["plan"]["etapes"][0]["libelle"]
+    for pid in ("belife-vie", "belife-iard"):
+        assert client.get(f"/api/capital?perimetre={pid}").get_json()["votes"] == []

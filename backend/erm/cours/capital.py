@@ -265,7 +265,7 @@ def evaluer_capital(pid, leviers=None):
 
 
 def capital(pid, seuils_marge):
-    from .retablissement import retablissement
+    from .retablissement import retablissement, simulation_vote
     """SCR simplifié et stress tests du périmètre. ``seuils_marge`` = (alerte, limite) du KRI de marge CIMA."""
     alerte, limite = seuils_marge
     e = evaluer_capital(pid)
@@ -274,12 +274,14 @@ def capital(pid, seuils_marge):
     def zone(t):
         return "appetence" if t >= alerte else "surveillance" if t >= limite else "stress"
 
-    plan = retablissement(pid, seuils_marge)
-    apres = {x["scenario"]: x for x in plan["stress"]}
-    stress = [{**x, "zone": zone(x["marge_apres"]),
-               "perte_plan": apres[x["scenario"]]["perte"],
-               "marge_plan": apres[x["scenario"]]["marge_apres"], "zone_plan": zone(apres[x["scenario"]]["marge_apres"]),
-               "ratio_scr_plan": apres[x["scenario"]]["ratio_scr_apres"]} for x in e["stress"]]
+    def avec_plan(plan):
+        """Stress tests avant et après le plan, et le plan lui-même."""
+        apres = {x["scenario"]: x for x in plan["stress"]}
+        stress = [{**x, "zone": zone(x["marge_apres"]),
+                   "perte_plan": apres[x["scenario"]]["perte"],
+                   "marge_plan": apres[x["scenario"]]["marge_apres"], "zone_plan": zone(apres[x["scenario"]]["marge_apres"]),
+                   "ratio_scr_plan": apres[x["scenario"]]["ratio_scr_apres"]} for x in e["stress"]]
+        return {"stress": stress, "plan": {k: v for k, v in plan.items() if k != "stress"}}
     return {
         **scr,
         "hypotheses": HYPOTHESES_COMMUNES,
@@ -292,6 +294,6 @@ def capital(pid, seuils_marge):
             {"code": "stress", "libelle": "Zone de stress (non acceptable)", "regle": f"Marge < {limite * 100:.0f} %",
              "decision": "Plan de redressement CIMA, recapitalisation, conseil d'administration saisi"},
         ],
-        "stress": stress,
-        "plan": {k: v for k, v in plan.items() if k != "stress"},
+        **avec_plan(retablissement(pid, seuils_marge)),
+        "votes": [{**v, **avec_plan(v["plan"])} for v in simulation_vote(pid, seuils_marge)],
     }
