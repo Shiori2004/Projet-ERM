@@ -25,7 +25,7 @@ from erm.perimetres import PERIMETRES  # noqa: E402
 GLOBAUX = ["perimetres", "comparaison-vie"]
 PAR_PERIMETRE = [
     "synthese", "contexte", "sources", "referentiel", "risques", "cartes/brute", "cartes/nette",
-    "strategies", "indicateurs", "comparaison", "gouvernance", "coso", "reponses", "capital",
+    "controles", "strategies", "indicateurs", "comparaison", "gouvernance", "coso", "reponses", "capital",
     "culture", "finances",
 ]
 DOSSIER_DEFAUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "public", "donnees")
