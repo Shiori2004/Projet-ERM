@@ -60,7 +60,7 @@ export function Zone({ zone, criticite }) {
   )
 }
 
-const STATUTS = { vert: ['✓', 'Conforme', 'z-ok'], orange: ['!', 'Alerte', 'z-warn'], rouge: ['✕', 'Limite franchie', 'z-crit'] }
+const STATUTS = { vert: ['✓', 'Conforme', 'z-ok'], orange: ['!', 'Alerte', 'z-warn'], rouge: ['✕', 'Limite franchie', 'z-crit'], a_mesurer: ['?', 'À mesurer', 'z-neutre'] }
 export function Statut({ statut, compact = false }) {
   const t = useT()
   const [i, l0, c] = STATUTS[statut]

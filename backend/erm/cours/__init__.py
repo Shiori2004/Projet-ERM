@@ -5,14 +5,15 @@
   cube COSO, aux taxonomies, à la décomposition biométrique et au risque lié aux personnes ;
 - famille « RP · Reporting » (catégorie COSO absente du registre initial) ;
 - stratégies et limites des nouveaux risques prioritaires ;
-- indicateurs d'appétence du cours : ratio de solvabilité (SCR simplifié) et RORAC.
+- indicateurs d'appétence du cours : ratio de solvabilité (SCR simplifié) et RORAC ;
+- indicateurs des risques prioritaires non couverts et traitement des limites franchies (``depassements.py``).
 
 Les autres apports (4T, capital et stress tests, culture du risque, PCA, opportunités) sont calculés à la demande
 par l'API à partir du périmètre enrichi.
 """
 
 from . import capital as cap
-from . import complements, culture
+from . import complements, culture, depassements
 from .nouveaux_risques import AJOUTS, COSO_INITIAL
 
 FAMILLE_REPORTING = ("RP", "Reporting")
@@ -54,7 +55,8 @@ def enrichir(p):
     p.strategies = list(p.strategies) + complements.STRATEGIES[p.id]
     p.limites = list(p.limites) + complements.LIMITES[p.id]
     c = cap.capital(p.id, seuils_marge(p))
-    p.definitions_indicateurs = list(p.definitions_indicateurs) + _indicateurs(p, c)
+    p.definitions_indicateurs = list(p.definitions_indicateurs) + depassements.AJOUTS[p.id] + _indicateurs(p, c)
+    p.extra["traitements"] = depassements.traitements(p.id, c)
     p.extra["nombre_initial"] = len(initial)
     return p
 

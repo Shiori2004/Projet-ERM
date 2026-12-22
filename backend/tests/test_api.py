@@ -56,7 +56,7 @@ def test_indicateurs_calcules(client):
     assert inds["KRI01"]["statut"] == "orange"
     assert inds["KRI02"]["valeur"] == pytest.approx(1.084, abs=1e-3)
     for i in inds.values():
-        assert i["formule"] and i["frequence"] and i["statut"] in ("vert", "orange", "rouge")
+        assert i["formule"] and i["frequence"] and i["statut"] in ("vert", "orange", "rouge", "a_mesurer")
 
 
 def test_detail_et_synthese(client):

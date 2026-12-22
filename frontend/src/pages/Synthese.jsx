@@ -8,6 +8,7 @@ import { usePerimetre } from '../perimetre.jsx'
 import { useT } from '../preferences.jsx'
 import { virgule } from '../api.js'
 import { J } from '../components/Jargon.jsx'
+import StressTests from '../components/StressTests.jsx'
 
 const Fleche = () => <ArrowRight size={16} aria-hidden="true" />
 const TONS = ['', 'ciel', 'or', 'rouge', 'ciel', 'vert', 'encre']
@@ -35,6 +36,23 @@ function Hero({ exercice }) {
         </div>
       </div>
     </section>
+  )
+}
+
+function StressAccueil() {
+  const etat = useApi('capital')
+  const t = useT()
+  return (
+    <Carte titre={t('Stress tests : que resterait-il de la marge ?')} className="section">
+      <Chargement etat={etat}>
+        {(c) => (
+          <>
+            <StressTests capital={c} compact />
+            <Link to="/capital" className="link-arrow">{t('Voir le plan de rétablissement')} <Fleche /></Link>
+          </>
+        )}
+      </Chargement>
+    </Carte>
   )
 }
 
@@ -83,6 +101,7 @@ export default function Synthese() {
                       <span><Statut statut="vert" /> <strong>{s.indicateurs.vert}</strong></span>
                       <span><Statut statut="orange" /> <strong>{s.indicateurs.orange}</strong></span>
                       <span><Statut statut="rouge" /> <strong>{s.indicateurs.rouge}</strong></span>
+                      {s.indicateurs.a_mesurer > 0 && <span><Statut statut="a_mesurer" /> <strong>{s.indicateurs.a_mesurer}</strong></span>}
                     </div>
                     <h3 className="sous-titre"><Activity size={16} aria-hidden="true" /> {t('Limites franchies')}</h3>
                     <ul className="liste-alertes">
@@ -91,6 +110,7 @@ export default function Synthese() {
                     <Link to="/indicateurs" className="link-arrow">{t('Voir tous les KPI et KRI')} <Fleche /></Link>
                   </Carte>
                 </div>
+                <StressAccueil />
               </>
             )
           }}
