@@ -1,7 +1,8 @@
 """Suivi du plan d'action (étape 4) : statut de chaque action, criticité visée et budget maximal.
 
-- Statut : aucun rapport disponible ne dit où en sont les actions. ``STATUTS`` est donc vide et chaque action est
-  « à confirmer » ; l'interface compare l'échéance à la date du jour. Pour enregistrer un avancement réel :
+- Statut : aucun rapport disponible ne dit où en sont les actions. ``STATUTS`` est donc vide et l'analyse
+  retient une hypothèse : l'action n'est pas réalisée. Passé l'échéance (comparée à la date du jour par l'interface),
+  elle est « En retard », avec la mention « Hypothèse ». Pour enregistrer un avancement réel :
   ``STATUTS["sanlamallianz"][("TV01", 0)] = {"statut": "en_cours", "preuve": "PV du comité du …"}``
   (code du risque, rang de l'action à partir de 0 ; statuts : ``a_faire``, ``en_cours``, ``terminee``).
 - Criticité visée : ramener le risque net dans la zone inférieure (hors tolérance → tolérance → appétence), avec le
@@ -35,7 +36,7 @@ def suivre(pid, strategie, risque):
     actions = []
     for k, a in enumerate(strategie["actions"]):
         s = STATUTS[pid].get((strategie["risque"], k), {})
-        actions.append({**a, "statut": s.get("statut", "a_confirmer"), "preuve": s.get("preuve")})
+        actions.append({**a, "statut": s.get("statut", "hypothese"), "preuve": s.get("preuve")})
     return {**strategie, "actions": actions, "cible": c,
             "budget_max": round(perte_attendue(risque["proba_nette"], risque["impact_net"])
                                 - perte_attendue(c["probabilite"], c["impact"]))}

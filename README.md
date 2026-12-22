@@ -52,7 +52,8 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
   risque prioritaire soit suivi. Pour SanlamAllianz, la page Capital simule le vote de
   l'assemblée de 2026 sur le résultat 2025 (réserve, moitié, dividende : `VOTES`). Seuils, responsables et dates sont des propositions de l'équipe.
 - **Suivi du plan d'action** (`suivi.py`) : pour enregistrer l'avancement réel d'une action, compléter `STATUTS`
-  (statut et preuve). Sans statut, une échéance passée s'affiche « Date dépassée », à confirmer auprès du responsable.
+  (statut et preuve). Sans statut, hypothèse : l'action n'est pas réalisée ; passé l'échéance,
+  elle s'affiche « En retard » avec la mention « Hypothèse ».
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).

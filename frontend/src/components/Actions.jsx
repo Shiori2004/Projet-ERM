@@ -16,29 +16,34 @@ function joursRestants(echeance) {
 }
 
 /**
- * État affiché : le statut déclaré, croisé avec la date du jour. Sans statut déclaré, une échéance passée ne prouve
- * pas un retard : elle est signalée « à confirmer ».
+ * État affiché : le statut déclaré, croisé avec la date du jour. Sans statut déclaré, l'hypothèse retenue
+ * est que l'action n'est pas réalisée : la mention « Hypothèse » accompagne alors le retard.
  */
 export function etatAction(a) {
   const jours = joursRestants(a.echeance)
   if (a.statut === 'terminee') return { code: 'terminee', jours }
-  if (jours < 0) return { code: a.statut === 'a_confirmer' ? 'depassee' : 'retard', jours }
+  if (jours < 0) return { code: 'retard', jours }
   return { code: jours <= PROCHE ? 'proche' : 'a_venir', jours }
 }
 
 export const ETATS = {
   retard: ['✕', 'En retard', 'z-crit'],
-  depassee: ['✕', 'Date dépassée', 'z-crit'],
   proche: ['!', 'Dans les 90 jours', 'z-warn'],
   a_venir: ['○', 'Plus tard', 'z-neutre'],
   terminee: ['✓', 'Terminée', 'z-ok'],
 }
-export const estDepassee = (a) => ['retard', 'depassee'].includes(etatAction(a).code)
+export const estDepassee = (a) => etatAction(a).code === 'retard'
 
 export function EtatAction({ action }) {
   const t = useT()
-  const [i, l, c] = ETATS[etatAction(action).code]
-  return <span className={`pastille ${c}`}><span aria-hidden="true">{i}</span> {t(l)}</span>
+  const { code } = etatAction(action)
+  const [i, l, c] = ETATS[code]
+  return (
+    <>
+      <span className={`pastille ${c}`}><span aria-hidden="true">{i}</span> {t(l)}</span>
+      {code === 'retard' && action.statut === 'hypothese' && <small className="muted etat-hypothese">{t('Hypothèse')}</small>}
+    </>
+  )
 }
 
 /** Actions de toutes les stratégies, une ligne par action, avec leur risque. */
@@ -57,7 +62,7 @@ export function ActionsAccueil() {
           const proches = actions.filter((a) => etatAction(a).code === 'proche').length
           return (
             <>
-              <p><strong>{t('{n} action(s) sur {m} ont une échéance dépassée.', { n: depassees.length, m: actions.length })}</strong> {t('{n} arrivent à échéance dans les 90 jours.', { n: proches })}</p>
+              <p><strong>{t('{n} action(s) sur {m} sont en retard.', { n: depassees.length, m: actions.length })}</strong> {t('{n} arrivent à échéance dans les 90 jours.', { n: proches })}{depassees.some((a) => a.statut === 'hypothese') && <> <span className="muted">{t('Hypothèse : une action dont l’échéance est passée n’est pas réalisée.')}</span></>}</p>
               {depassees.length > 0 && (
                 <ul className="liste-alertes">
                   {depassees.slice(0, 4).map((a) => <li key={a.s.risque + a.action}><strong>{a.s.risque}</strong> <J>{a.action}</J> <span className="muted">({a.responsable}, {date(a.echeance)})</span></li>)}

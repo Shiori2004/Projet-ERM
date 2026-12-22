@@ -37,12 +37,12 @@ function SuiviActions({ strategies }) {
     <>
       <div className="tuiles cascade">
         <Tuile libelle={t('Actions du plan')} valeur={String(actions.length)} note={t('{n} risques prioritaires couverts', { n: strategies.length })} />
-        <Tuile libelle={t('Échéance dépassée')} valeur={String(compte('retard', 'depassee'))} note={t('au {d}', { d: date(new Date()) })} ton="rouge" />
+        <Tuile libelle={t('En retard')} valeur={String(compte('retard'))} note={actions.some((a) => a.statut === 'hypothese') ? t('hypothèse, au {d}', { d: date(new Date()) }) : t('au {d}', { d: date(new Date()) })} ton="rouge" />
         <Tuile libelle={t('Dans les 90 jours')} valeur={String(compte('proche'))} ton="or" />
         <Tuile libelle={t('Terminées')} valeur={String(compte('terminee'))} note={t('statut confirmé par une preuve')} ton="vert" />
       </div>
-      {actions.some((a) => a.statut === 'a_confirmer') && (
-        <p className="notice">{t("Les sources disponibles ne disent pas où en sont les actions. Une échéance dépassée est donc à confirmer auprès du responsable : l'action est peut-être déjà terminée.")}</p>
+      {actions.some((a) => a.statut === 'hypothese') && (
+        <p className="notice"><strong>{t('Hypothèse')}.</strong> {t("Les sources disponibles ne disent pas où en sont les actions. L'analyse suppose qu'aucune n'est encore réalisée : toute action dont l'échéance est passée est donc comptée en retard.")}</p>
       )}
       {aRelancer.length > 0 && (
         <Carte titre={t('Qui relancer')}>

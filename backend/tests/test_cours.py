@@ -147,7 +147,7 @@ def test_suivi_du_plan_d_action(client, pid):
             assert c["criticite"] == r["criticite_nette"] and s["budget_max"] == 0
         else:
             assert rangs[c["zone"]] == rangs[r["zone_nette"]] - 1 and s["budget_max"] > 0
-        assert all(a["statut"] in ("a_confirmer", "a_faire", "en_cours", "terminee") for a in s["actions"])
+        assert all(a["statut"] in ("hypothese", "a_faire", "en_cours", "terminee") for a in s["actions"])
 
 
 def test_statuts_declares_visent_une_action_existante():
