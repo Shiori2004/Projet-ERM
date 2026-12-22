@@ -23,10 +23,6 @@ _ER_IARD = bd.IARD_C4["engagements_reglementes"]
 
 LEVIERS = {
     "sanlamallianz": [
-        {"libelle": "Mettre tout le résultat 2025 en réserve",
-         "detail": "Aucun dividende. À confirmer : la décision de l'assemblée de 2026 ne figure pas dans nos sources.",
-         "cout": "Dividende non versé aux actionnaires", "responsable": "Conseil d'administration", "echeance": "2027-01-31",
-         "effet": {"fonds_propres": COMPTE_RESULTAT_2025["resultat_net"]}},
         {"libelle": "Plafonner les dépôts à 25 % des engagements et à 10 % par banque",
          "detail": "L'excédent est placé en obligations d'État. Le plafond actuel du plan d'action (20 % par banque) laisse une perte trop forte en cas de faillite.",
          "cout": "Moins de liquidité : la perte en cas de rachats massifs augmente un peu, tout comme l'exposition à l'État", "responsable": "Comité d'investissement", "echeance": "2027-06-30",
@@ -72,6 +68,29 @@ APPORT = {
 }
 
 
+# Vote de l'assemblée de 2026 sur le résultat 2025 : décision inconnue, donc simulée. Seule SanlamAllianz Vie est
+# concernée (Belife Vie : comptes de 2018 ; Belife IARD : perte en 2025). La marge disponible de l'état C11 ne
+# contient pas encore ce résultat : l'ajouter en entier donne les 129 % visés par la compagnie.
+_DETAIL_VOTE = "Cas simulé : la décision de l'assemblée de 2026 n'est pas encore connue."
+VOTES = {
+    "sanlamallianz": [
+        {"code": "reserve", "libelle": "Tout en réserve", "part": 1.0, "levier": "Mettre tout le résultat 2025 en réserve",
+         "cout": "Dividende non versé aux actionnaires"},
+        {"code": "moitie", "libelle": "Moitié en réserve", "part": 0.5, "levier": "Mettre la moitié du résultat 2025 en réserve",
+         "cout": "Dividende réduit de moitié"},
+        {"code": "dividende", "libelle": "Tout en dividende", "part": 0.0},
+    ],
+}
+
+
+def _leviers(pid, vote):
+    if not vote or not vote["part"]:
+        return LEVIERS[pid]
+    return [{"libelle": vote["levier"], "detail": _DETAIL_VOTE, "cout": vote["cout"],
+             "responsable": "Conseil d'administration", "echeance": "2027-01-31",
+             "effet": {"fonds_propres": vote["part"] * COMPTE_RESULTAT_2025["resultat_net"]}}] + LEVIERS[pid]
+
+
 def _arrondi(x):
     """Montant à apporter, arrondi à la centaine de millions supérieure."""
     return int(ceil(max(0.0, x) / 100) * 100)
@@ -92,11 +111,21 @@ def _besoin(pid, e, marge, stress, scr):
     return max(besoins)
 
 
-def retablissement(pid, seuils_marge):
+def simulation_vote(pid, seuils_marge):
+    """Un plan complet par vote possible, ou une liste vide si la question ne se pose pas."""
+    resultat = COMPTE_RESULTAT_2025["resultat_net"]
+    return [{"code": v["code"], "libelle": v["libelle"], "reserve": round(v["part"] * resultat),
+             "dividende": round((1 - v["part"]) * resultat), "plan": retablissement(pid, seuils_marge, v)}
+            for v in VOTES.get(pid, [])]
+
+
+def retablissement(pid, seuils_marge, vote=None):
+    """Plan de rétablissement. Sans ``vote``, le premier cas simulé (tout en réserve) sert de plan de base."""
+    vote = vote or next(iter(VOTES.get(pid, [])), None)
     alerte, limite = seuils_marge
     depart = evaluer_capital(pid)
     cumul, etapes = {}, []
-    for levier in LEVIERS[pid]:
+    for levier in _leviers(pid, vote):
         cumul = {**cumul, **levier["effet"]}
         etapes.append({**{k: v for k, v in levier.items() if k != "effet"}, "montant": None,
                        "apres": _etat(evaluer_capital(pid, cumul))})

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { date, millions, pct, useApi } from '../api.js'
 import { Carte, Chargement, EnTete, Tuile } from '../components/ui.jsx'
@@ -18,10 +19,15 @@ function Etat({ e }) {
 
 export default function Capital() {
   const etat = useApi('capital')
+  const [vote, setVote] = useState('reserve')
   const t = useT()
   return (
     <Chargement etat={etat}>
-      {(c) => (
+      {(base) => {
+        // Le vote simulé remplace le plan et les stress tests « avec plan » ; la situation actuelle ne change pas.
+        const choisi = base.votes.find((v) => v.code === vote)
+        const c = choisi ? { ...base, plan: choisi.plan, stress: choisi.stress } : base
+        return (
         <>
           <EnTete surtitre={t('Quantification du capital')} titre={t('Capital, solvabilité et stress tests')}>
             {t("Les risques majeurs sont quantifiés par la VaR à 99,5 % et agrégés en un SCR avec effet de diversification ; l'appétence est pilotée par le ratio de solvabilité et le RORAC. Calcul simplifié, à visée pédagogique : la CIMA applique encore une marge de solvabilité forfaitaire.")}
@@ -33,6 +39,37 @@ export default function Capital() {
             <Tuile libelle={t('Marge CIMA (état C11)')} valeur={pct(c.marge_cima.taux, 0)} note={t('Méthode forfaitaire réglementaire')} ton={c.marge_cima.zone === 'appetence' ? 'vert' : c.marge_cima.zone === 'surveillance' ? 'or' : 'rouge'} />
             <Tuile libelle="RORAC" valeur={pct(c.rorac, 1)} note={t('Résultat net {v} / SCR', { v: millions(c.resultat_net) })} ton={c.rorac >= 0.1 ? 'vert' : c.rorac >= 0 ? 'or' : 'rouge'} />
           </div>
+
+          {c.votes.length > 0 && (
+            <Carte titre={t('Simulation : que décide l’assemblée pour le résultat 2025 ?')}>
+              <p className="section-intro">
+                {t('Le vote de 2026 n’est pas encore connu. Choisissez un cas : l’appétence, les stress tests et le plan de rétablissement ci-dessous se mettent à jour.')}
+              </p>
+              <div className="filtres">
+                <span className="selecteur-groupe" role="group" aria-label={t('Affectation du résultat 2025')}>
+                  {c.votes.map((v) => <button key={v.code} type="button" className="selecteur-btn" aria-pressed={vote === v.code} onClick={() => setVote(v.code)}>{v.libelle}</button>)}
+                </span>
+              </div>
+              <div className="table-defile">
+                <table className="tableau">
+                  <thead><tr><th>{t('Cas')}</th><th className="num">{t('Mis en réserve')}</th><th className="num">{t('Dividende')}</th><th className="num">{t('Marge CIMA après le vote')}</th><th className="num">{t('Marge après le pire stress, sans apport')}</th><th className="num">{t('Capital à apporter')}</th></tr></thead>
+                  <tbody>
+                    {c.votes.map((v) => {
+                      const sansApport = v.plan.etapes[v.plan.etapes.length - 2].apres
+                      return (
+                        <tr key={v.code} className={vote === v.code ? 'ligne-total' : ''}>
+                          <td><strong>{v.libelle}</strong></td><td className="num nowrap">{millions(v.reserve)}</td><td className="num nowrap">{millions(v.dividende)}</td>
+                          <td className="num nowrap">{pct(sansApport.marge, 0)}</td><td className={`num nowrap${sansApport.marge_stress < 1 ? ' neg' : ''}`}>{pct(sansApport.marge_stress, 0)}</td>
+                          <td className="num nowrap"><strong>{millions(v.plan.apport)}</strong></td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="muted petit">{t('Marge après le pire stress : une fois les dépôts plafonnés et la réassurance en place. Le capital à apporter est arrondi à la centaine de millions supérieure.')}</p>
+            </Carte>
+          )}
 
           <Carte titre={t("L'appétence au risque, exprimée en capital")}>
             <p className="section-intro">
@@ -147,7 +184,8 @@ export default function Capital() {
             </p>
           </Carte>
         </>
-      )}
+        )
+      }}
     </Chargement>
   )
 }

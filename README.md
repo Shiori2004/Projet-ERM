@@ -49,7 +49,8 @@ Module `backend/erm/cours/`, appliqué aux trois périmètres :
   pédagogique, pas un calcul réglementaire.
 - **Plan de rétablissement** (`retablissement.py`) : leviers, effet recalculé sur le SCR et les stress tests, apport en
   capital restant. **Limites franchies** (`depassements.py`) : traitement proposé et indicateurs ajoutés pour que chaque
-  risque prioritaire soit suivi. Seuils, responsables et dates sont des propositions de l'équipe.
+  risque prioritaire soit suivi. Pour SanlamAllianz, la page Capital simule le vote de
+  l'assemblée de 2026 sur le résultat 2025 (réserve, moitié, dividende : `VOTES`). Seuils, responsables et dates sont des propositions de l'équipe.
 - **Culture du risque** (six piliers, enquête en 5 questions, ISAP 6, indicateurs), **PCA** et **opportunités** (`culture.py`).
 
 Zones : appétence (criticité 1 à 6), tolérance (8 à 12), hors tolérance (15 à 25).
